@@ -1,0 +1,9 @@
+schemaVersion: 1
+id: map-account-api
+projectId: synthetic-platform
+environment: synthetic
+observationId: obs-account-base-url
+targetId: account-service
+status: proposed
+evidence:
+- synthetic:fixture

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "resolution-003",
+  "projectId": "synthetic-platform",
+  "knowledgeViewId": "view-001",
+  "observationIds": [
+    "obs-account-base-url"
+  ],
+  "status": "unresolved",
+  "candidateIds": [],
+  "targetId": "guessed-service",
+  "evidenceRefs": []
+}

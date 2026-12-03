@@ -1,0 +1,14 @@
+{
+  "projectId": "synthetic-platform",
+  "manifestPath": "/synthetic/lattice.project.yaml",
+  "knowledgeViewId": null,
+  "coverage": "unknown",
+  "repositories": [
+    {
+      "repositoryId": "account-api",
+      "desiredRef": "main",
+      "activeRevision": "not-a-sha",
+      "freshness": "fresh"
+    }
+  ]
+}

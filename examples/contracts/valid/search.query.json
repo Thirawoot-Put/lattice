@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "projectId": "synthetic-platform",
+  "kind": "search",
+  "text": "account",
+  "limit": 20,
+  "maxDepth": 3,
+  "maxNodes": 100,
+  "maxEdges": 300,
+  "timeoutMs": 2000
+}

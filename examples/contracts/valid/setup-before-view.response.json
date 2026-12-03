@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "operation": "project.status",
+  "ok": true,
+  "projectId": "synthetic-platform",
+  "knowledgeViewId": null,
+  "coverage": "unknown",
+  "unknowns": [
+    "no ingestion yet"
+  ],
+  "truncated": false,
+  "data": {
+    "projectId": "synthetic-platform",
+    "manifestPath": "/synthetic/lattice.project.yaml",
+    "knowledgeViewId": null,
+    "coverage": "unknown",
+    "repositories": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v1/storage-info.schema.json",
+  "title": "Storage information data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "projectId",
+    "path",
+    "schemaVersion",
+    "walMode",
+    "knowledgeViewId",
+    "recoveryState"
+  ],
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]*$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "walMode": {
+      "type": "boolean"
+    },
+    "knowledgeViewId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "recoveryState": {
+      "enum": [
+        "clean",
+        "staging",
+        "recovery_required",
+        "unknown"
+      ]
+    }
+  }
+}

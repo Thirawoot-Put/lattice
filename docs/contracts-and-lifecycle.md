@@ -1,0 +1,62 @@
+# Implementation contracts and lifecycle
+
+This document makes the v1 schema shapes operational. It is a design contract, not an implementation report. The JSON schemas under `contracts/v1` govern serialized payloads.
+
+## Persistent model
+
+One project database contains the following logical tables. Migration scripts may choose physical names and indexes, but must preserve these keys and constraints.
+
+| Logical record | Key and required links | Invariant |
+| --- | --- | --- |
+| `repository` | `(project_id, repository_id)` | Repository ID is stable; service ID is independent. |
+| `source_pin` | `(repository_id, revision_sha)` | Exact immutable SHA and desired ref are both recorded. |
+| `repository_snapshot` | `snapshot_id`, `repository_id`, revision, state | Only a fully built snapshot can be referenced by an active view.
+| `knowledge_view` | `knowledge_view_id`, `project_id`, repository snapshot set | One consistent project-wide query generation. |
+| `active_knowledge_view` | `project_id -> knowledge_view_id` | One active project view, switched transactionally. |
+| `logical_entity` | `(project_id, entity_type, logical_id)` | Identity independent of evidence revision. |
+| `entity_version` | `(knowledge_view_id, logical_id, evidence_fingerprint)` | Version links to exact observation and source pin. |
+| `observation` | `observation_id`, analyzer, revision, location | Deterministic extraction is separate from binding. |
+| `relationship` | `(knowledge_view_id, source_id, type, target_id, evidence_id)` | Type must be registered; unresolved edge has explicit state. |
+| `binding` | mapping ID, environment, target, status | Human mapping targets are explicit and reviewable.
+| `resolution` | resolution ID, observations, candidate IDs, status | Unresolved, ambiguous and conflicting results never invent a target. |
+| `evidence_request` | request ID, dedupe key, status | Request lifecycle is independent of ingestion. |
+| `curated_claim` | claim ID, file revision, provenance | Human-authored truth is never overwritten by extraction. |
+
+Use foreign keys for project, snapshot and evidence references. FTS5 indexes searchable labels and source text metadata; source bodies remain in the pinned repository. Derived rows can be rebuilt from authoritative files and source revisions. Do not persist credentials or raw runtime payloads in the knowledge database.
+
+## Ingestion transaction
+
+1. Resolve each desired ref to a SHA and record the acquisition mode; fail with `SOURCE_REVISION_UNAVAILABLE` when it is not locally available and fetch is disallowed.
+2. Compare source, analyzer, manifest and mapping fingerprints. Rebuild changed repositories into an inactive snapshot using bounded workers.
+3. Validate observations, identities, relationship types and evidence links. Preserve explicit `partial`, `unsupported`, `conflict` and `unresolved` states.
+4. Re-resolve affected cross-repository dependencies against the full candidate view; never infer a unique binding from ambiguous candidates.
+5. Under a project mutation lock, commit all derived rows and switch `active_knowledge_view` in one SQLite transaction. On failure, roll back and keep the previous active snapshot.
+6. Report old/new snapshot IDs, changed repositories, resolution changes, coverage and errors. Cleanup may remove only unreferenced staging data; retention policy is unresolved.
+
+Readers pin the active snapshot at query start and never mix versions inside one answer. A desired ref moving does not silently make the old snapshot current; status reports desired revision, active revision and `remoteNotChecked` separately. Mapping changes can trigger resolution without source re-extraction.
+
+## Query and response semantics
+
+`query.schema.json` permits `search`, `get`, `flow`, `impact` and `traverse`. `search` returns ranked references and source locations; `get` returns one stable ID; `flow` and `impact` return bounded typed graph paths. Traversal must report `truncated: true` if depth, nodes, edges, time or result limit stops expansion. No result does not imply no dependency when coverage is `partial` or `unknown`.
+
+Every response validates against `response.schema.json` and identifies its `operation`. Query success requires a non-null project and knowledge-view ID; setup/status/doctor success may have no active view. `knowledgeViewId` identifies the consistent view; `repositorySnapshotIds` identify its source components. An error before context resolution may omit or set project/view fields to null. `coverage` is complete only within the declared scope and supported analyzers. `unknowns` lists missing inputs or unsupported patterns. `provenance` points to source SHA/location, curated file revision, human mapping or runtime observation. Stable error codes for v1 start with: `PROJECT_NOT_SELECTED`, `INVALID_MANIFEST`, `SOURCE_REVISION_UNAVAILABLE`, `ANALYZER_UNAVAILABLE`, `SNAPSHOT_UNAVAILABLE`, `QUERY_LIMIT`, `EVIDENCE_CONFLICT`, `TOOL_UNAVAILABLE`, `PERMISSION_REQUIRED`, `CONTRACT_VERSION_UNSUPPORTED`. Future codes may be added without changing existing code meanings.
+
+## Tool and workflow boundary
+
+A tool descriptor is discoverable even when unavailable; prerequisites explain why. `engine-managed` tools are invoked through Lattice adapters; `agent-managed` tools expose a contract for an external agent to call. `read-only` trust may inspect source or configured runtime data. `local-write` may change derived state. `external-write` requires action-specific approval and must never be implied by a read-only workflow. Skills contain instructions, not an agent framework. Workflows are complete only when they report evidence, unknowns, validation and remaining work.
+
+## Compatibility and change control
+
+Patch changes within v1 may add an error code or optional field only if existing consumers remain valid. Required fields, enum removals or meaning changes require v2. Migrations record old/new schema version and rollback behavior. Each feature promotion updates the feature registry, manual, acceptance evidence and roadmap in the same change.
+
+## Phase 01 observable contracts
+
+The Phase 01 CLI is one binary named `lattice`; optional `lat` installation must detect collisions. Commands `project add`, `project use`, `project status`, `doctor` and `storage info` use the common JSON envelope with stable error codes. Human output may be formatted, but `--json` must emit one complete JSON object per invocation and must not mix progress text into standard output. Failures before project resolution omit or null project/view context. `project status`, `doctor` and `storage info` data validate against their respective v1 schemas.
+
+Project selection precedence is explicit `--project` manifest path, then local active project. Working directory is never an implicit selection source. `project add` validates YAML structure and semantics before registry mutation: reject duplicate YAML keys, duplicate project or repository IDs, invalid schema version, unresolved shared paths, invalid desired refs and inaccessible local checkout overrides. Registering the same ID/path combination is idempotent; an ID/path conflict fails without replacing prior state. Local registry writes are atomic.
+
+Shared manifest references are relative to the manifest directory. Normalize and resolve paths, reject `..` traversal and symlink escapes outside the project root. Machine-local checkout overrides must be absolute, normalized paths to existing repository roots; credentials stay outside shared files. Project identity must scope all local state, SQLite paths and query views. A project mismatch fails closed rather than reading another project's store.
+
+SQLite initialization creates only project-scoped derived state. Before migration, inspect `schemaVersion`; unsupported newer versions fail closed, and failed migration preserves authoritative files and the prior valid store/view. `doctor` reports manifest validity, project selection, checkout and desired-ref availability, schema compatibility, active view freshness, analyzer availability and adapter prerequisites. `storage info` reports store path, schema version, WAL mode, active view ID and recovery state without exposing secrets. Phase 01 tests must include valid and invalid manifests, duplicate identifiers/keys, path escape, missing checkout/ref, project isolation, migration failure and early CLI errors. Phase 02 owns executable source golden fixtures.
+
+The implemented local registry defaults to `~/.config/lattice/config.yaml`, with `LATTICE_CONFIG` for isolated testing. `repositoryPaths` keys are `<project-id>/<repository-id>`; values are canonical absolute Git roots. The manifest can be selected explicitly without being registered. `storage init` is idempotent for schema v1, rejects a newer or unknown unversioned database, and does not create an active knowledge view.

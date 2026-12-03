@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "resolution-001",
+  "projectId": "synthetic-platform",
+  "knowledgeViewId": "view-001",
+  "observationIds": [
+    "obs-account-base-url"
+  ],
+  "status": "ambiguous",
+  "candidateIds": [
+    "account-service",
+    "account-service-v2"
+  ],
+  "evidenceRefs": [
+    "synthetic:fixture"
+  ]
+}

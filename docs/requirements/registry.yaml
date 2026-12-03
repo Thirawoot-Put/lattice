@@ -1,0 +1,677 @@
+schemaVersion: 1
+requirements:
+- id: REQ-ARC-001
+  kind: architecture_constraint
+  statement: Lattice is an independent Go modular-monolith engine and project repositories own project knowledge
+    and extensions.
+  decisionIds:
+  - D-008
+  - D-009
+  - D-010
+  - D-011
+  - D-018
+  - D-019
+  - D-020
+  - D-021
+  - D-022
+  - D-023
+  - D-024
+  - D-025
+  - D-026
+  - D-027
+  - D-176
+  - D-177
+  - D-178
+  - D-179
+  - D-180
+  - D-183
+  - D-184
+  - D-185
+  - D-186
+  - D-187
+  - D-188
+  - D-228
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-ARC-002
+  kind: architecture_constraint
+  statement: Core is local-first and LLM-independent; no external server, agent framework, vector database, dynamic
+    plugin framework or speculative infrastructure is required for v1.
+  decisionIds:
+  - D-028
+  - D-029
+  - D-030
+  - D-031
+  - D-043
+  - D-044
+  - D-045
+  - D-046
+  - D-047
+  - D-048
+  - D-049
+  - D-050
+  - D-051
+  - D-077
+  - D-125
+  - D-138
+  - D-149
+  - D-154
+  - D-200
+  - D-015
+  - D-146
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-ARC-003
+  kind: architecture_constraint
+  statement: One SQLite database per project is the sole persistent extracted-knowledge store; YAML holds human
+    configuration and JSON holds external machine contracts and export.
+  decisionIds:
+  - D-012
+  - D-025
+  - D-026
+  - D-027
+  - D-126
+  - D-127
+  - D-128
+  - D-129
+  - D-130
+  - D-131
+  - D-132
+  - D-139
+  - D-140
+  - D-141
+  - D-142
+  - D-143
+  - D-144
+  - D-150
+  - D-151
+  - D-181
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-ARC-004
+  kind: architecture_constraint
+  statement: Knowledge uses stable logical identities, versioned entities, typed relationships, distinct observations/bindings/resolution
+    and one consistent project knowledge view.
+  decisionIds:
+  - D-087
+  - D-088
+  - D-089
+  - D-090
+  - D-091
+  - D-092
+  - D-093
+  - D-094
+  - D-095
+  - D-096
+  - D-097
+  - D-098
+  - D-099
+  - D-100
+  - D-101
+  - D-102
+  - D-103
+  - D-104
+  - D-105
+  - D-136
+  - D-137
+  - D-182
+  - D-016
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-FUN-001
+  kind: functional
+  statement: Select, validate and inspect a project, its manifest and independent repository/service registrations.
+  decisionIds:
+  - D-018
+  - D-019
+  - D-020
+  - D-021
+  - D-022
+  - D-023
+  - D-024
+  - D-062
+  - D-070
+  - D-183
+  - D-184
+  - D-190
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-FUN-002
+  kind: functional
+  statement: Acquire exact Git revisions without implicit working-tree mutation and ingest changed repositories
+    into an atomically activated project knowledge view.
+  decisionIds:
+  - D-032
+  - D-033
+  - D-034
+  - D-035
+  - D-036
+  - D-037
+  - D-038
+  - D-039
+  - D-040
+  - D-052
+  - D-053
+  - D-054
+  - D-055
+  - D-056
+  - D-057
+  - D-058
+  - D-059
+  - D-060
+  - D-061
+  - D-062
+  - D-063
+  - D-064
+  - D-065
+  - D-066
+  - D-067
+  - D-068
+  - D-069
+  - D-132
+  - D-139
+  - D-142
+  - D-189
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-FUN-003
+  kind: functional
+  statement: Analyze supported Go source deterministically through a language-independent analyzer contract, preserving
+    partial knowledge and provenance.
+  decisionIds:
+  - D-043
+  - D-044
+  - D-045
+  - D-046
+  - D-047
+  - D-048
+  - D-049
+  - D-050
+  - D-071
+  - D-072
+  - D-073
+  - D-074
+  - D-075
+  - D-076
+  - D-077
+  - D-078
+  - D-079
+  - D-080
+  - D-081
+  - D-082
+  - D-083
+  - D-084
+  - D-085
+  - D-086
+  - D-101
+  - D-102
+  - D-103
+  - D-104
+  - D-105
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-FUN-004
+  kind: functional
+  statement: Search indexed text and run bounded domain-specific graph queries with explicit source freshness, coverage
+    and truncation.
+  decisionIds:
+  - D-072
+  - D-073
+  - D-074
+  - D-075
+  - D-076
+  - D-079
+  - D-081
+  - D-082
+  - D-097
+  - D-098
+  - D-133
+  - D-134
+  - D-135
+  - D-136
+  - D-137
+  - D-148
+  - D-158
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-FUN-005
+  kind: functional
+  statement: Create, validate and deduplicate evidence requests; preserve environment-aware human mappings, unresolved
+    candidates and resolution conflicts.
+  decisionIds:
+  - D-106
+  - D-107
+  - D-108
+  - D-109
+  - D-110
+  - D-111
+  - D-112
+  - D-113
+  - D-114
+  - D-115
+  - D-116
+  - D-117
+  - D-056
+  - D-057
+  - D-058
+  - D-093
+  - D-094
+  - D-095
+  - D-017
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-FUN-006
+  kind: functional
+  statement: Discover and invoke project tools using versioned, typed, stable machine contracts and explicit prerequisites.
+  decisionIds:
+  - D-118
+  - D-119
+  - D-120
+  - D-121
+  - D-122
+  - D-123
+  - D-124
+  - D-152
+  - D-153
+  - D-154
+  - D-155
+  - D-156
+  - D-157
+  - D-158
+  - D-159
+  - D-160
+  - D-161
+  - D-162
+  - D-145
+  - D-206
+  - D-014
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-FUN-007
+  kind: functional
+  statement: Support evidence-based system Q&A, debugging, impact assessment, implementation planning and regulatory
+    report tracing with explicit unknowns.
+  decisionIds:
+  - D-001
+  - D-002
+  - D-003
+  - D-004
+  - D-005
+  - D-006
+  - D-007
+  - D-163
+  - D-164
+  - D-165
+  - D-166
+  - D-167
+  - D-168
+  - D-169
+  - D-170
+  - D-171
+  - D-172
+  - D-173
+  - D-174
+  - D-175
+  - D-083
+  - D-099
+  - D-100
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-NFR-001
+  kind: non_functional
+  statement: Bound analyzer parallelism, persistence, traversal, execution time, output size and snapshot retention
+    using representative benchmarks.
+  decisionIds:
+  - D-038
+  - D-067
+  - D-068
+  - D-098
+  - D-137
+  - D-139
+  - D-140
+  - D-141
+  - D-143
+  - D-145
+  - D-148
+  - D-226
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-NFR-002
+  kind: non_functional
+  statement: Recover from partial ingestion, contention and crashes without exposing mixed or unverified project
+    views.
+  decisionIds:
+  - D-037
+  - D-040
+  - D-066
+  - D-097
+  - D-132
+  - D-142
+  - D-214
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-SEC-001
+  kind: security
+  statement: Keep credentials and sensitive runtime payloads out of shared artifacts; runtime inquiry is read-only
+    by default and mutating actions require explicit policy.
+  decisionIds:
+  - D-023
+  - D-054
+  - D-084
+  - D-104
+  - D-121
+  - D-145
+  - D-162
+  - D-168
+  - D-169
+  - D-174
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-GOV-001
+  kind: governance
+  statement: Use stable capability IDs, dependency-aware feature states, revision-aware evidence, definition of
+    done and existing-capability checks.
+  decisionIds:
+  - D-195
+  - D-196
+  - D-197
+  - D-198
+  - D-199
+  - D-200
+  - D-201
+  - D-202
+  - D-203
+  - D-204
+  - D-205
+  - D-206
+  - D-207
+  - D-208
+  - D-209
+  - D-123
+  - D-124
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-GOV-002
+  kind: governance
+  statement: Deliver vertical milestones with golden fixtures, failure/recovery testing, distinct core/project readiness
+    and human acceptance.
+  decisionIds:
+  - D-210
+  - D-211
+  - D-212
+  - D-213
+  - D-214
+  - D-215
+  - D-216
+  - D-086
+  - D-197
+  - D-198
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-GOV-003
+  kind: governance
+  statement: Maintain repository continuity, controlled specification amendments, usage-oriented manual, contract-driven
+    migration and evidence-based releases.
+  decisionIds:
+  - D-217
+  - D-218
+  - D-219
+  - D-220
+  - D-221
+  - D-222
+  - D-223
+  - D-224
+  - D-225
+  - D-226
+  - D-227
+  - D-013
+  - D-059
+  - D-060
+  - D-061
+  - D-101
+  - D-147
+  - D-191
+  - D-192
+  - D-193
+  - D-194
+  - D-196
+  coverageQuality: consolidated
+  verification: design review
+  scope: v1
+  status: specified
+- id: REQ-DEF-001
+  kind: deferred
+  statement: Named project baselines, knowledge export/import and dynamic plugins are deferred decisions; do not
+    add v1 implementation obligations.
+  decisionIds:
+  - D-041
+  - D-042
+  - D-051
+  coverageQuality: consolidated
+  verification: registry check
+  scope: deferred
+  status: specified
+- id: REQ-FUN-008
+  kind: functional
+  statement: CLI machine responses, explicit project selection and stable early error behavior.
+  decisionIds:
+  - D-010
+  - D-014
+  - D-021
+  - D-024
+  - D-159
+  - D-160
+  - D-228
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-01
+- id: REQ-FUN-009
+  kind: functional
+  statement: YAML manifest, shared relative paths, machine-local overrides, project isolation and schema-safe registration.
+  decisionIds:
+  - D-015
+  - D-022
+  - D-023
+  - D-027
+  - D-062
+  - D-183
+  - D-184
+  - D-188
+  - D-190
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-01
+- id: REQ-FUN-010
+  kind: functional
+  statement: Project, storage and prerequisite diagnostics expose view identity, freshness, schema compatibility
+    and recovery state.
+  decisionIds:
+  - D-066
+  - D-081
+  - D-082
+  - D-122
+  - D-151
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-18
+- id: REQ-FUN-011
+  kind: functional
+  statement: Go implementation knowledge includes symbols, types, functions, calls, routes, config, errors and exact
+    source locations.
+  decisionIds:
+  - D-044
+  - D-074
+  - D-075
+  - D-076
+  - D-078
+  - D-079
+  - D-080
+  - D-086
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-05
+- id: REQ-FUN-012
+  kind: functional
+  statement: Supported Resty outbound HTTP calls preserve method, route template, base URL/config and unresolved
+    destination evidence.
+  decisionIds:
+  - D-017
+  - D-080
+  - D-091
+  - D-113
+  - D-117
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-06
+- id: REQ-FUN-013
+  kind: functional
+  statement: PostgreSQL and SQL knowledge separates source operations from environment-specific physical datasource
+    binding.
+  decisionIds:
+  - D-080
+  - D-091
+  - D-103
+  - D-106
+  - D-120
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-07
+- id: REQ-FUN-014
+  kind: functional
+  statement: Redis knowledge records resource identity, key patterns and operation kinds without claiming concrete
+    dynamic keys.
+  decisionIds:
+  - D-080
+  - D-094
+  - D-106
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-08
+- id: REQ-FUN-015
+  kind: functional
+  statement: Kafka knowledge separates producers, consumers and logical topics from environment-specific physical
+    topic binding.
+  decisionIds:
+  - D-080
+  - D-091
+  - D-102
+  - D-112
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-09
+- id: REQ-FUN-016
+  kind: functional
+  statement: Gateway discovery preserves route rewriting and candidate backend destinations with source and environment
+    evidence.
+  decisionIds:
+  - D-017
+  - D-091
+  - D-113
+  - D-115
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-10
+- id: REQ-FUN-017
+  kind: functional
+  statement: Curated business knowledge has reviewed provenance and semantic freshness independent of code extraction.
+  decisionIds:
+  - D-083
+  - D-099
+  - D-100
+  - D-105
+  - D-163
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-13
+- id: REQ-FUN-018
+  kind: functional
+  statement: External analyzer/tool subprocesses use versioned JSON, explicit argv, execution bounds, cancellation
+    and redaction.
+  decisionIds:
+  - D-049
+  - D-144
+  - D-145
+  - D-156
+  - D-157
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-14
+- id: REQ-FUN-019
+  kind: functional
+  statement: Regulatory report lineage traces shared datasource, SQL/transformation and output field with explicit
+    partial results.
+  decisionIds:
+  - D-006
+  - D-083
+  - D-170
+  coverageQuality: consolidated
+  verification: planned capability acceptance
+  scope: v1
+  status: specified
+  normativeSections:
+  - BC-17

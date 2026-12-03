@@ -1,0 +1,6 @@
+schemaVersion: 1
+projectId: synthetic-platform
+name: Broken project
+repositories:
+  - id: account-api
+    source: https://example.invalid/account-api.git

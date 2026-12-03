@@ -1,0 +1,5 @@
+# Decision registry
+
+`registry.yaml` contains all 228 IDs. `status` records the final conversation summary: 225 confirmed, 3 deferred (D-041, D-042, D-051). The 38 formerly missing titles now have owner-recovered consolidated descriptions, explicitly marked non-verbatim. `contentQuality` and `coverage` disclose remaining limitations. `wordingSource` distinguishes a user confirmation line, an agent summary, a later amendment, and an owner-recovered consolidation. A title is a locator, not the full normative text. Amendments in `docs/open-questions.md` and the ADRs govern where earlier proposals conflict with later confirmation. Do not infer implementation from decision status.
+
+`behavioralAudit` assesses each decision by behavior, not link count. A normative section reference is included only after comparing the decision title/summary with the section. `insufficiently_specified` includes the exact missing information; partial coverage remains explicit. Verbatim historical wording is unavailable for many entries and is not implied by this behavioral assessment.

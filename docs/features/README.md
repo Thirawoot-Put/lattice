@@ -1,0 +1,5 @@
+# Feature registry
+
+Features are updated from actual implementation evidence. F-001, F-002, F-016 and F-017 are implemented with automated checks, awaiting Gate A. F-004 and F-018 are in progress because only their foundation subset works. Remaining features are planned. A feature becomes `implemented` only when a public entry point works and linked acceptance tests pass; `verified` additionally needs recorded acceptance evidence. Keep `implementationEvidence` and `acceptanceEvidence` null until then. Decision confirmation is not feature completion. Slice IDs refer to `../roadmap.md`.
+
+`status` follows the confirmed lifecycle: planned, in_progress, implemented, verified, blocked, deprecated. `implementationCompleteness` distinguishes none, partial and complete; `verificationState` and `runtimeAvailability` remain independent. The development agent must inspect actual code/tests before changing these fields. The planned registry is not the runtime binary capability list. Behavioral sections BC-01–BC-20 in the technical specification define capability boundaries; `normativeSections` locates them.

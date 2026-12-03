@@ -1,0 +1,9 @@
+schemaVersion: 1
+projectId: synthetic-platform
+name: Escape
+repositories:
+  - id: account-api
+    source: https://example.invalid/a.git
+    desiredRef: main
+mappings:
+  - ../secret.yaml

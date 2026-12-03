@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v1/requirement-registry.schema.json",
+  "title": "Requirements registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "requirements"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "statement",
+          "decisionIds",
+          "coverageQuality",
+          "verification",
+          "scope",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^REQ-(ARC|FUN|NFR|SEC|GOV|DEF)-[0-9]{3}$"
+          },
+          "kind": {
+            "enum": [
+              "functional",
+              "non_functional",
+              "architecture_constraint",
+              "security",
+              "governance",
+              "deferred"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 10
+          },
+          "decisionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^D-[0-9]{3}$"
+            }
+          },
+          "coverageQuality": {
+            "enum": [
+              "consolidated",
+              "summary_only"
+            ]
+          },
+          "verification": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "specified",
+              "open",
+              "deferred"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

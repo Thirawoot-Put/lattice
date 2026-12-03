@@ -1,0 +1,424 @@
+schemaVersion: 1
+criteria:
+- id: AC-001
+  featureId: F-001
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-ARC-003
+  - REQ-FUN-001
+  - REQ-FUN-008
+  - REQ-FUN-009
+  criterion: Valid YAML manifest selects the explicit project over the active-project setting; duplicate IDs, absent
+    required fields and unsafe local paths fail with stable errors without changing state.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase01.md#automated-checks
+  preconditions: A valid YAML manifest and empty or known local registry
+  action: Register then select explicit and active projects
+  expectedBehavior: Explicit selection wins; project state remains isolated
+  expectedFailureBehavior: Conflicting ID/path and missing project fail without changing registry
+- id: AC-002
+  featureId: F-002
+  requirementIds:
+  - REQ-FUN-001
+  - REQ-FUN-002
+  criterion: Registered repositories resolve desired refs to exact SHA pins without implicit fetch, pull, checkout
+    or reset; unavailable revisions report SOURCE_REVISION_UNAVAILABLE and leave checkouts unchanged.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase01.md#automated-checks
+  preconditions: Two local Git revisions and no fetch permission
+  action: Register repository and resolve desired ref
+  expectedBehavior: Exact SHA pin is reported; checkout remains untouched
+  expectedFailureBehavior: Unavailable revision fails without pull, checkout or reset
+- id: AC-003
+  featureId: F-003
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-ARC-003
+  - REQ-FUN-002
+  - REQ-FUN-003
+  - REQ-NFR-001
+  - REQ-NFR-002
+  - REQ-FUN-011
+  criterion: A reviewed Go golden fixture yields deterministic observations tied to exact SHA; failed analysis or
+    activation leaves the prior project knowledge view available.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Reviewed disposable Go fixture and prior active view
+  action: Analyze and activate a new view
+  expectedBehavior: Deterministic observations cite source SHA
+  expectedFailureBehavior: Failed analysis or activation preserves prior view
+- id: AC-004
+  featureId: F-004
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-ARC-002
+  - REQ-ARC-003
+  - REQ-ARC-004
+  - REQ-FUN-004
+  - REQ-NFR-002
+  criterion: A project uses one rebuildable SQLite derived store; WAL readers see one consistent knowledge view
+    referencing repository snapshots, including after migration failure and restart.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase01.md#automated-checks
+  preconditions: Authoritative YAML and pinned source with writable local state
+  action: Initialize and rebuild SQLite store
+  expectedBehavior: One store and consistent project view are queryable
+  expectedFailureBehavior: Migration failure preserves prior store and authoritative files
+- id: AC-005
+  featureId: F-005
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-003
+  - REQ-FUN-004
+  - REQ-NFR-001
+  - REQ-FUN-011
+  criterion: Search and graph queries return stable IDs and provenance; depth, node, edge, time and result limits
+    produce explicit truncation and partial coverage.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Indexed synthetic graph with known path and partial edge
+  action: Search and traverse with each bound
+  expectedBehavior: Exact/FTS result and path evidence report truncation
+  expectedFailureBehavior: Unsupported or missing edges yield partial coverage, not false absence
+- id: AC-006
+  featureId: F-006
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-002
+  - REQ-FUN-005
+  - REQ-FUN-013
+  - REQ-FUN-014
+  - REQ-FUN-016
+  criterion: EVR-001 style requests deduplicate by key; valid and invalid YAML mapping submissions are distinguished,
+    and proposed human mappings do not auto-confirm resolution.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Duplicate evidence requests and candidate mappings
+  action: Submit interactive and batch YAML evidence
+  expectedBehavior: Requests deduplicate; preview precedes accepted mapping
+  expectedFailureBehavior: Invalid/conflicting evidence remains reviewable
+- id: AC-007
+  featureId: F-007
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-002
+  - REQ-FUN-005
+  - REQ-NFR-001
+  - REQ-NFR-002
+  - REQ-FUN-010
+  - REQ-FUN-012
+  - REQ-FUN-016
+  criterion: Cross-repository resolution records candidate IDs and environment; unresolved, ambiguous and conflict
+    states never invent a target and persist across re-ingestion.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Two repositories with one ambiguous dependency
+  action: Change one repository and re-resolve
+  expectedBehavior: Candidates and freshness update without reanalyzing unchanged repository
+  expectedFailureBehavior: Conflict or no candidate remains explicit
+- id: AC-008
+  featureId: F-008
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-SEC-001
+  - REQ-FUN-008
+  - REQ-FUN-018
+  criterion: Tool discovery reports capability, versioned input/output contracts, prerequisites and trust mode;
+    unavailable or unauthorized invocation returns stable typed error.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Installed and unavailable project tools
+  action: Discover then invoke a declared capability
+  expectedBehavior: Contract and prerequisites are reported
+  expectedFailureBehavior: Unavailable/unauthorized tool returns typed error
+- id: AC-009
+  featureId: F-009
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-FUN-005
+  - REQ-FUN-006
+  - REQ-SEC-001
+  - REQ-FUN-013
+  criterion: Runtime inquiry is read-only by default, bounded and redacted; missing provider or permission yields
+    an explicit unavailable result without external mutation.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Configured and missing runtime provider
+  action: Run bounded read-only inquiry
+  expectedBehavior: Result is scoped, redacted and provenance-bearing
+  expectedFailureBehavior: Missing permission/provider yields error without mutation
+- id: AC-010
+  featureId: F-010
+  requirementIds:
+  - REQ-FUN-007
+  criterion: Structural reachability and reasoned impact are separate, cite evidence and uncertainty, and do not
+    claim complete coverage from partial analyzers.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Synthetic change and incomplete consumer graph
+  action: Run impact query
+  expectedBehavior: Structural and reasoned effects are separate
+  expectedFailureBehavior: Partial graph never claims complete impact
+- id: AC-011
+  featureId: F-011
+  requirementIds:
+  - REQ-FUN-007
+  - REQ-GOV-001
+  - REQ-GOV-003
+  criterion: Agent-independent skills load relevant context progressively, distinguish developer from operational
+    agent roles and expose only verified runtime capabilities.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Feature registry with planned and verified fixtures
+  action: Load agent skill context
+  expectedBehavior: Only verified binary capability is offered as available
+  expectedFailureBehavior: Planned feature is never reported as installed
+- id: AC-012
+  featureId: F-012
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-003
+  - REQ-FUN-006
+  - REQ-GOV-001
+  - REQ-GOV-003
+  criterion: Every considered legacy capability is inventoried and classified reuse, adapt, replace or retire against
+    Lattice contracts without blocking independent engine work.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Legacy capability inventory and Lattice contract
+  action: Classify migration candidate
+  expectedBehavior: Reuse/adapt/replace/retire decision cites parity evidence
+  expectedFailureBehavior: Unverified legacy behavior does not block new Engine
+- id: AC-013
+  featureId: F-013
+  requirementIds:
+  - REQ-FUN-007
+  criterion: Debug workflow records hypotheses, supporting/contradicting evidence, runtime unknowns and bounded
+    next actions; no inferred root cause is labeled verified.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Hypothesis and mixed static/runtime evidence
+  action: Run debug workflow
+  expectedBehavior: Supporting and contradicting evidence and unknowns appear
+  expectedFailureBehavior: Insufficient evidence does not produce verified root cause
+- id: AC-014
+  featureId: F-014
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-007
+  - REQ-FUN-017
+  - REQ-FUN-019
+  criterion: Synthetic regulatory report field tracing links source, SQL/transformation and output with provenance;
+    unknown lineage remains explicit and is reviewed by a human.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Synthetic report lineage with missing transformation
+  action: Trace report field
+  expectedBehavior: Known lineage cites source and curated rule
+  expectedFailureBehavior: Gap yields partial lineage and evidence request
+- id: AC-015
+  featureId: F-015
+  requirementIds:
+  - REQ-GOV-001
+  - REQ-GOV-002
+  - REQ-GOV-003
+  criterion: Release gate checks version compatibility, functional and failure tests, measured performance targets,
+    limitations and milestone human acceptance against one revision.
+  verificationMethod: automated contract/integration checks plus milestone review
+  status: planned
+  evidenceRefs: []
+  preconditions: Candidate release revision and test evidence
+  action: Run release gate
+  expectedBehavior: Compatibility, benchmark and human evidence are checked
+  expectedFailureBehavior: Missing acceptance blocks release readiness
+- id: AC-016
+  featureId: F-016
+  requirementIds:
+  - REQ-FUN-008
+  criterion: One parseable response envelope on stdout with stable code; Early error omits/nulls project and view
+    context.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase01.md#automated-checks
+  preconditions: No selected project and valid/invalid CLI inputs
+  action: Invoke --json commands
+  expectedBehavior: One parseable response envelope on stdout with stable code
+  expectedFailureBehavior: Early error omits/nulls project and view context
+- id: AC-017
+  featureId: F-017
+  requirementIds:
+  - REQ-FUN-009
+  criterion: Relative paths resolve within project; overrides stay local; Duplicate key/ID, traversal or symlink
+    escape fails closed.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase01.md#automated-checks
+  preconditions: YAML manifest, shared paths and local overrides
+  action: Load and validate configuration
+  expectedBehavior: Relative paths resolve within project; overrides stay local
+  expectedFailureBehavior: Duplicate key/ID, traversal or symlink escape fails closed
+- id: AC-018
+  featureId: F-018
+  requirementIds:
+  - REQ-FUN-010
+  criterion: Schema, WAL, view, revision and prerequisites are disclosed; Missing project/store and newer schema
+    are diagnosed without mutation.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase01.md#automated-checks
+  preconditions: Valid and incompatible local SQLite stores
+  action: Run doctor and storage info --json
+  expectedBehavior: Schema, WAL, view, revision and prerequisites are disclosed
+  expectedFailureBehavior: Missing project/store and newer schema are diagnosed without mutation
+- id: AC-019
+  featureId: F-019
+  requirementIds:
+  - REQ-FUN-011
+  criterion: Stable IDs and source locations match expected output; Reflection/dynamic patterns report partial coverage.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: planned
+  evidenceRefs: []
+  preconditions: Reviewed Go source golden fixture
+  action: Extract symbols, calls, routes and config
+  expectedBehavior: Stable IDs and source locations match expected output
+  expectedFailureBehavior: Reflection/dynamic patterns report partial coverage
+- id: AC-020
+  featureId: F-020
+  requirementIds:
+  - REQ-FUN-012
+  - REQ-FUN-011
+  - REQ-FUN-013
+  - REQ-FUN-014
+  - REQ-FUN-015
+  - REQ-FUN-016
+  criterion: Method/path/base config and unique target are evidenced; Dynamic/ambiguous destination remains candidate
+    or unresolved.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: planned
+  evidenceRefs: []
+  preconditions: Resty literal and dynamic outbound calls
+  action: Extract and resolve destinations
+  expectedBehavior: Method/path/base config and unique target are evidenced
+  expectedFailureBehavior: Dynamic/ambiguous destination remains candidate or unresolved
+- id: AC-021
+  featureId: F-021
+  requirementIds:
+  - REQ-FUN-013
+  - REQ-FUN-011
+  - REQ-FUN-012
+  - REQ-FUN-014
+  - REQ-FUN-015
+  criterion: Known tables/columns and source locations are reported; Dynamic SQL remains partial; missing DB adapter
+    does not block ingestion.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: planned
+  evidenceRefs: []
+  preconditions: Static and dynamically composed SQL fixture
+  action: Extract datastore operations
+  expectedBehavior: Known tables/columns and source locations are reported
+  expectedFailureBehavior: Dynamic SQL remains partial; missing DB adapter does not block ingestion
+- id: AC-022
+  featureId: F-022
+  requirementIds:
+  - REQ-FUN-014
+  - REQ-FUN-011
+  - REQ-FUN-012
+  - REQ-FUN-013
+  - REQ-FUN-015
+  criterion: Key pattern and operation type cite source; Dynamic key does not become concrete inventory.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: planned
+  evidenceRefs: []
+  preconditions: Literal and dynamic Redis keys
+  action: Extract resource and operation observations
+  expectedBehavior: Key pattern and operation type cite source
+  expectedFailureBehavior: Dynamic key does not become concrete inventory
+- id: AC-023
+  featureId: F-023
+  requirementIds:
+  - REQ-FUN-015
+  - REQ-FUN-011
+  - REQ-FUN-012
+  - REQ-FUN-013
+  - REQ-FUN-014
+  criterion: Physical cluster/topic is bound only by config evidence; Multiple bindings remain ambiguous.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: planned
+  evidenceRefs: []
+  preconditions: Producer/consumer with environment bindings
+  action: Extract and resolve logical topic
+  expectedBehavior: Physical cluster/topic is bound only by config evidence
+  expectedFailureBehavior: Multiple bindings remain ambiguous
+- id: AC-024
+  featureId: F-024
+  requirementIds:
+  - REQ-FUN-016
+  - REQ-FUN-012
+  criterion: Rewrite and destination evidence are separate; Unsupported rewrite reports partial candidates.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: planned
+  evidenceRefs: []
+  preconditions: Gateway route and rewrite configuration
+  action: Resolve public route to upstream operation
+  expectedBehavior: Rewrite and destination evidence are separate
+  expectedFailureBehavior: Unsupported rewrite reports partial candidates
+- id: AC-025
+  featureId: F-025
+  requirementIds:
+  - REQ-FUN-017
+  - REQ-FUN-019
+  criterion: Rule owner, provenance and staleness reason are returned; Stale rule is not silently rewritten.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: planned
+  evidenceRefs: []
+  preconditions: Reviewed business rule with changed source revision
+  action: Query semantic knowledge freshness
+  expectedBehavior: Rule owner, provenance and staleness reason are returned
+  expectedFailureBehavior: Stale rule is not silently rewritten
+- id: AC-026
+  featureId: F-026
+  requirementIds:
+  - REQ-FUN-019
+  - REQ-FUN-017
+  criterion: Candidate report fields cite datasource and transformation evidence; Missing SQL does not imply complete
+    report impact.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: planned
+  evidenceRefs: []
+  preconditions: Two reports sharing a datasource
+  action: Query shared impact/lineage
+  expectedBehavior: Candidate report fields cite datasource and transformation evidence
+  expectedFailureBehavior: Missing SQL does not imply complete report impact
+- id: AC-027
+  featureId: F-027
+  requirementIds:
+  - REQ-FUN-018
+  criterion: Versioned JSON and limits are enforced; Timeout, cancellation, oversized output and secret exposure
+    fail safely.
+  verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
+  status: planned
+  evidenceRefs: []
+  preconditions: Declared external analyzer and malformed output
+  action: Invoke with bounded argv contract
+  expectedBehavior: Versioned JSON and limits are enforced
+  expectedFailureBehavior: Timeout, cancellation, oversized output and secret exposure fail safely

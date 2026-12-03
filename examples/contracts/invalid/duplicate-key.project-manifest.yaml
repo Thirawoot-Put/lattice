@@ -1,0 +1,8 @@
+schemaVersion: 1
+projectId: first
+projectId: second
+name: Duplicate key
+repositories:
+  - id: account-api
+    source: https://example.invalid/a.git
+    desiredRef: main

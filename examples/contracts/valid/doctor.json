@@ -1,0 +1,11 @@
+{
+  "projectId": null,
+  "overall": "blocked",
+  "checks": [
+    {
+      "id": "project-selection",
+      "status": "fail",
+      "message": "No project selected"
+    }
+  ]
+}

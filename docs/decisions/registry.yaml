@@ -1,0 +1,4087 @@
+schemaVersion: 1
+authority: Confirmed status from conversation; recovered summaries from owner Phase 00 brief; none are verbatim
+  historical decision text
+decisions:
+- id: D-001
+  title: รองรับ 50+ Repositories
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 8f07db41-fc14-41a6-89b2-557d2f000157
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-002
+  title: รองรับ End-to-End Debugging
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 8f07db41-fc14-41a6-89b2-557d2f000157
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-003
+  title: รองรับ Jira Impact Analysis
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 8f07db41-fc14-41a6-89b2-557d2f000157
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-16
+    missingInformation: Jira issue input contract, issue-to-system mapping and evidence-backed impact output are
+      not defined.
+- id: D-004
+  title: รองรับ Feature Implementation
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 8f07db41-fc14-41a6-89b2-557d2f000157
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-005
+  title: รองรับ Human-in-the-loop Mapping
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 8f07db41-fc14-41a6-89b2-557d2f000157
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-006
+  title: รองรับ Regulatory Report
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 8f07db41-fc14-41a6-89b2-557d2f000157
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  - REQ-FUN-019
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-17
+    missingInformation: null
+- id: D-007
+  title: AI Agent Driven Development
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 8f07db41-fc14-41a6-89b2-557d2f000157
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-008
+  title: Structured Knowledge Graph Model
+  status: confirmed
+  group: foundation
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-009
+  title: Deterministic Extraction + AI Enrichment
+  status: confirmed
+  group: foundation
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-13
+    missingInformation: null
+- id: D-010
+  title: Modular Monolith + CLI
+  status: confirmed
+  group: foundation
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-008
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-011
+  title: Engine implementation language
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-012
+  title: SQLite primary knowledge store (amended from earlier storage proposal)
+  status: confirmed
+  group: foundation
+  wordingSource: amendment
+  sourceTurn: e74aad06-3e48-47a4-9f60-c10c188df7e8
+  exactDecisionTextAvailable: false
+  note: Later SQLite amendment controls
+  contentQuality: title_or_summary_only
+  amendment: SQLite is the sole persistent extracted-knowledge store; JSON remains external protocol/inspection/export;
+    no redundant extraction JSON.
+  requirementIds:
+  - REQ-ARC-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-013
+  title: Migration strategy
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  amendment: Design-first independent Lattice implementation; optional contract-driven migration from legacy.
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-014
+  title: Agent interface
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-FUN-008
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-015
+  title: Local-first, Shareable Configuration
+  status: confirmed
+  group: foundation
+  wordingSource: agentMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-009
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-016
+  title: Layered Knowledge Granularity
+  status: confirmed
+  group: foundation
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-017
+  title: Multi-source Gateway Resolution
+  status: confirmed
+  group: foundation
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  - REQ-FUN-012
+  - REQ-FUN-016
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-10
+    missingInformation: null
+- id: D-018
+  title: แยก Engine และ Project Manifest
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: agentMessage
+  sourceTurn: a3ead174-1afd-47f6-ae7e-d2722ef09f79
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-019
+  title: Engine สามารถ Reuse กับหลาย Projects
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: agentMessage
+  sourceTurn: a3ead174-1afd-47f6-ae7e-d2722ef09f79
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-020
+  title: Project เป็นเจ้าของ Ingested Knowledge
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: agentMessage
+  sourceTurn: a3ead174-1afd-47f6-ae7e-d2722ef09f79
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-021
+  title: รองรับ Project Switching
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: agentMessage
+  sourceTurn: a3ead174-1afd-47f6-ae7e-d2722ef09f79
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-001
+  - REQ-FUN-008
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-022
+  title: Project-specific Mapping และ Configuration
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: agentMessage
+  sourceTurn: a3ead174-1afd-47f6-ae7e-d2722ef09f79
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-001
+  - REQ-FUN-009
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-023
+  title: Project Context Isolation
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-001
+  - REQ-SEC-001
+  - REQ-FUN-009
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-024
+  title: Active & Explicit Project
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-001
+  - REQ-FUN-008
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-025
+  title: Authoritative / Derived Data Separation
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-ARC-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-026
+  title: Generic Workflow + Project Extension (principle)
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-ARC-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-027
+  title: Manifest & Knowledge Schema Versioning
+  status: confirmed
+  group: engine-project boundary
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-ARC-003
+  - REQ-FUN-009
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-028
+  title: Local-first architecture
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: agentMessage
+  sourceTurn: 48da7362-e3a1-45a7-a00a-3ac97f955cbe
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-029
+  title: Share manifest, mappings, business knowledge
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: agentMessage
+  sourceTurn: 48da7362-e3a1-45a7-a00a-3ac97f955cbe
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-030
+  title: Ingested knowledge เก็บ Local
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: agentMessage
+  sourceTurn: 48da7362-e3a1-45a7-a00a-3ac97f955cbe
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-031
+  title: รองรับ Shared Knowledge ในอนาคต
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: agentMessage
+  sourceTurn: 48da7362-e3a1-45a7-a00a-3ac97f955cbe
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-032
+  title: รองรับ Re-ingestion
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: agentMessage
+  sourceTurn: 48da7362-e3a1-45a7-a00a-3ac97f955cbe
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-033
+  title: Repository default branch
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: agentMessage
+  sourceTurn: 48da7362-e3a1-45a7-a00a-3ac97f955cbe
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-034
+  title: รองรับ Branch switching
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: agentMessage
+  sourceTurn: 48da7362-e3a1-45a7-a00a-3ac97f955cbe
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-035
+  title: Revision-aware Knowledge
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-036
+  title: Knowledge Branch ≠ Git Checkout
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-037
+  title: Atomic Snapshot Activation
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-NFR-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-038
+  title: Repository-level Incremental V1
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-NFR-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-039
+  title: Single Active Snapshot per Repository
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-040
+  title: Cross-repository Re-resolution
+  status: confirmed
+  group: local-first and revisions
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-NFR-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-041
+  title: Named Project Baselines
+  status: deferred
+  group: local-first and revisions
+  wordingSource: agentMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-DEF-001
+  coverage: deferred
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-042
+  title: Knowledge Export / Import
+  status: deferred
+  group: local-first and revisions
+  wordingSource: agentMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-DEF-001
+  coverage: deferred
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-043
+  title: Language-agnostic Engine Architecture
+  status: confirmed
+  group: language strategy
+  wordingSource: agentMessage
+  sourceTurn: 94a4911c-065c-4f4b-8439-2821e211581d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-044
+  title: Go เป็น Primary Supported Language ใน V1
+  status: confirmed
+  group: language strategy
+  wordingSource: agentMessage
+  sourceTurn: 94a4911c-065c-4f4b-8439-2821e211581d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-003
+  - REQ-FUN-011
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-045
+  title: รองรับการเพิ่มภาษาอื่นในอนาคต
+  status: confirmed
+  group: language strategy
+  wordingSource: agentMessage
+  sourceTurn: 94a4911c-065c-4f4b-8439-2821e211581d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-046
+  title: Language-independent Knowledge Contract
+  status: confirmed
+  group: language strategy
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-047
+  title: Analyzer Interface & Registry
+  status: confirmed
+  group: language strategy
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-048
+  title: Repository Analysis Profiles
+  status: confirmed
+  group: language strategy
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-049
+  title: Native & External Analyzer Support
+  status: confirmed
+  group: language strategy
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-003
+  - REQ-FUN-018
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-050
+  title: Partial Knowledge Support
+  status: confirmed
+  group: language strategy
+  wordingSource: userMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-051
+  title: Dynamic Plugin System
+  status: deferred
+  group: language strategy
+  wordingSource: agentMessage
+  sourceTurn: febac0d5-a44a-48e4-977a-542f6ae20315
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-DEF-001
+  coverage: deferred
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-052
+  title: Git Revision เป็น Default Source Acquisition
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-053
+  title: Explicit Fetch + Sync Policy
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-054
+  title: Working Tree Safety
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-SEC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-055
+  title: Extraction / Resolution Separation
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-056
+  title: Mandatory Knowledge Provenance
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-057
+  title: Typed Human Mapping Contract
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-058
+  title: Static vs Runtime Evidence Separation
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-059
+  title: Specification-driven Development
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-GOV-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-060
+  title: Mandatory Feature Acceptance Criteria
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-GOV-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-061
+  title: Mandatory User Manual & Roadmap Maintenance
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-GOV-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-062
+  title: Shared Registry + Local Repository Paths
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-001
+  - REQ-FUN-002
+  - REQ-FUN-009
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-063
+  title: Remote-tracking Ref as Default
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-064
+  title: Desired Branch / Active Snapshot Separation
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-065
+  title: Source Provider Abstraction
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-066
+  title: Multi-dimensional Knowledge Freshness
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-NFR-002
+  - REQ-FUN-010
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-067
+  title: Fingerprint-based Invalidation
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-NFR-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-068
+  title: Bounded Parallel Ingestion
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-NFR-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-069
+  title: Working Tree Overlay Deferred
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-070
+  title: Repository / Service Identity Separation
+  status: confirmed
+  group: source acquisition
+  wordingSource: userMessage
+  sourceTurn: 068a405e-df48-4398-8854-e1bbd38da653
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-071
+  title: Knowledge Index, Not Source Duplication
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-072
+  title: Four Knowledge Retrieval Strategies
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-073
+  title: Mandatory System & Integration Knowledge
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-074
+  title: Implementation Index & Best-effort Call Graph
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-004
+  - REQ-FUN-011
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-075
+  title: On-demand Semantic Analysis
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-004
+  - REQ-FUN-011
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-076
+  title: Revision-aware Source Retrieval
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-004
+  - REQ-FUN-011
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-02
+    missingInformation: null
+- id: D-077
+  title: LLM-independent Ingestion
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-078
+  title: API & Event Field Metadata
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-011
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-079
+  title: Error & Log Statement Index
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-004
+  - REQ-FUN-011
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-080
+  title: Technology-specific Knowledge Capabilities
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-011
+  - REQ-FUN-012
+  - REQ-FUN-013
+  - REQ-FUN-014
+  - REQ-FUN-015
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-081
+  title: Explicit Knowledge Quality States
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-004
+  - REQ-FUN-010
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-082
+  title: Knowledge Coverage Reporting
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-004
+  - REQ-FUN-010
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-083
+  title: Regulatory Shared Knowledge Model
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-007
+  - REQ-FUN-017
+  - REQ-FUN-019
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-084
+  title: Sensitive & Runtime Data Exclusion
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-SEC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-15
+    missingInformation: null
+- id: D-085
+  title: Advanced Analysis Deferred
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-086
+  title: Supported Patterns Based on Codebase Sampling
+  status: confirmed
+  group: knowledge scope
+  wordingSource: userMessage
+  sourceTurn: 4c48a6cb-778b-4641-b0e0-03670be492c1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-GOV-002
+  - REQ-FUN-011
+  coverage: summary_only
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-05
+    missingInformation: null
+- id: D-087
+  title: Hybrid Knowledge Model
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-088
+  title: Logical Identity & Entity Version Separation
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-089
+  title: Deterministic Identity Rules
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-04
+    missingInformation: Exact logical-ID namespace, normalization, rename and collision rules are not defined.
+- id: D-090
+  title: Typed Relationship Registry
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-04
+    missingInformation: The relationship-type registry lacks a reviewed complete set of edge types, directions and
+      allowed endpoint types.
+- id: D-091
+  title: First-class Integration Operations
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-012
+  - REQ-FUN-013
+  - REQ-FUN-015
+  - REQ-FUN-016
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-04
+    missingInformation: Stable identity and schema for first-class integration operations are not defined.
+- id: D-092
+  title: Evidence as First-class Model
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-093
+  title: Observation / Binding / Resolution Separation
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-094
+  title: Generic Resource Binding Concept
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-005
+  - REQ-FUN-014
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-095
+  title: First-class Unresolved Dependencies
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-096
+  title: Project Knowledge View
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-097
+  title: Consistent Query View
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-004
+  - REQ-NFR-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-03
+    missingInformation: null
+- id: D-098
+  title: Bounded Graph Traversal
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-004
+  - REQ-NFR-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-099
+  title: Curated Semantic Knowledge
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-007
+  - REQ-FUN-017
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-13
+    missingInformation: null
+- id: D-100
+  title: Semantic Knowledge Freshness
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-007
+  - REQ-FUN-017
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-13
+    missingInformation: null
+- id: D-101
+  title: Legacy Analyzer Inventory Before Implementation
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  amendment: Inventory existing analyzers and capabilities before deciding reuse/adaptation; legacy source is not
+    a blocking dependency.
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-003
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-102
+  title: Kafka Configuration-based Resolution
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-003
+  - REQ-FUN-015
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-09
+    missingInformation: null
+- id: D-103
+  title: Reuse Existing psql Connection Mechanism
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-003
+  - REQ-FUN-013
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-07
+    missingInformation: null
+- id: D-104
+  title: No Embedded Credential or SSH Manager in V1
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-003
+  - REQ-SEC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-15
+    missingInformation: null
+- id: D-105
+  title: Expected / Implemented / Runtime Behavior Separation
+  status: confirmed
+  group: knowledge model
+  wordingSource: userMessage
+  sourceTurn: ba62c889-a8b5-44b5-ae40-bb7369d48e9b
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-003
+  - REQ-FUN-017
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-106
+  title: Logical / Physical Mapping Separation
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  - REQ-FUN-013
+  - REQ-FUN-014
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-107
+  title: Typed Evidence Request Model
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-108
+  title: Deduplicated Evidence Requests
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-109
+  title: Human-readable Evidence Interface
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-110
+  title: Interactive & Batch Evidence Submission
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-11
+    missingInformation: Batch evidence submission file format, transaction boundary and partial-failure behavior
+      are not defined.
+- id: D-111
+  title: Evidence Validation & Preview
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-11
+    missingInformation: Evidence preview response, validation errors and side-effect boundary are not defined.
+- id: D-112
+  title: Environment-aware Binding
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  - REQ-FUN-015
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-113
+  title: Multi-stage Dependency Resolution
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  - REQ-FUN-012
+  - REQ-FUN-016
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-10
+    missingInformation: null
+- id: D-114
+  title: Evidence-based Automatic Resolution
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-115
+  title: Explicit Conflict Handling
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  - REQ-FUN-016
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-116
+  title: Mapping Lifecycle Independent of Ingestion
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-117
+  title: Resolution Explainability
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-005
+  - REQ-FUN-012
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-11
+    missingInformation: null
+- id: D-118
+  title: Capability-based Tool Discovery
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-15
+    missingInformation: null
+- id: D-119
+  title: Project-specific Tool Registry
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-15
+    missingInformation: Project tool registry YAML shape and override/precedence rules are not defined.
+- id: D-120
+  title: Database Adapter Independence
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-FUN-013
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-07
+    missingInformation: null
+- id: D-121
+  title: Tool Trust & Permission Policy
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-SEC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-15
+    missingInformation: null
+- id: D-122
+  title: Tool Availability & Prerequisite Reporting
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-FUN-010
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-15
+    missingInformation: null
+- id: D-123
+  title: Machine-readable Feature Registry
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-GOV-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-124
+  title: Existing Capability Check Before Implementation
+  status: confirmed
+  group: mapping and resolution
+  wordingSource: userMessage
+  sourceTurn: 492b0dce-6399-491d-8f74-a44c2a927591
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-GOV-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-125
+  title: Minimal Runtime Infrastructure
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: The core Engine requires no external database server, Redis, Kafka or LLM API.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-ARC-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-126
+  title: One SQLite Database per Project
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: e74aad06-3e48-47a4-9f60-c10c188df7e8
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-127
+  title: Relational storage with typed JSON metadata where appropriate
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: 3bd6d3cb-e025-43d5-b71b-ac82eece6dec
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-128
+  title: Authoritative Files, Derived Database
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: e74aad06-3e48-47a4-9f60-c10c188df7e8
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-129
+  title: Use-case-oriented Storage Abstraction
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: e74aad06-3e48-47a4-9f60-c10c188df7e8
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-130
+  title: Strict Versioned Data Contracts
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Apply structural and semantic validation to public contracts.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-ARC-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-131
+  title: YAML for human configuration, JSON for machine communication
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: 3bd6d3cb-e025-43d5-b71b-ac82eece6dec
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-132
+  title: Explicit Storage Migration & Rebuild
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Upgrade or rebuild derived knowledge explicitly without destroying authoritative data.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-ARC-003
+  - REQ-FUN-002
+  - REQ-NFR-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-133
+  title: Indexed SQL Search
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: caa4f0a8-deb3-469c-855e-ff2176bb092d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-134
+  title: SQLite FTS5
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: caa4f0a8-deb3-469c-855e-ff2176bb092d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-135
+  title: Go + SQL Graph Traversal
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: caa4f0a8-deb3-469c-855e-ff2176bb092d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-136
+  title: Domain-specific Graph Query Semantics
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Execution flow, impact, events and resource usage use distinct relationship filters over shared traversal
+    primitives.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-004
+  coverage: consolidated
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-137
+  title: Explicit Query Limits & Partial Results
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Bound traversal and disclose truncation or incomplete results.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-004
+  - REQ-NFR-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-138
+  title: Vector Search Deferred
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Embeddings and vector databases are not V1 core dependencies.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-ARC-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-139
+  title: Serialized Persistence
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: caa4f0a8-deb3-469c-855e-ff2176bb092d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  - REQ-FUN-002
+  - REQ-NFR-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-140
+  title: SQLite WAL
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: caa4f0a8-deb3-469c-855e-ff2176bb092d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  - REQ-NFR-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-141
+  title: Project-level Mutation Lock
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: caa4f0a8-deb3-469c-855e-ff2176bb092d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  - REQ-NFR-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-142
+  title: Atomic Snapshot Activation
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: caa4f0a8-deb3-469c-855e-ff2176bb092d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  - REQ-FUN-002
+  - REQ-NFR-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-143
+  title: Snapshot Retention
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: caa4f0a8-deb3-469c-855e-ff2176bb092d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  - REQ-NFR-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-144
+  title: JSON-based subprocess protocol for contract-aware external tools
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: 3bd6d3cb-e025-43d5-b71b-ac82eece6dec
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  - REQ-FUN-018
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-14
+    missingInformation: null
+- id: D-145
+  title: Structured Tool Execution Safety
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Explicit executables and arguments, bounded execution, cancellation, output limits and secret handling.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-NFR-001
+  - REQ-SEC-001
+  - REQ-FUN-018
+  coverage: consolidated
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-14
+    missingInformation: External subprocess invocation/result schema and concrete cancellation/secret-handling fields
+      are not defined.
+- id: D-146
+  title: Portable Knowledge Before Centralized Server
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Future shared knowledge begins with validated portable artifacts before introducing centralized infrastructure.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-ARC-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-147
+  title: Prefer Re-ingestion for Legacy Derived Data
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Rebuild extracted knowledge while preserving reviewed human mappings where possible.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-148
+  title: Benchmark-driven Optimization
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Introduce additional complexity only when representative evidence justifies it.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-FUN-004
+  - REQ-NFR-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-149
+  title: Minimal Dependency Selection
+  status: confirmed
+  group: storage and technology
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Select libraries based on actual requirements and avoid unnecessary frameworks.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-ARC-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-150
+  title: No redundant persistent extraction JSON
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: 3bd6d3cb-e025-43d5-b71b-ac82eece6dec
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-151
+  title: Mandatory knowledge inspection and JSON export
+  status: confirmed
+  group: storage and technology
+  wordingSource: agentMessage
+  sourceTurn: 3bd6d3cb-e025-43d5-b71b-ac82eece6dec
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  - REQ-FUN-010
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-18
+    missingInformation: Knowledge inspection and JSON export command, payload schema and redaction policy are not
+      defined.
+- id: D-152
+  title: Hybrid Workflow Execution
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-14
+    missingInformation: null
+- id: D-153
+  title: Tool / Adapter / Workflow / Skill Separation
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-14
+    missingInformation: null
+- id: D-154
+  title: No Embedded Agent Framework
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-FUN-006
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-14
+    missingInformation: null
+- id: D-155
+  title: Generic Workflow with Project-specific Instructions
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-14
+    missingInformation: null
+- id: D-156
+  title: Unified Tool Discovery & Invocation
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-FUN-018
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-14
+    missingInformation: null
+- id: D-157
+  title: Engine-managed and Agent-managed Tool Modes
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-FUN-018
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-14
+    missingInformation: null
+- id: D-158
+  title: Shared Query Primitives and Domain Queries
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-004
+  - REQ-FUN-006
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-12
+    missingInformation: null
+- id: D-159
+  title: Common Structured Response Envelope
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-FUN-008
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-14
+    missingInformation: null
+- id: D-160
+  title: Stable Machine Output and Error Codes
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-FUN-008
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-14
+    missingInformation: null
+- id: D-161
+  title: Provider-neutral Runtime Inquiry Contracts
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-15
+    missingInformation: null
+- id: D-162
+  title: Read-only Runtime Inquiry by Default
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-SEC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-15
+    missingInformation: null
+- id: D-163
+  title: Evidence-based System and Business Q&A
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  - REQ-FUN-017
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-13
+    missingInformation: null
+- id: D-164
+  title: Hypothesis-driven Debug Workflow
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-165
+  title: Structural Impact vs Reasoned Impact Separation
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-166
+  title: Classified Impact Assessment
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-167
+  title: System-level and Repository-level Implementation Plan
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-168
+  title: Action-based Human Approval Policy
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  - REQ-SEC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-169
+  title: Working Tree Verification Before Implementation
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  - REQ-SEC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-170
+  title: Specialized Regulatory Report Workflow
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  - REQ-FUN-019
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-171
+  title: Lightweight Task Context and Artifacts
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-16
+    missingInformation: Task artifact identity, lifecycle, storage and retention contract are not defined.
+- id: D-172
+  title: Workflow Completion and Verification Criteria
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: partially_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-173
+  title: Agent-independent Skill Instructions
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-174
+  title: No Raw Sensitive Data in Task Artifacts
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  - REQ-SEC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-175
+  title: Workflow Outputs with Evidence and Unknowns
+  status: confirmed
+  group: tools and workflows
+  wordingSource: userMessage
+  sourceTurn: 4f1198c5-dbef-4bca-a393-ccd3edddda1d
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-007
+  coverage: summary_only
+  behavioralAudit:
+    classification: fully_specified
+    normativeSections:
+    - BC-16
+    missingInformation: null
+- id: D-176
+  title: Independent Engine and Project Repositories
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-177
+  title: Flexible Physical Workspace Layout
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-178
+  title: Responsibility-oriented Go Packages
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-179
+  title: Progressive Package Creation
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-180
+  title: Shared Analyzer Context and Language Packages
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-181
+  title: Single SQLite Storage Implementation
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-182
+  title: Shared Knowledge Query Implementation
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-004
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-04
+    missingInformation: null
+- id: D-183
+  title: Manifest as Single Project Entry Point
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-001
+  - REQ-FUN-009
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-184
+  title: Relative Shared Paths and Local Overrides
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-001
+  - REQ-FUN-009
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-185
+  title: Technology-grouped Mapping with Optional Sharding
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-01
+    missingInformation: Technology-grouped mapping directory/file layout and optional sharding rules are not defined.
+- id: D-186
+  title: Curated Knowledge Separate from Derived Knowledge
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-187
+  title: Project Extension Ownership
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-188
+  title: Local Configuration and Runtime State Separation
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-009
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-189
+  title: Scoped Rebuild and Cleanup
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-18
+    missingInformation: null
+- id: D-190
+  title: Minimal Global Project Registry
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-FUN-001
+  - REQ-FUN-009
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null
+- id: D-191
+  title: Generic Skills with Project Workflow Composition
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-GOV-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: insufficiently_specified
+    normativeSections:
+    - BC-19
+    missingInformation: Generic skill plus project workflow composition interface and precedence rules are not defined.
+- id: D-192
+  title: Versioned Public Contract Directory
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-GOV-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-193
+  title: Single Documentation Ownership
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-GOV-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-194
+  title: Structured Decision Registry with Selective ADRs
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-GOV-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-195
+  title: Feature Registry as Implementation Status Authority
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-GOV-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-196
+  title: Human Manual and Technical Spec Separation
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-GOV-001
+  - REQ-GOV-003
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-197
+  title: Colocated Unit Tests and Separate Integration Tests
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-GOV-001
+  - REQ-GOV-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-198
+  title: Synthetic Microservice Platform Fixtures
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-GOV-001
+  - REQ-GOV-002
+  coverage: summary_only
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-199
+  title: Explicit Git Ownership and Generated State Exclusion
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-GOV-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-200
+  title: No Speculative Infrastructure or Empty Modules
+  status: confirmed
+  group: repository structure
+  wordingSource: userMessage
+  sourceTurn: b4ebedd5-daf0-452f-87bd-cb28c15491f1
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-GOV-001
+  coverage: summary_only
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-20
+    missingInformation: null
+- id: D-201
+  title: Stable Capability-based Feature IDs
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: IDs represent verifiable capabilities rather than individual implementation tasks.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-202
+  title: Structured Feature Dependencies
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Record prerequisites, specification references and acceptance criteria.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-203
+  title: Explicit Feature Status Lifecycle
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: planned, in_progress, implemented, verified, blocked and deprecated.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-204
+  title: Revision-aware Verification Evidence
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Verification must reference the implementation revision or equivalent fingerprint.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-205
+  title: Development and Operational Agent Separation
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Distinguish agents developing Lattice from agents using it.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-206
+  title: Runtime Capability Discovery
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Discover capabilities supported by the actual installed binary, not merely planned features.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-GOV-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-207
+  title: Progressive Agent Context Loading
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Load governance documents and relevant specification sections incrementally.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-208
+  title: Mandatory Existing Capability Gate
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Inspect existing code, tests and registries, then reuse, extend or implement according to actual gaps.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-209
+  title: Feature Definition of Done
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Require implementation, applicable tests, contracts, documentation and limitations.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-001
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-210
+  title: Vertical Slice Development
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Deliver end-to-end capabilities before expanding coverage.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-211
+  title: Capability-based Implementation Milestones
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Define dependencies and usable milestone exit criteria.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-212
+  title: Early End-to-end Architecture Validation
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Validate Git acquisition, analysis, SQLite, mapping, resolution and querying early.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-213
+  title: Golden Fixture-based Analyzer Tests
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Compare extracted results against reviewed expected outputs.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-214
+  title: Failure and Recovery Testing
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Verify consistency, partial failures, crash recovery and contention.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-NFR-002
+  - REQ-GOV-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-215
+  title: Milestone-based Human Acceptance
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Human acceptance occurs at meaningful capability milestones.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-216
+  title: Separate Core and Project Readiness
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Distinguish generic Engine readiness from actual project integration readiness.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-002
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-217
+  title: Repository-based Development Continuity
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Git, specification, feature registry and tests provide durable agent context.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-218
+  title: Progressive Specification Change Control
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Distinguish internal implementation changes, public contract changes and architectural amendments.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-219
+  title: Explicit Approval for Architectural Amendments
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Agents cannot approve changes to confirmed architecture themselves.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-220
+  title: Usage-oriented User Manual
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Document workflows, prerequisites, side effects, expected results and troubleshooting.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-221
+  title: Capability-based Legacy Migration
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Reuse, adapt, replace or retire existing tools according to new contracts.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-222
+  title: Independent New Engine Implementation
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Legacy source code is not a blocking dependency.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-223
+  title: Versioned Releases and Compatibility Checks
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Manage Engine, manifest, storage, analyzer, tool and public interface compatibility.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-224
+  title: Minimal Binary Distribution
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Begin with a Go binary and installation instructions.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: security_or_governance_requirement
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-225
+  title: Automated Governance Validation
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Validate registries, contract consistency and references.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-226
+  title: Benchmark-defined Performance Targets
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Establish numeric performance thresholds from representative measurements.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-NFR-001
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-227
+  title: Evidence-based Release Readiness
+  status: confirmed
+  group: development governance and migration
+  wordingSource: owner_recovered_consolidation
+  sourceTurn: null
+  exactDecisionTextAvailable: false
+  note: Recovered by owner-provided Phase 00 brief; not a verbatim historical quote
+  summary: Require applicable functional, technical and human acceptance evidence.
+  contentQuality: consolidated_not_verbatim
+  requirementIds:
+  - REQ-GOV-003
+  coverage: consolidated
+  behavioralAudit:
+    classification: verification_or_review_gate
+    normativeSections:
+    - BC-19
+    missingInformation: null
+- id: D-228
+  title: Engine Identity & CLI Naming Convention
+  status: confirmed
+  group: identity
+  wordingSource: agentMessage
+  sourceTurn: f3c83ea9-ec72-4972-b381-5491b10cd015
+  exactDecisionTextAvailable: false
+  note: null
+  contentQuality: title_or_summary_only
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-FUN-008
+  coverage: summary_only
+  behavioralAudit:
+    classification: architecture_constraint
+    normativeSections:
+    - BC-01
+    missingInformation: null

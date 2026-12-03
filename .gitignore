@@ -1,0 +1,7 @@
+.state/
+*.db
+*.db-wal
+*.db-shm
+.local/
+.venv/
+/bin/

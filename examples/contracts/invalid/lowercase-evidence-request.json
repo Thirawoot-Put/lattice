@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "evr-001",
+  "projectId": "synthetic-platform",
+  "kind": "mapping",
+  "subjectId": "obs-account-base-url",
+  "question": "Which service?",
+  "status": "pending"
+}

@@ -1,0 +1,8 @@
+{
+  "projectId": "synthetic-platform",
+  "path": "/local/.state/knowledge.db",
+  "schemaVersion": 1,
+  "walMode": true,
+  "knowledgeViewId": null,
+  "recoveryState": "clean"
+}

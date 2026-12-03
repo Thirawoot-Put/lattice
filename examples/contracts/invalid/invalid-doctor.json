@@ -1,0 +1,12 @@
+{
+  "projectId": null,
+  "overall": "ready",
+  "checks": [
+    {
+      "id": "project-selection",
+      "status": "unknown",
+      "message": "No project selected",
+      "extra": "unexpected"
+    }
+  ]
+}

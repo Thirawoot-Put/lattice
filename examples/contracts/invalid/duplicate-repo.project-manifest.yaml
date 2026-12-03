@@ -1,0 +1,10 @@
+schemaVersion: 1
+projectId: synthetic-platform
+name: Duplicate repo
+repositories:
+  - id: account-api
+    source: https://example.invalid/a.git
+    desiredRef: main
+  - id: account-api
+    source: https://example.invalid/b.git
+    desiredRef: main

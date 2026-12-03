@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v1/project-status.schema.json",
+  "title": "Project status data",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "projectId",
+    "manifestPath",
+    "knowledgeViewId",
+    "repositories",
+    "coverage"
+  ],
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]*$"
+    },
+    "manifestPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "knowledgeViewId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "unknown"
+      ]
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repositoryId",
+          "desiredRef",
+          "activeRevision",
+          "freshness"
+        ],
+        "properties": {
+          "repositoryId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._-]*$"
+          },
+          "desiredRef": {
+            "type": "string"
+          },
+          "activeRevision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "freshness": {
+            "enum": [
+              "fresh",
+              "stale",
+              "missing",
+              "not_checked"
+            ]
+          },
+          "desiredRevision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      }
+    }
+  }
+}

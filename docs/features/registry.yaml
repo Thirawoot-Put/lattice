@@ -1,0 +1,1112 @@
+schemaVersion: 1
+statusAuthority: Actual implementation evidence, never design confirmation
+features:
+- id: F-001
+  name: Project registration, selection and isolation
+  status: implemented
+  decisionIds:
+  - D-018
+  - D-021
+  - D-024
+  - D-027
+  - D-183
+  - D-190
+  contract: contracts/v1/project-manifest.schema.json
+  slice: S1
+  implementationEvidence: docs/verification/phase01.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  responsibility: Project registration, selection and isolation
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-016
+  - F-017
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-ARC-003
+  - REQ-FUN-001
+  - REQ-FUN-008
+  - REQ-FUN-009
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/project-manifest.schema.json
+  acceptanceCriteriaIds:
+  - AC-001
+  implementationRefs:
+  - internal/project/project.go
+  - cmd/lattice/main.go
+  verificationRefs:
+  - internal/project/project_test.go
+  - tests/cli_test.go
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Automated checks passed; Human Acceptance Gate A remains open.
+  implementationCompleteness: complete
+  verificationState: partial
+  runtimeAvailability: available
+  normativeSections: []
+- id: F-002
+  name: Repository registration and source pins
+  status: implemented
+  decisionIds:
+  - D-032
+  - D-035
+  - D-052
+  - D-070
+  contract: contracts/v1/project-manifest.schema.json
+  slice: S1
+  implementationEvidence: docs/verification/phase01.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  responsibility: Repository registration and source pins
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-001
+  - F-017
+  requirementIds:
+  - REQ-FUN-001
+  - REQ-FUN-002
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/project-manifest.schema.json
+  acceptanceCriteriaIds:
+  - AC-002
+  implementationRefs:
+  - internal/project/project.go
+  - cmd/lattice/main.go
+  verificationRefs:
+  - internal/project/project_test.go
+  - tests/cli_test.go
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Automated checks passed; Human Acceptance Gate A remains open.
+  implementationCompleteness: complete
+  verificationState: partial
+  runtimeAvailability: available
+  normativeSections: []
+- id: F-003
+  name: Go source ingestion and atomic snapshots
+  status: planned
+  decisionIds:
+  - D-037
+  - D-038
+  - D-043
+  - D-044
+  - D-047
+  - D-142
+  contract: contracts/v1/observation.schema.json
+  slice: S2
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Go source ingestion and atomic snapshots
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-002
+  requirementIds:
+  - REQ-ARC-002
+  - REQ-ARC-003
+  - REQ-FUN-002
+  - REQ-FUN-003
+  - REQ-NFR-001
+  - REQ-NFR-002
+  - REQ-FUN-011
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/observation.schema.json
+  acceptanceCriteriaIds:
+  - AC-003
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-004
+  name: Knowledge storage and revision-aware query
+  status: in_progress
+  decisionIds:
+  - D-008
+  - D-012
+  - D-087
+  - D-097
+  - D-125
+  - D-181
+  contract: contracts/v1/query.schema.json
+  slice: S2
+  implementationEvidence: docs/verification/phase01.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  responsibility: Knowledge storage and revision-aware query
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-001
+  - F-017
+  requirementIds:
+  - REQ-ARC-001
+  - REQ-ARC-002
+  - REQ-ARC-003
+  - REQ-ARC-004
+  - REQ-FUN-004
+  - REQ-NFR-002
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/query.schema.json
+  acceptanceCriteriaIds:
+  - AC-004
+  implementationRefs:
+  - internal/storage/storage.go
+  - cmd/lattice/main.go
+  verificationRefs:
+  - internal/storage/storage_test.go
+  - tests/cli_test.go
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - SQLite initialization, schema compatibility, WAL and empty view lifecycle work; source ingestion and revision-aware
+    queries remain Phase 02+ work.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-005
+  name: Source search and bounded graph traversal
+  status: planned
+  decisionIds:
+  - D-072
+  - D-076
+  - D-098
+  - D-133
+  - D-134
+  - D-135
+  contract: contracts/v1/query.schema.json
+  slice: S3
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Source search and bounded graph traversal
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-003
+  - F-004
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-003
+  - REQ-FUN-004
+  - REQ-NFR-001
+  - REQ-FUN-011
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/query.schema.json
+  acceptanceCriteriaIds:
+  - AC-005
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-006
+  name: Evidence requests and human mappings
+  status: planned
+  decisionIds:
+  - D-057
+  - D-092
+  - D-106
+  - D-107
+  - D-111
+  - D-115
+  contract: contracts/v1/evidence-request.schema.json
+  slice: S4
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Evidence requests and human mappings
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-004
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-002
+  - REQ-FUN-005
+  - REQ-FUN-013
+  - REQ-FUN-014
+  - REQ-FUN-016
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/evidence-request.schema.json
+  acceptanceCriteriaIds:
+  - AC-006
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-007
+  name: Cross-repository resolution and freshness
+  status: planned
+  decisionIds:
+  - D-040
+  - D-066
+  - D-067
+  - D-093
+  - D-113
+  - D-117
+  contract: contracts/v1/mapping.schema.json
+  slice: S4
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Cross-repository resolution and freshness
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-003
+  - F-006
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-002
+  - REQ-FUN-005
+  - REQ-NFR-001
+  - REQ-NFR-002
+  - REQ-FUN-010
+  - REQ-FUN-012
+  - REQ-FUN-016
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/mapping.schema.json
+  acceptanceCriteriaIds:
+  - AC-007
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-008
+  name: Tool discovery and structured invocation
+  status: planned
+  decisionIds:
+  - D-118
+  - D-119
+  - D-121
+  - D-156
+  - D-159
+  - D-160
+  contract: contracts/v1/tool.schema.json
+  slice: S5
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Tool discovery and structured invocation
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-001
+  requirementIds:
+  - REQ-FUN-006
+  - REQ-SEC-001
+  - REQ-FUN-008
+  - REQ-FUN-018
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/tool.schema.json
+  acceptanceCriteriaIds:
+  - AC-008
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-009
+  name: Runtime inquiry adapters
+  status: planned
+  decisionIds:
+  - D-058
+  - D-120
+  - D-121
+  - D-161
+  - D-162
+  contract: contracts/v1/tool.schema.json
+  slice: S6
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Runtime inquiry adapters
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-008
+  requirementIds:
+  - REQ-FUN-002
+  - REQ-FUN-005
+  - REQ-FUN-006
+  - REQ-SEC-001
+  - REQ-FUN-013
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/tool.schema.json
+  acceptanceCriteriaIds:
+  - AC-009
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-010
+  name: Structural and reasoned impact assessment
+  status: planned
+  decisionIds:
+  - D-003
+  - D-165
+  - D-166
+  - D-175
+  contract: contracts/v1/response.schema.json
+  slice: S6
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Structural and reasoned impact assessment
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-005
+  - F-007
+  requirementIds:
+  - REQ-FUN-007
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/response.schema.json
+  acceptanceCriteriaIds:
+  - AC-010
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-011
+  name: Agent skills and documentation
+  status: planned
+  decisionIds:
+  - D-007
+  - D-173
+  - D-191
+  - D-196
+  - D-201
+  contract: contracts/v1/response.schema.json
+  slice: S7
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Agent skills and documentation
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-008
+  requirementIds:
+  - REQ-FUN-007
+  - REQ-GOV-001
+  - REQ-GOV-003
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/response.schema.json
+  acceptanceCriteriaIds:
+  - AC-011
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-012
+  name: Capability-based legacy migration
+  status: planned
+  decisionIds:
+  - D-101
+  - D-124
+  - D-221
+  - D-222
+  contract: contracts/v1/response.schema.json
+  slice: S7
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Capability-based legacy migration
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-003
+  - F-008
+  requirementIds:
+  - REQ-ARC-004
+  - REQ-FUN-003
+  - REQ-FUN-006
+  - REQ-GOV-001
+  - REQ-GOV-003
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/response.schema.json
+  acceptanceCriteriaIds:
+  - AC-012
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-013
+  name: Hypothesis-driven debugging
+  status: planned
+  decisionIds:
+  - D-002
+  - D-164
+  - D-175
+  contract: contracts/v1/response.schema.json
+  slice: S6
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Hypothesis-driven debugging
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-005
+  - F-009
+  requirementIds:
+  - REQ-FUN-007
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/response.schema.json
+  acceptanceCriteriaIds:
+  - AC-013
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-014
+  name: Regulatory report lineage workflow
+  status: planned
+  decisionIds:
+  - D-006
+  - D-083
+  - D-170
+  contract: contracts/v1/response.schema.json
+  slice: S6
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Regulatory report lineage workflow
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-005
+  - F-007
+  - F-026
+  requirementIds:
+  - REQ-FUN-003
+  - REQ-FUN-007
+  - REQ-FUN-017
+  - REQ-FUN-019
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/response.schema.json
+  acceptanceCriteriaIds:
+  - AC-014
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-015
+  name: Release and compatibility verification
+  status: planned
+  decisionIds:
+  - D-197
+  - D-198
+  - D-223
+  - D-225
+  - D-227
+  contract: contracts/v1/response.schema.json
+  slice: S7
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Release and compatibility verification
+  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  dependencies:
+  - F-011
+  - F-012
+  requirementIds:
+  - REQ-GOV-001
+  - REQ-GOV-002
+  - REQ-GOV-003
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/response.schema.json
+  acceptanceCriteriaIds:
+  - AC-015
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections: []
+- id: F-016
+  name: CLI foundation and machine response envelope
+  status: implemented
+  decisionIds:
+  - D-010
+  - D-014
+  - D-159
+  - D-160
+  - D-228
+  contract: contracts/v1/response.schema.json
+  slice: S1
+  implementationEvidence: docs/verification/phase01.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  responsibility: CLI foundation and machine response envelope
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies: []
+  requirementIds:
+  - REQ-FUN-008
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/response.schema.json
+  acceptanceCriteriaIds:
+  - AC-016
+  implementationRefs:
+  - cmd/lattice/main.go
+  verificationRefs:
+  - tests/cli_test.go
+  - scripts/acceptance_phase01.py
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Canonical lattice binary works; optional lat install alias and release packaging remain later milestones.
+  implementationCompleteness: complete
+  verificationState: partial
+  runtimeAvailability: available
+  normativeSections:
+  - BC-19
+- id: F-017
+  name: YAML manifest and machine-local configuration
+  status: implemented
+  decisionIds:
+  - D-027
+  - D-062
+  - D-183
+  - D-184
+  - D-188
+  contract: contracts/v1/local-config.schema.json
+  slice: S1
+  implementationEvidence: docs/verification/phase01.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  responsibility: YAML manifest and machine-local configuration
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-016
+  requirementIds:
+  - REQ-FUN-009
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/local-config.schema.json
+  acceptanceCriteriaIds:
+  - AC-017
+  implementationRefs:
+  - internal/project/project.go
+  verificationRefs:
+  - internal/project/project_test.go
+  - tests/cli_test.go
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Automated checks passed; Human Acceptance Gate A remains open.
+  implementationCompleteness: complete
+  verificationState: partial
+  runtimeAvailability: available
+  normativeSections:
+  - BC-01
+- id: F-018
+  name: Project doctor and storage diagnostics
+  status: in_progress
+  decisionIds:
+  - D-066
+  - D-081
+  - D-082
+  - D-122
+  - D-151
+  contract: contracts/v1/doctor.schema.json
+  slice: S1
+  implementationEvidence: docs/verification/phase01.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  responsibility: Project doctor and storage diagnostics
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-001
+  - F-004
+  requirementIds:
+  - REQ-FUN-010
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/doctor.schema.json
+  acceptanceCriteriaIds:
+  - AC-018
+  implementationRefs:
+  - cmd/lattice/main.go
+  - internal/storage/storage.go
+  verificationRefs:
+  - tests/cli_test.go
+  - scripts/acceptance_phase01.py
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Project, Git and storage diagnostics work; analyzer and runtime-adapter readiness are reported unknown until
+    later phases.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
+  normativeSections:
+  - BC-18
+- id: F-019
+  name: Go implementation knowledge
+  status: planned
+  decisionIds:
+  - D-044
+  - D-074
+  - D-078
+  - D-079
+  - D-086
+  contract: contracts/v1/observation.schema.json
+  slice: S3
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Go implementation knowledge
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-003
+  - F-005
+  requirementIds:
+  - REQ-FUN-011
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/observation.schema.json
+  acceptanceCriteriaIds:
+  - AC-019
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections:
+  - BC-05
+- id: F-020
+  name: Resty outbound HTTP evidence and endpoint resolution
+  status: planned
+  decisionIds:
+  - D-017
+  - D-080
+  - D-091
+  - D-113
+  contract: contracts/v1/resolution.schema.json
+  slice: S4
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Resty outbound HTTP evidence and endpoint resolution
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-019
+  - F-007
+  requirementIds:
+  - REQ-FUN-012
+  - REQ-FUN-011
+  - REQ-FUN-013
+  - REQ-FUN-014
+  - REQ-FUN-015
+  - REQ-FUN-016
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/resolution.schema.json
+  acceptanceCriteriaIds:
+  - AC-020
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections:
+  - BC-06
+- id: F-021
+  name: PostgreSQL datasource and SQL operation knowledge
+  status: planned
+  decisionIds:
+  - D-080
+  - D-103
+  - D-106
+  contract: contracts/v1/observation.schema.json
+  slice: S4
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: PostgreSQL datasource and SQL operation knowledge
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-019
+  - F-007
+  requirementIds:
+  - REQ-FUN-013
+  - REQ-FUN-011
+  - REQ-FUN-012
+  - REQ-FUN-014
+  - REQ-FUN-015
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/observation.schema.json
+  acceptanceCriteriaIds:
+  - AC-021
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections:
+  - BC-07
+- id: F-022
+  name: Redis resource and operation knowledge
+  status: planned
+  decisionIds:
+  - D-080
+  - D-094
+  contract: contracts/v1/observation.schema.json
+  slice: S4
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Redis resource and operation knowledge
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-019
+  - F-007
+  requirementIds:
+  - REQ-FUN-014
+  - REQ-FUN-011
+  - REQ-FUN-012
+  - REQ-FUN-013
+  - REQ-FUN-015
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/observation.schema.json
+  acceptanceCriteriaIds:
+  - AC-022
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections:
+  - BC-08
+- id: F-023
+  name: Kafka producer, consumer and topic knowledge
+  status: planned
+  decisionIds:
+  - D-080
+  - D-102
+  - D-112
+  contract: contracts/v1/resolution.schema.json
+  slice: S4
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Kafka producer, consumer and topic knowledge
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-019
+  - F-007
+  requirementIds:
+  - REQ-FUN-015
+  - REQ-FUN-011
+  - REQ-FUN-012
+  - REQ-FUN-013
+  - REQ-FUN-014
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/resolution.schema.json
+  acceptanceCriteriaIds:
+  - AC-023
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections:
+  - BC-09
+- id: F-024
+  name: Gateway discovery and route rewriting
+  status: planned
+  decisionIds:
+  - D-017
+  - D-113
+  - D-115
+  contract: contracts/v1/resolution.schema.json
+  slice: S4
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Gateway discovery and route rewriting
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-020
+  - F-007
+  requirementIds:
+  - REQ-FUN-016
+  - REQ-FUN-012
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/resolution.schema.json
+  acceptanceCriteriaIds:
+  - AC-024
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections:
+  - BC-10
+- id: F-025
+  name: Curated business rules and semantic freshness
+  status: planned
+  decisionIds:
+  - D-083
+  - D-099
+  - D-100
+  contract: contracts/v1/knowledge-view.schema.json
+  slice: S4
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Curated business rules and semantic freshness
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-004
+  - F-006
+  requirementIds:
+  - REQ-FUN-017
+  - REQ-FUN-019
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/knowledge-view.schema.json
+  acceptanceCriteriaIds:
+  - AC-025
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections:
+  - BC-13
+- id: F-026
+  name: Regulatory shared datasource analysis
+  status: planned
+  decisionIds:
+  - D-006
+  - D-083
+  - D-170
+  contract: contracts/v1/response.schema.json
+  slice: S6
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: Regulatory shared datasource analysis
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-021
+  - F-007
+  requirementIds:
+  - REQ-FUN-019
+  - REQ-FUN-017
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/response.schema.json
+  acceptanceCriteriaIds:
+  - AC-026
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections:
+  - BC-17
+- id: F-027
+  name: External analyzer and tool subprocess contract
+  status: planned
+  decisionIds:
+  - D-049
+  - D-144
+  - D-145
+  contract: contracts/v1/tool.schema.json
+  slice: S5
+  implementationEvidence: null
+  acceptanceEvidence: null
+  responsibility: External analyzer and tool subprocess contract
+  scope: Independently implementable capability with separate implementation and runtime status.
+  dependencies:
+  - F-003
+  - F-008
+  requirementIds:
+  - REQ-FUN-018
+  specificationRefs:
+  - docs/technical-specification.md
+  - docs/contracts-and-lifecycle.md
+  publicInterfaces:
+  - contracts/v1/tool.schema.json
+  acceptanceCriteriaIds:
+  - AC-027
+  implementationRefs: []
+  verificationRefs: []
+  documentationRefs:
+  - docs/manual.md
+  - docs/roadmap.md
+  limitations:
+  - Not implemented or verified
+  implementationCompleteness: none
+  verificationState: none
+  runtimeAvailability: unknown
+  normativeSections:
+  - BC-14

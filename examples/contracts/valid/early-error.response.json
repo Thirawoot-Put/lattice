@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "coverage": "unknown",
+  "unknowns": [
+    "no project selected"
+  ],
+  "truncated": false,
+  "error": {
+    "code": "PROJECT_NOT_SELECTED",
+    "message": "Select a project"
+  },
+  "operation": "query"
+}

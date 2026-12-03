@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "projectId": "synthetic-platform",
+  "knowledgeViewId": "view-001",
+  "coverage": "partial",
+  "unknowns": [
+    "report-worker source not ingested"
+  ],
+  "truncated": false,
+  "data": [],
+  "repositorySnapshotIds": [
+    "repo-snap-001"
+  ],
+  "operation": "query"
+}
