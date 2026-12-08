@@ -1,0 +1,12 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://lattice.local/contracts/v1/knowledge-status.schema.json",
+ "title":"Project knowledge freshness status",
+ "type":"object","additionalProperties":false,
+ "required":["schemaVersion","projectId","knowledgeViewId","repositories","manifestFreshness","mappingFreshness","semanticFreshness","analyzerFreshness","runtimeFreshness","staleMappings","coverage"],
+ "properties":{
+  "schemaVersion":{"const":1},"projectId":{"type":"string"},"knowledgeViewId":{"type":"string","minLength":1},
+  "repositories":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["repositoryId","desiredRef","desiredRevision","activeRevision","freshness","remoteNotChecked"],"properties":{"repositoryId":{"type":"string"},"desiredRef":{"type":"string"},"desiredRevision":{"type":["string","null"]},"activeRevision":{"type":"string"},"freshness":{"enum":["current","stale","unavailable"]},"remoteNotChecked":{"type":"boolean"}}}},
+  "manifestFreshness":{"enum":["current","stale","unknown"]},"mappingFreshness":{"enum":["current","stale","unknown"]},"semanticFreshness":{"enum":["current","stale","unknown","not_indexed"]},"analyzerFreshness":{"enum":["current","stale","unknown"]},"runtimeFreshness":{"const":"not_checked"},"staleMappings":{"type":"array","items":{"type":"string"}},"coverage":{"enum":["partial","unknown","complete"]}
+ }
+}

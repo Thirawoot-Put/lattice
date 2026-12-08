@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-const AnalyzerVersion = "go-http-v1"
+const AnalyzerVersion = "go-implementation-v2"
 
 type Provenance struct {
 	Kind      string `json:"kind"`
@@ -172,13 +172,19 @@ func Analyze(projectID string, s Source) ([]Observation, error) {
 		})
 		add := func(kind string, node ast.Node, attrs map[string]any, quality string) {
 			line := fs.Position(node.Pos()).Line
-			id := stable("obs-", projectID, s.RepositoryID, s.Revision, s.Profile, path, strconv.Itoa(line), kind)
+			id := stable("obs-", projectID, s.RepositoryID, s.Revision, s.Profile, path, strconv.Itoa(line), strconv.Itoa(fs.Position(node.Pos()).Column), strconv.Itoa(fs.Position(node.End()).Offset), kind)
 			lid := stable("ent-", projectID, s.RepositoryID, path, strconv.Itoa(line), kind)
+			if key, ok := attrs["identityKey"].(string); ok {
+				lid = stable("ent-", projectID, s.RepositoryID, key)
+				delete(attrs, "identityKey")
+			}
 			all = append(all, Observation{1, id, projectID, s.RepositoryID, s.Revision, AnalyzerVersion, kind, lid, attrs, []Provenance{{"source", s.RepositoryID + "@" + s.Revision + ":" + path, line}}, quality})
 		}
 		if baseKey != "" {
 			add("config-reference", baseNode, map[string]any{"key": baseKey, "role": "http-base-url"}, "known")
 		}
+		analyzeStructure(file, path, add)
+		analyzeIntegrations(file, path, add)
 		ast.Inspect(file, func(n ast.Node) bool {
 			c, ok := n.(*ast.CallExpr)
 			if !ok {
@@ -227,6 +233,11 @@ func Analyze(projectID string, s Source) ([]Observation, error) {
 			return true
 		})
 	}
+	gateway, err := analyzeGateway(projectID, s)
+	if err != nil {
+		return nil, err
+	}
+	all = append(all, gateway...)
 	sort.Slice(all, func(i, j int) bool { return all[i].ID < all[j].ID })
 	return all, nil
 }

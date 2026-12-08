@@ -1,6 +1,6 @@
 # Confirmed implementation roadmap
 
-Phase 00 technical reconciliation and human acceptance passed on 2026-12-03. Phase 01 has a working foundation and Human Acceptance Gate A passed. Phase 02 has an automated end-to-end HTTP slice; Human Acceptance Gate B remains open. Other capabilities remain planned or partial. Phases are milestones; S1–S7 are subordinate technical slices, not replacements for the confirmed roadmap. Human acceptance is milestone-based. Core Engine readiness and project integration readiness are separate reports. Numeric performance thresholds require representative measurements.
+Phase 00 technical reconciliation and human acceptance passed on 2026-12-03. Phase 01 has a working foundation and Human Acceptance Gate A passed. Phase 02 and Human Acceptance Gate B passed on 2026-12-08. Phases 03–05 have working implementations and automated checks; Human Acceptance Gate C remains open. Broader feature scopes remain in progress where documented. Phases are milestones; S1–S7 are subordinate technical slices, not replacements for the confirmed roadmap. Human acceptance is milestone-based. Core Engine readiness and project integration readiness are separate reports. Numeric performance thresholds require representative measurements.
 
 | Phase | Prerequisites | Feature references | Deliverables | Measurable exit criteria |
 | --- | --- | --- | --- | --- |

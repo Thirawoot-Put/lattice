@@ -5,3 +5,5 @@ JSON Schema Draft 2020-12 contracts govern machine payloads and parsed human YAM
 Phase 01 success `data` payloads have dedicated `project-status`, `doctor` and `storage-info` schemas. `response.schema.json` remains the common envelope; early failures may omit project and knowledge-view context. These payloads are public contracts, not implemented commands.
 
 Phase 02 additions: `ingest-result.schema.json` validates activation and repository reuse; `query-result.schema.json` validates the bounded HTTP query data. The common `response.schema.json` remains the CLI envelope. `observation.schema.json`, `resolution.schema.json`, `evidence-request.schema.json` and `mapping.schema.json` validate the corresponding records.
+
+Phase 05 adds `knowledge-status.schema.json` for separate source, manifest, mapping, analyzer, semantic and runtime freshness, and `recovery-result.schema.json` for scoped staging cleanup. `query-result.schema.json` now permits exact `get` results. The ingest result includes `staleMappings`; a stale accepted mapping never changes a new observation automatically.

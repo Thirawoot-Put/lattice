@@ -1,10 +1,13 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"lattice/internal/knowledge"
 	"lattice/internal/project"
 	"lattice/internal/storage"
+	"os"
 	"path/filepath"
 	"sort"
 	"strconv"
@@ -38,36 +41,9 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 		if _, err := storage.Init(m.ProjectID, root); err != nil {
 			return failure(op, classify(err, "STORAGE_ERROR"), err.Error(), id)
 		}
-		snaps := []storage.Snapshot{}
-		analyzed := []string{}
-		reused := []string{}
-		for _, r := range m.Repositories {
-			checkout := c.RepositoryPaths[project.RepositoryKey(m.ProjectID, r.ID)]
-			if checkout == "" {
-				return failure(op, "SOURCE_REVISION_UNAVAILABLE", "local checkout not registered for "+r.ID, id)
-			}
-			profile := fmt.Sprintf("manifest-v%d|%s|%s", m.SchemaVersion, r.Language, strings.Join(r.Services, ","))
-			rev, err := project.ResolveRevision(checkout, r.DesiredRef)
-			if err != nil {
-				return failure(op, "SOURCE_REVISION_UNAVAILABLE", err.Error(), id)
-			}
-			if s, ok, err := storage.ExistingSnapshot(m.ProjectID, root, r.ID, rev, profile); err != nil {
-				return failure(op, "STORAGE_ERROR", err.Error(), id)
-			} else if ok {
-				snaps = append(snaps, s)
-				reused = append(reused, r.ID)
-				continue
-			}
-			service := ""
-			if len(r.Services) > 0 {
-				service = r.Services[0]
-			}
-			obs, err := knowledge.Analyze(m.ProjectID, knowledge.Source{RepositoryID: r.ID, Checkout: checkout, Revision: rev, Service: service, Profile: profile})
-			if err != nil {
-				return failure(op, "ANALYSIS_FAILED", err.Error(), id)
-			}
-			snaps = append(snaps, storage.Snapshot{ID: storage.SnapshotID(m.ProjectID, r.ID, rev, profile), RepositoryID: r.ID, SourceRevision: rev, Observations: obs, Profile: profile})
-			analyzed = append(analyzed, r.ID)
+		snaps, analyzed, reused, acquireFault := acquireSnapshots(m, c)
+		if acquireFault != nil {
+			return failure(op, acquireFault.Code, acquireFault.Message, id)
 		}
 		maps, err := mappings(m)
 		if err != nil {
@@ -77,10 +53,14 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 		for _, s := range snaps {
 			pre.Observations = append(pre.Observations, s.Observations...)
 		}
-		if err := storage.ValidateMappings(pre, maps); err != nil {
+		if err := storage.ValidateMappings(pre, maps, true); err != nil {
 			return failure(op, "INVALID_MAPPING", err.Error(), id)
 		}
-		result, err := storage.Activate(m.ProjectID, root, snaps, maps, analyzed, reused)
+		meta, err := viewMetadata(m)
+		if err != nil {
+			return failure(op, "INVALID_MANIFEST", err.Error(), id)
+		}
+		result, err := storage.Activate(m.ProjectID, root, snaps, maps, analyzed, reused, meta)
 		if err != nil {
 			return failure(op, "INGEST_FAILED", err.Error(), id)
 		}
@@ -114,7 +94,11 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 		if submitted.Status != "accepted" {
 			return failure(op, "INVALID_MAPPING", "submit requires status: accepted", id)
 		}
-		result, err := storage.Activate(m.ProjectID, root, storage.SnapshotSet(v), maps, nil, repoIDs(v.RepositorySnapshots))
+		meta, err := viewMetadata(m)
+		if err != nil {
+			return failure(op, "INVALID_MANIFEST", err.Error(), id)
+		}
+		result, err := storage.Activate(m.ProjectID, root, storage.SnapshotSet(v), maps, nil, repoIDs(v.RepositorySnapshots), meta)
 		if err != nil {
 			return failure(op, "INGEST_FAILED", err.Error(), id)
 		}
@@ -133,6 +117,9 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 				continue
 			}
 			o, _ := storage.Observation(v, r.ObservationIDs[0])
+			if o.EntityType != "http-outbound" {
+				continue
+			}
 			candidates := []string{}
 			for _, route := range v.Observations {
 				if route.EntityType == "http-route" && route.Attributes["method"] == o.Attributes["method"] && route.Attributes["path"] == o.Attributes["path"] {
@@ -169,7 +156,7 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 			return failure(op, "SOURCE_REVISION_UNAVAILABLE", err.Error(), id)
 		}
 		return success(op, id, map[string]any{"observation": o, "sourceLine": line}, "partial", nil, ptr(v.KnowledgeViewID))
-	case "query.forward", "query.reverse", "query.search":
+	case "query.get", "query.forward", "query.reverse", "query.search":
 		return queryPhase02(op, rest, m, root)
 	}
 	return failure(op, "INVALID_ARGUMENT", "unknown Phase 02 command", id)
@@ -238,6 +225,21 @@ func queryPhase02(op string, rest []string, m project.Manifest, root string) res
 		}
 	}
 	deadline := time.Now().Add(time.Duration(timeoutMs) * time.Millisecond)
+	if op == "query.get" {
+		if len(rest) != 3 {
+			return failure(op, "INVALID_ARGUMENT", "query get requires one ID", id)
+		}
+		o, ok := storage.Observation(v, rest[2])
+		if !ok {
+			return failure("query", "ENTITY_NOT_FOUND", "entity not in active view", id)
+		}
+		res, has := storage.ResolutionFor(v, o.ID)
+		var resolution any = nil
+		if has {
+			resolution = res
+		}
+		return success("query", id, map[string]any{"kind": "get", "item": o, "resolution": resolution}, "partial", nil, ptr(v.KnowledgeViewID))
+	}
 	if op == "query.search" {
 		items := []knowledge.Observation{}
 		q := strings.ToLower(rest[2])
@@ -246,12 +248,12 @@ func queryPhase02(op string, rest []string, m project.Manifest, root string) res
 				break
 			}
 			raw := fmt.Sprint(o.Attributes)
-			if strings.Contains(strings.ToLower(raw), q) || strings.Contains(o.ID, q) {
+			if strings.Contains(strings.ToLower(raw), q) || strings.Contains(strings.ToLower(o.EntityType), q) || strings.Contains(o.ID, q) {
 				items = append(items, o)
 			}
 		}
 		truncated := len(items) > limit || time.Now().After(deadline)
-		if truncated {
+		if len(items) > limit {
 			items = items[:limit]
 		}
 		r := success("query", id, map[string]any{"kind": "search", "items": items}, "partial", []string{"Phase 02 search covers indexed observations, not all source text"}, ptr(v.KnowledgeViewID))
@@ -310,4 +312,37 @@ func queryPhase02(op string, rest []string, m project.Manifest, root string) res
 	r := success("query", id, map[string]any{"kind": strings.TrimPrefix(op, "query."), "startId": start.ID, "nodes": nodes, "edges": edges, "maxDepth": depth}, "partial", unknowns, ptr(v.KnowledgeViewID))
 	r.Truncated = truncated
 	return r
+}
+
+func digestFiles(root string, paths []string) (string, error) {
+	h := sha256.New()
+	items := append([]string{}, paths...)
+	sort.Strings(items)
+	for _, rel := range items {
+		body, err := os.ReadFile(filepath.Join(root, rel))
+		if err != nil {
+			return "", err
+		}
+		h.Write([]byte(rel))
+		h.Write([]byte{0})
+		h.Write(body)
+		h.Write([]byte{0})
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
+}
+func viewMetadata(m project.Manifest) (storage.Metadata, error) {
+	root := filepath.Dir(m.Path)
+	manifest, err := digestFiles(root, []string{filepath.Base(m.Path)})
+	if err != nil {
+		return storage.Metadata{}, err
+	}
+	mapping, err := digestFiles(root, m.Mappings)
+	if err != nil {
+		return storage.Metadata{}, err
+	}
+	curated, err := digestFiles(root, m.CuratedKnowledge)
+	if err != nil {
+		return storage.Metadata{}, err
+	}
+	return storage.Metadata{ManifestFingerprint: manifest, MappingFingerprint: mapping, CuratedFingerprint: curated, AnalyzerVersion: knowledge.AnalyzerVersion}, nil
 }

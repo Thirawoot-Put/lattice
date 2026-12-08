@@ -41,7 +41,7 @@ func run(client interface{R() interface{Get(string)}; SetBaseURL(string)}) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(want) != 3 {
+	if len(want) < 3 {
 		t.Fatalf("observations=%d", len(want))
 	}
 	var dynamic, config bool

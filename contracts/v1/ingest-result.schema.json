@@ -3,12 +3,13 @@
   "$id":"https://lattice.local/contracts/v1/ingest-result.schema.json",
   "title":"Phase 02 knowledge view activation result",
   "type":"object","additionalProperties":false,
-  "required":["knowledgeViewId","repositorySnapshots","observationCount","resolutionCount","reusedRepositories","analyzedRepositories","coverage"],
+  "required":["knowledgeViewId","repositorySnapshots","observationCount","resolutionCount","reusedRepositories","analyzedRepositories","staleMappings","coverage"],
   "properties":{
     "knowledgeViewId":{"type":"string","minLength":1},
     "repositorySnapshots":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["snapshotId","repositoryId","sourceRevision"],"properties":{"snapshotId":{"type":"string","minLength":1},"repositoryId":{"type":"string","pattern":"^[a-z][a-z0-9._-]*$"},"sourceRevision":{"type":"string","pattern":"^[0-9a-f]{40}$"}}}},
     "observationCount":{"type":"integer","minimum":0},"resolutionCount":{"type":"integer","minimum":0},
     "reusedRepositories":{"type":"array","items":{"type":"string"}},"analyzedRepositories":{"type":"array","items":{"type":"string"}},
+    "staleMappings":{"type":"array","items":{"type":"string"}},
     "coverage":{"enum":["complete","partial","unknown"]}
   }
 }

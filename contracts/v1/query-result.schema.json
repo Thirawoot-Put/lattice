@@ -5,15 +5,17 @@
   "type":"object","additionalProperties":false,
   "required":["kind"],
   "properties":{
-    "kind":{"enum":["search","forward","reverse"]},
+    "kind":{"enum":["search","get","forward","reverse"]},
     "startId":{"type":"string","pattern":"^[a-z][a-z0-9._-]*$"},
     "nodes":{"type":"array","items":{"type":"object"}},
     "edges":{"type":"array","items":{"type":"object"}},
     "maxDepth":{"type":"integer","minimum":0,"maximum":32},
-    "items":{"type":"array","items":{"type":"object"}}
+    "items":{"type":"array","items":{"type":"object"}},
+    "item":{"type":"object"},"resolution":{"type":["object","null"]}
   },
   "allOf":[
     {"if":{"properties":{"kind":{"const":"search"}}},"then":{"required":["items"]}},
+    {"if":{"properties":{"kind":{"const":"get"}}},"then":{"required":["item","resolution"]}},
     {"if":{"properties":{"kind":{"enum":["forward","reverse"]}}},"then":{"required":["startId","nodes","edges","maxDepth"]}}
   ]
 }

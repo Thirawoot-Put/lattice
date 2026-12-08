@@ -100,12 +100,15 @@ func usage() string {
   repository set-path <id> <absolute-git-root>
   storage init                  initialize the project SQLite store
   storage info                  inspect SQLite schema and active view
+  storage recover               remove inactive staging views
+  knowledge status              inspect separate freshness dimensions
   doctor                        inspect prerequisites
   ingest run                    analyze pinned Git revisions and activate view
   evidence list                 list unresolved HTTP bindings
   mapping validate <file>       validate a listed mapping
   evidence submit <file>        activate an accepted human mapping
-  query forward|reverse <id>    inspect bounded HTTP dependencies
+  query get <id>                inspect one active observation
+  query forward|reverse <id>    inspect bounded dependencies
   query search <text>           search current observations
   source show <observation-id>  inspect pinned source evidence
 `
@@ -124,7 +127,7 @@ func execute(args []string) response {
 	}
 	if len(rest) >= 2 {
 		switch rest[0] {
-		case "project", "repository", "storage", "ingest", "evidence", "mapping", "query", "source":
+		case "project", "repository", "storage", "knowledge", "ingest", "evidence", "mapping", "query", "source":
 			op = rest[0] + "." + rest[1]
 		}
 	}
@@ -262,7 +265,9 @@ func execute(args []string) response {
 			return failure(op, classify(err, "STORAGE_ERROR"), err.Error(), ptr(m.ProjectID))
 		}
 		return success(op, ptr(m.ProjectID), info, "unknown", nil, info.KnowledgeViewID)
-	case "ingest.run", "evidence.list", "evidence.submit", "mapping.validate", "query.forward", "query.reverse", "query.search", "source.show":
+	case "knowledge.status", "storage.recover":
+		return lifecycle(op, rest, explicit, config)
+	case "ingest.run", "evidence.list", "evidence.submit", "mapping.validate", "query.get", "query.forward", "query.reverse", "query.search", "source.show":
 		return phase02(op, rest, explicit, config)
 	case "doctor":
 		if len(rest) != 1 {

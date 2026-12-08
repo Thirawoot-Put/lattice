@@ -1,6 +1,6 @@
-# Phase 02 automated verification — Gate B candidate
+# Phase 02 automated verification — Gate B accepted
 
-The project owner accepted Phase 00 and Human Acceptance Gate A. The Phase 02 HTTP vertical slice is implemented and automatically checked; Human Acceptance Gate B remains open. This record concerns uncommitted local work, not a Git revision or human verification.
+The project owner accepted Phase 00 and Human Acceptance Gate A. The Phase 02 HTTP vertical slice is implemented and automatically checked; The human owner accepted Gate B on 2026-12-08; see `gate-b.md`. This record concerns uncommitted local work, not a Git revision or human verification.
 
 ## Source fingerprint
 
@@ -29,4 +29,4 @@ Observed on 2026-12-03 from the final `/Users/AR697079/Documents/_p/lattice` rep
 - Phase 02 black-box acceptance passed 32 schema-validated CLI invocations. It tested missing mapping, invalid target, duplicate YAML key, accepted mapping, no source reanalysis on submission, both query directions, depth/node bounds, source from a pinned Git commit despite dirty worktree, changed revision, malformed-source rollback, recovery and an unresolved endpoint without an invented target.
 - The shell command blocks in `docs/testing/phase02-human.md` were executed together against the staged binary; setup, missing/accepted mapping, forward/reverse and bounded queries, and pinned source inspection succeeded.
 
-Coverage remains partial for the full F-003/F-004/F-005/F-006/F-007/F-018/F-019/F-020 capability scopes. See the Gate B guide for limitations. No human Gate B result is claimed.
+Coverage remains partial for the full F-003/F-004/F-005/F-006/F-007/F-018/F-019/F-020 capability scopes. See the Gate B guide for limitations. Human Gate B acceptance is owner-reported in `gate-b.md`; no command transcript was supplied.

@@ -1,0 +1,7 @@
+schemaVersion: 1
+routes:
+  - method: GET
+    publicPath: /v1/accounts
+    upstreamService: account-service
+    upstreamPath: /accounts
+    environment: synthetic

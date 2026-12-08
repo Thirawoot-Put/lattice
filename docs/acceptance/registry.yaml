@@ -51,6 +51,8 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-b.md#owner-reported-human-verification
+  - docs/verification/phase05.md#automated-checks
   preconditions: Reviewed disposable Go fixture and prior active view
   action: Analyze and activate a new view
   expectedBehavior: Deterministic observations cite source SHA
@@ -71,7 +73,9 @@ criteria:
   evidenceRefs:
   - docs/verification/phase01.md#automated-checks
   - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/gate-a.md#human-acceptance
+  - docs/verification/phase05.md#automated-checks
   preconditions: Authoritative YAML and pinned source with writable local state
   action: Initialize and rebuild SQLite store
   expectedBehavior: One store and consistent project view are queryable
@@ -90,6 +94,8 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-b.md#owner-reported-human-verification
+  - docs/verification/phase03.md#automated-checks
   preconditions: Indexed synthetic graph with known path and partial edge
   action: Search and traverse with each bound
   expectedBehavior: Exact/FTS result and path evidence report truncation
@@ -109,6 +115,8 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-b.md#owner-reported-human-verification
+  - docs/verification/phase05.md#automated-checks
   preconditions: Duplicate evidence requests and candidate mappings
   action: Submit interactive and batch YAML evidence
   expectedBehavior: Requests deduplicate; preview precedes accepted mapping
@@ -130,6 +138,8 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-b.md#owner-reported-human-verification
+  - docs/verification/phase04.md#automated-checks
   preconditions: Two repositories with one ambiguous dependency
   action: Change one repository and re-resolve
   expectedBehavior: Candidates and freshness update without reanalyzing unchanged repository
@@ -297,7 +307,9 @@ criteria:
   evidenceRefs:
   - docs/verification/phase01.md#automated-checks
   - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/gate-a.md#human-acceptance
+  - docs/verification/phase05.md#automated-checks
   preconditions: Valid and incompatible local SQLite stores
   action: Run doctor and storage info --json
   expectedBehavior: Schema, WAL, view, revision and prerequisites are disclosed
@@ -311,6 +323,8 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-b.md#owner-reported-human-verification
+  - docs/verification/phase03.md#automated-checks
   preconditions: Reviewed Go source golden fixture
   action: Extract symbols, calls, routes and config
   expectedBehavior: Stable IDs and source locations match expected output
@@ -330,6 +344,8 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-b.md#owner-reported-human-verification
+  - docs/verification/phase04.md#automated-checks
   preconditions: Resty literal and dynamic outbound calls
   action: Extract and resolve destinations
   expectedBehavior: Method/path/base config and unique target are evidenced
@@ -345,8 +361,9 @@ criteria:
   criterion: Known tables/columns and source locations are reported; Dynamic SQL remains partial; missing DB adapter
     does not block ingestion.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase04.md#automated-checks
   preconditions: Static and dynamically composed SQL fixture
   action: Extract datastore operations
   expectedBehavior: Known tables/columns and source locations are reported
@@ -361,8 +378,9 @@ criteria:
   - REQ-FUN-015
   criterion: Key pattern and operation type cite source; Dynamic key does not become concrete inventory.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase04.md#automated-checks
   preconditions: Literal and dynamic Redis keys
   action: Extract resource and operation observations
   expectedBehavior: Key pattern and operation type cite source
@@ -377,8 +395,9 @@ criteria:
   - REQ-FUN-014
   criterion: Physical cluster/topic is bound only by config evidence; Multiple bindings remain ambiguous.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase04.md#automated-checks
   preconditions: Producer/consumer with environment bindings
   action: Extract and resolve logical topic
   expectedBehavior: Physical cluster/topic is bound only by config evidence
@@ -390,8 +409,9 @@ criteria:
   - REQ-FUN-012
   criterion: Rewrite and destination evidence are separate; Unsupported rewrite reports partial candidates.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase04.md#automated-checks
   preconditions: Gateway route and rewrite configuration
   action: Resolve public route to upstream operation
   expectedBehavior: Rewrite and destination evidence are separate

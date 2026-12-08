@@ -7,6 +7,7 @@ mkdir -p "$lab/source/account-api" "$lab/source/report-worker" "$lab/project/map
 base=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 for repo in account-api report-worker; do
  cp "$base/examples/synthetic-platform/source/$repo/"*.go "$lab/source/$repo/"
+ if [ -f "$base/examples/synthetic-platform/source/$repo/gateway.routes.yaml" ]; then cp "$base/examples/synthetic-platform/source/$repo/gateway.routes.yaml" "$lab/source/$repo/"; fi
  git -C "$lab/source/$repo" init -q
  git -C "$lab/source/$repo" config user.email fixture@example.invalid
  git -C "$lab/source/$repo" config user.name Fixture

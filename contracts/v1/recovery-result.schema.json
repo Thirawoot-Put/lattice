@@ -1,0 +1,8 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://lattice.local/contracts/v1/recovery-result.schema.json",
+ "title":"Scoped knowledge store recovery result",
+ "type":"object","additionalProperties":false,
+ "required":["projectId","knowledgeViewId","removedStagingViews","recoveryState"],
+ "properties":{"projectId":{"type":"string"},"knowledgeViewId":{"type":["string","null"]},"removedStagingViews":{"type":"integer","minimum":0},"recoveryState":{"const":"clean"}}
+}

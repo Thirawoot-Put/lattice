@@ -1,6 +1,6 @@
 # Lattice user manual
 
-## Available in Phases 01–02
+## Available in Phases 01–05
 
 Build the canonical `lattice` binary as shown in the repository README. `lat` is an optional future installer alias and is not installed by this source tree. Use `--json` for one structured response on stdout. Errors use stable codes and a nonzero exit status.
 
@@ -40,3 +40,22 @@ The human edits a YAML file listed in `lattice.project.yaml` and sets `status: a
 ## Planned for later phases
 
 Full Go symbol/call knowledge, FTS5 source-text search, broader graph traversal, batch evidence preview, technology adapters, runtime inquiry and workflows remain planned or partial. The Phase 02 syntax recognizer covers a narrow Chi-style route and Resty-style call pattern; this does not imply complete framework support.
+
+## Phases 03–05 knowledge and lifecycle
+
+```sh
+lattice --json query search go-function
+lattice --json query search sql-operation
+lattice --json query search redis-operation
+lattice --json query search kafka-operation
+lattice --json query search gateway-route
+lattice --json query get <observation-id>
+lattice --json knowledge status
+lattice --json storage recover
+```
+
+Go observations include package, type/interface, function/method and direct call evidence. A direct call may resolve to one analyzed function; selector or reflection calls remain partial. Integration observations record simple literal SQL table/columns, Redis operation and key pattern, Kafka producer/consumer topic references, and a strict `gateway.routes.yaml` route/rewrite shape. Topic matches remain candidate IDs without a physical cluster binding. A gateway route links to a backend route only for one matching service, method and upstream path.
+
+`knowledge status` reports source pins per repository, manifest/mapping/analyzer freshness, semantic indexing state and `remoteNotChecked`. Changing a desired ref does not change the active view until `ingest run`. Unchanged snapshots are reused; up to four repositories can be analyzed concurrently. An accepted mapping tied to an older observation is reported in `staleMappings` after re-ingestion and is not silently rebound. `storage recover` removes only inactive staging views; it preserves the active view and retained historical snapshots. See [Gate C human testing](testing/gate-c-human.md) for verified branch, mapping and recovery commands.
+
+Current limitations: source recognizers cover selected syntactic patterns; simple SQL metadata is not a full SQL parser; dynamic Redis keys are not concrete inventory; Kafka matches do not establish physical environment binding; gateway YAML is one supported format. General graph traversal, FTS5 source-text search, curated semantic indexing, remote freshness and runtime adapters remain incomplete.

@@ -102,8 +102,8 @@ features:
   - D-142
   contract: contracts/v1/observation.schema.json
   slice: S2
-  implementationEvidence: docs/verification/phase02.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase02.md#automated-checks
+  implementationEvidence: docs/verification/phase05.md#source-fingerprint
+  acceptanceEvidence: docs/verification/gate-b.md#owner-reported-human-verification
   responsibility: Go source ingestion and atomic snapshots
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -127,14 +127,19 @@ features:
   - internal/knowledge/analyzer.go
   - internal/storage/knowledge.go
   - cmd/lattice/phase02.go
+  - cmd/lattice/ingest.go
+  - internal/storage/recovery.go
   verificationRefs:
   - internal/knowledge/analyzer_test.go
   - scripts/acceptance_phase02.py
+  - scripts/acceptance_phase03.py
+  - scripts/acceptance_phase05.py
+  - internal/storage/lifecycle_test.go
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Pinned Git Go HTTP observations and atomic activation work; broader Go model, bounded workers and incremental fingerprints beyond source SHA are later work.
+  - Go AST ingestion, four-worker acquisition, repository reuse and atomic activation work; full analyzer breadth and measured scaling remain partial.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -151,8 +156,8 @@ features:
   - D-181
   contract: contracts/v1/query.schema.json
   slice: S2
-  implementationEvidence: docs/verification/phase02.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase02.md#automated-checks
+  implementationEvidence: docs/verification/phase05.md#source-fingerprint
+  acceptanceEvidence: docs/verification/gate-b.md#owner-reported-human-verification
   responsibility: Knowledge storage and revision-aware query
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -177,15 +182,19 @@ features:
   - cmd/lattice/main.go
   - internal/storage/knowledge.go
   - cmd/lattice/phase02.go
+  - internal/storage/recovery.go
+  - cmd/lattice/lifecycle.go
   verificationRefs:
   - internal/storage/storage_test.go
   - tests/cli_test.go
   - scripts/acceptance_phase02.py
+  - scripts/acceptance_phase05.py
+  - internal/storage/lifecycle_test.go
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Phase 02 activates consistent views and supports one-edge queries; general graph and FTS5 remain later work.
+  - Revision-aware views, separate freshness, WAL and scoped recovery work; FTS5, full graph query and retention policy remain later work.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: unknown
@@ -202,8 +211,8 @@ features:
   - D-135
   contract: contracts/v1/query.schema.json
   slice: S3
-  implementationEvidence: docs/verification/phase02.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase02.md#automated-checks
+  implementationEvidence: docs/verification/phase03.md#source-fingerprint
+  acceptanceEvidence: docs/verification/gate-b.md#owner-reported-human-verification
   responsibility: Source search and bounded graph traversal
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -227,11 +236,12 @@ features:
   - cmd/lattice/phase02.go
   verificationRefs:
   - scripts/acceptance_phase02.py
+  - scripts/acceptance_phase03.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Forward/reverse one-edge HTTP queries and bounded observation search work; FTS5, general typed traversal and full source-text search remain later work.
+  - Exact observation lookup and one-edge typed queries work; general bounded graph traversal and FTS5 are not complete.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -248,8 +258,8 @@ features:
   - D-115
   contract: contracts/v1/evidence-request.schema.json
   slice: S4
-  implementationEvidence: docs/verification/phase02.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase02.md#automated-checks
+  implementationEvidence: docs/verification/phase05.md#source-fingerprint
+  acceptanceEvidence: docs/verification/gate-b.md#owner-reported-human-verification
   responsibility: Evidence requests and human mappings
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -271,13 +281,15 @@ features:
   implementationRefs:
   - internal/knowledge/mapping.go
   - cmd/lattice/phase02.go
+  - cmd/lattice/lifecycle.go
   verificationRefs:
   - scripts/acceptance_phase02.py
+  - scripts/acceptance_phase05.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Pending HTTP mapping requests and accepted listed YAML submission work; full request lifecycle and batch preview remain later work.
+  - Stale accepted mappings are detected after revision changes; batch preview and full evidence lifecycle remain later work.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -294,8 +306,8 @@ features:
   - D-117
   contract: contracts/v1/mapping.schema.json
   slice: S4
-  implementationEvidence: docs/verification/phase02.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase02.md#automated-checks
+  implementationEvidence: docs/verification/phase04.md#source-fingerprint
+  acceptanceEvidence: docs/verification/gate-b.md#owner-reported-human-verification
   responsibility: Cross-repository resolution and freshness
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -320,13 +332,16 @@ features:
   implementationRefs:
   - internal/storage/knowledge.go
   - cmd/lattice/phase02.go
+  - cmd/lattice/lifecycle.go
   verificationRefs:
   - scripts/acceptance_phase02.py
+  - scripts/acceptance_phase04.py
+  - scripts/acceptance_phase05.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Accepted service mapping plus exact method/path endpoint resolution works; gateway and broader cross-repository candidate resolution remain later work.
+  - HTTP and gateway endpoints resolve from explicit evidence; Kafka topic matches stay candidates; broader environment binding remains partial.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -738,8 +753,8 @@ features:
   - D-151
   contract: contracts/v1/doctor.schema.json
   slice: S1
-  implementationEvidence: docs/verification/phase02.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase02.md#automated-checks
+  implementationEvidence: docs/verification/phase05.md#source-fingerprint
+  acceptanceEvidence: docs/verification/gate-b.md#owner-reported-human-verification
   responsibility: Project doctor and storage diagnostics
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -759,15 +774,18 @@ features:
   - internal/storage/storage.go
   - internal/knowledge/analyzer.go
   - cmd/lattice/main.go
+  - cmd/lattice/lifecycle.go
+  - internal/storage/recovery.go
   verificationRefs:
   - tests/cli_test.go
   - scripts/acceptance_phase01.py
   - scripts/acceptance_phase02.py
+  - scripts/acceptance_phase05.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Doctor now recognizes the Go HTTP analyzer and active view; runtime adapter diagnostics remain unknown until later phases.
+  - Project/storage and separate freshness diagnostics work; runtime adapter readiness remains unknown.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -784,8 +802,8 @@ features:
   - D-086
   contract: contracts/v1/observation.schema.json
   slice: S3
-  implementationEvidence: docs/verification/phase02.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase02.md#automated-checks
+  implementationEvidence: docs/verification/phase03.md#source-fingerprint
+  acceptanceEvidence: docs/verification/gate-b.md#owner-reported-human-verification
   responsibility: Go implementation knowledge
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -802,14 +820,16 @@ features:
   - AC-019
   implementationRefs:
   - internal/knowledge/analyzer.go
+  - internal/knowledge/go_structure.go
   verificationRefs:
   - internal/knowledge/analyzer_test.go
   - scripts/acceptance_phase02.py
+  - scripts/acceptance_phase03.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Literal routes, Resty-shaped calls and config references work; symbols, call graph and broad Go patterns remain Phase 03 work.
+  - Packages, types, interfaces, functions and direct calls are recorded; reflection, full call graph, error/log extraction and all frameworks remain partial.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -825,8 +845,8 @@ features:
   - D-113
   contract: contracts/v1/resolution.schema.json
   slice: S4
-  implementationEvidence: docs/verification/phase02.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase02.md#automated-checks
+  implementationEvidence: docs/verification/phase04.md#source-fingerprint
+  acceptanceEvidence: docs/verification/gate-b.md#owner-reported-human-verification
   responsibility: Resty outbound HTTP evidence and endpoint resolution
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -849,14 +869,17 @@ features:
   implementationRefs:
   - internal/knowledge/analyzer.go
   - internal/storage/knowledge.go
+  - internal/knowledge/integrations.go
+  - internal/knowledge/gateway.go
   verificationRefs:
   - internal/knowledge/analyzer_test.go
   - scripts/acceptance_phase02.py
+  - scripts/acceptance_phase04.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Resty-shaped outbound evidence and mapped exact endpoint resolution work; dynamic destinations, multiple clients and gateway rewrites remain partial.
+  - Resty-shaped calls and mapped endpoint resolution work; dynamic destination, multi-client inference and runtime behavior remain partial.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -864,15 +887,15 @@ features:
   - BC-06
 - id: F-021
   name: PostgreSQL datasource and SQL operation knowledge
-  status: planned
+  status: in_progress
   decisionIds:
   - D-080
   - D-103
   - D-106
   contract: contracts/v1/observation.schema.json
   slice: S4
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase04.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase04.md#automated-checks
   responsibility: PostgreSQL datasource and SQL operation knowledge
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -891,28 +914,30 @@ features:
   - contracts/v1/observation.schema.json
   acceptanceCriteriaIds:
   - AC-021
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/integrations.go
+  verificationRefs:
+  - scripts/acceptance_phase04.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Simple literal SQL yields operation/table/columns; dynamic SQL is partial and physical datasource binding is unresolved.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections:
   - BC-07
 - id: F-022
   name: Redis resource and operation knowledge
-  status: planned
+  status: in_progress
   decisionIds:
   - D-080
   - D-094
   contract: contracts/v1/observation.schema.json
   slice: S4
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase04.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase04.md#automated-checks
   responsibility: Redis resource and operation knowledge
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -931,29 +956,31 @@ features:
   - contracts/v1/observation.schema.json
   acceptanceCriteriaIds:
   - AC-022
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/integrations.go
+  verificationRefs:
+  - scripts/acceptance_phase04.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Recognized Redis operations and literal key patterns cite source; dynamic keys and physical resource binding remain partial.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections:
   - BC-08
 - id: F-023
   name: Kafka producer, consumer and topic knowledge
-  status: planned
+  status: in_progress
   decisionIds:
   - D-080
   - D-102
   - D-112
   contract: contracts/v1/resolution.schema.json
   slice: S4
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase04.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase04.md#automated-checks
   responsibility: Kafka producer, consumer and topic knowledge
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -972,29 +999,32 @@ features:
   - contracts/v1/resolution.schema.json
   acceptanceCriteriaIds:
   - AC-023
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/integrations.go
+  - internal/storage/knowledge.go
+  verificationRefs:
+  - scripts/acceptance_phase04.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Kafka producer/consumer literal topics yield candidates; cluster/environment physical binding and runtime traffic are not established.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections:
   - BC-09
 - id: F-024
   name: Gateway discovery and route rewriting
-  status: planned
+  status: in_progress
   decisionIds:
   - D-017
   - D-113
   - D-115
   contract: contracts/v1/resolution.schema.json
   slice: S4
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase04.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase04.md#automated-checks
   responsibility: Gateway discovery and route rewriting
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -1010,16 +1040,19 @@ features:
   - contracts/v1/resolution.schema.json
   acceptanceCriteriaIds:
   - AC-024
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/gateway.go
+  - internal/storage/knowledge.go
+  verificationRefs:
+  - scripts/acceptance_phase04.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Versioned gateway route YAML preserves public/upstream paths and unique/ambiguous route candidates; broader gateway formats remain partial.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections:
   - BC-10
 - id: F-025

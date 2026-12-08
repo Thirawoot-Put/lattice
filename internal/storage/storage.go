@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"syscall"
 	"time"
 
 	_ "github.com/mattn/go-sqlite3"
@@ -70,7 +71,34 @@ func version(ctx context.Context, db *sql.DB) (int, error) {
 	err := db.QueryRowContext(ctx, "PRAGMA user_version").Scan(&v)
 	return v, err
 }
+func lockProject(projectRoot string) (*os.File, error) {
+	path, err := Path(projectRoot)
+	if err != nil {
+		return nil, err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+		return nil, err
+	}
+	lock, err := os.OpenFile(filepath.Join(filepath.Dir(path), "ingest.lock"), os.O_CREATE|os.O_RDWR, 0600)
+	if err != nil {
+		return nil, err
+	}
+	if err := syscall.Flock(int(lock.Fd()), syscall.LOCK_EX); err != nil {
+		lock.Close()
+		return nil, err
+	}
+	return lock, nil
+}
+func unlockProject(lock *os.File) { syscall.Flock(int(lock.Fd()), syscall.LOCK_UN); lock.Close() }
 func Init(projectID, projectRoot string) (Info, error) {
+	lock, err := lockProject(projectRoot)
+	if err != nil {
+		return Info{}, err
+	}
+	defer unlockProject(lock)
+	return initUnlocked(projectID, projectRoot)
+}
+func initUnlocked(projectID, projectRoot string) (Info, error) {
 	path, err := Path(projectRoot)
 	if err != nil {
 		return Info{}, err
@@ -166,10 +194,18 @@ func infoFromDB(ctx context.Context, db *sql.DB, projectID, path string) (Info, 
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return Info{}, err
 	}
+	recovery := "clean"
+	var staged int
+	if err := db.QueryRowContext(ctx, "SELECT count(*) FROM knowledge_views WHERE state='staging' AND id NOT IN (SELECT view_id FROM active_knowledge_view)").Scan(&staged); err != nil {
+		return Info{}, err
+	}
+	if staged > 0 {
+		recovery = "staging"
+	}
 	var id *string
 	if view.Valid {
 		v := view.String
 		id = &v
 	}
-	return Info{ProjectID: projectID, Path: path, SchemaVersion: v, WALMode: journal == "wal", KnowledgeViewID: id, RecoveryState: "clean"}, nil
+	return Info{ProjectID: projectID, Path: path, SchemaVersion: v, WALMode: journal == "wal", KnowledgeViewID: id, RecoveryState: recovery}, nil
 }

@@ -9,11 +9,8 @@ import (
 	"errors"
 	"fmt"
 	"lattice/internal/knowledge"
-	"os"
-	"path/filepath"
 	"sort"
 	"strings"
-	"syscall"
 	"time"
 )
 
@@ -37,6 +34,12 @@ type Resolution struct {
 	EvidenceRefs    []string `json:"evidenceRefs"`
 	Reason          string   `json:"reason,omitempty"`
 }
+type Metadata struct {
+	ManifestFingerprint string `json:"manifestFingerprint"`
+	MappingFingerprint  string `json:"mappingFingerprint"`
+	CuratedFingerprint  string `json:"curatedFingerprint"`
+	AnalyzerVersion     string `json:"analyzerVersion"`
+}
 type View struct {
 	SchemaVersion       int                     `json:"schemaVersion"`
 	ProjectID           string                  `json:"projectId"`
@@ -44,6 +47,7 @@ type View struct {
 	RepositorySnapshots []Snapshot              `json:"repositorySnapshots"`
 	ActivatedAt         string                  `json:"activatedAt"`
 	Coverage            string                  `json:"coverage"`
+	Metadata            Metadata                `json:"-"`
 	Observations        []knowledge.Observation `json:"observations"`
 	Resolutions         []Resolution            `json:"resolutions"`
 }
@@ -54,6 +58,7 @@ type BuildResult struct {
 	ResolutionCount      int        `json:"resolutionCount"`
 	ReusedRepositories   []string   `json:"reusedRepositories"`
 	AnalyzedRepositories []string   `json:"analyzedRepositories"`
+	StaleMappings        []string   `json:"staleMappings"`
 	Coverage             string     `json:"coverage"`
 }
 
@@ -69,6 +74,7 @@ func ensureKnowledge(ctx context.Context, tx *sql.Tx) error {
 		`CREATE TABLE IF NOT EXISTS observations (id TEXT PRIMARY KEY, snapshot_id TEXT NOT NULL REFERENCES repository_snapshots(id), data TEXT NOT NULL)`,
 		`CREATE INDEX IF NOT EXISTS observations_snapshot ON observations(snapshot_id)`,
 		`CREATE TABLE IF NOT EXISTS resolutions (view_id TEXT NOT NULL REFERENCES knowledge_views(id), observation_id TEXT NOT NULL REFERENCES observations(id), data TEXT NOT NULL, PRIMARY KEY(view_id,observation_id))`,
+		`CREATE TABLE IF NOT EXISTS view_metadata (view_id TEXT PRIMARY KEY REFERENCES knowledge_views(id), manifest_fingerprint TEXT NOT NULL, mapping_fingerprint TEXT NOT NULL, curated_fingerprint TEXT NOT NULL, analyzer_version TEXT NOT NULL)`,
 	}
 	for _, stmt := range stmts {
 		if _, err := tx.ExecContext(ctx, stmt); err != nil {
@@ -180,10 +186,87 @@ func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowl
 		}
 		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, env, ev, reason})
 	}
+	for _, o := range obs {
+		if o.EntityType != "go-call" {
+			continue
+		}
+		candidates := []string{}
+		status := "unresolved"
+		reason := "call receiver or target is not statically known"
+		target := ""
+		if o.Quality == "known" {
+			for _, f := range obs {
+				if f.EntityType == "go-function" && f.RepositoryID == o.RepositoryID && f.Attributes["packagePath"] == o.Attributes["packagePath"] && f.Attributes["name"] == o.Attributes["callee"] && f.Attributes["receiver"] == nil {
+					candidates = append(candidates, f.ID)
+				}
+			}
+			sort.Strings(candidates)
+			switch len(candidates) {
+			case 0:
+				reason = "callee not found in analyzed package"
+			case 1:
+				status = "resolved"
+				target = candidates[0]
+				reason = "direct package function call"
+			default:
+				status = "ambiguous"
+				reason = "multiple matching declarations"
+			}
+		}
+		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, "", []string{o.Provenance[0].Reference}, reason})
+	}
+	for _, o := range obs {
+		switch o.EntityType {
+		case "gateway-route", "kafka-operation", "sql-operation", "redis-operation":
+		default:
+			continue
+		}
+		candidates := []string{}
+		status := "unresolved"
+		reason := "physical environment binding not supplied"
+		target := ""
+		environment := ""
+		if value, ok := o.Attributes["environment"].(string); ok {
+			environment = value
+		}
+		if o.EntityType == "gateway-route" {
+			reason = "no compatible upstream endpoint"
+			for _, r := range routes {
+				if r.Attributes["serviceId"] == o.Attributes["upstreamService"] && r.Attributes["method"] == o.Attributes["method"] && r.Attributes["path"] == o.Attributes["upstreamPath"] {
+					candidates = append(candidates, r.ID)
+				}
+			}
+		} else if o.EntityType == "kafka-operation" && o.Attributes["direction"] == "producer" {
+			reason = "no consumer with the same literal topic"
+			if topic, ok := o.Attributes["topic"].(string); ok {
+				for _, r := range obs {
+					if r.EntityType == "kafka-operation" && r.Attributes["direction"] == "consumer" && r.Attributes["topic"] == topic {
+						candidates = append(candidates, r.ID)
+					}
+				}
+			}
+		} else if o.EntityType == "kafka-operation" {
+			reason = "consumer topic has no source-side producer binding"
+		}
+		sort.Strings(candidates)
+		if len(candidates) == 1 {
+			if o.EntityType == "gateway-route" {
+				status = "resolved"
+				target = candidates[0]
+				reason = "unique method/path match within configured upstream service"
+			} else {
+				reason = "literal topic candidate; physical binding not established"
+			}
+		} else if len(candidates) > 1 {
+			status = "ambiguous"
+			reason = "multiple compatible candidates"
+		}
+		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, environment, []string{o.Provenance[0].Reference}, reason})
+	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ObservationIDs[0] < out[j].ObservationIDs[0] })
 	return out
 }
-func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping, analyzed, reused []string) (BuildResult, error) {
+func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping, analyzed, reused []string, metadata ...Metadata) (BuildResult, error) {
 	if analyzed == nil {
 		analyzed = []string{}
 	}
@@ -193,19 +276,19 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 	if len(snaps) == 0 {
 		return BuildResult{}, errors.New("no repository snapshots")
 	}
-	info, err := Init(projectID, root)
+	meta := Metadata{}
+	if len(metadata) > 0 {
+		meta = metadata[0]
+	}
+	lock, err := lockProject(root)
 	if err != nil {
 		return BuildResult{}, err
 	}
-	lock, err := os.OpenFile(filepath.Join(filepath.Dir(info.Path), "ingest.lock"), os.O_CREATE|os.O_RDWR, 0600)
+	defer unlockProject(lock)
+	info, err := initUnlocked(projectID, root)
 	if err != nil {
 		return BuildResult{}, err
 	}
-	defer lock.Close()
-	if err := syscall.Flock(int(lock.Fd()), syscall.LOCK_EX); err != nil {
-		return BuildResult{}, err
-	}
-	defer syscall.Flock(int(lock.Fd()), syscall.LOCK_UN)
 	db, err := open(info.Path, "rwc")
 	if err != nil {
 		return BuildResult{}, err
@@ -256,6 +339,9 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 			return BuildResult{}, err
 		}
 	}
+	if _, err := tx.ExecContext(ctx, "INSERT INTO view_metadata(view_id,manifest_fingerprint,mapping_fingerprint,curated_fingerprint,analyzer_version) VALUES(?,?,?,?,?)", viewID, meta.ManifestFingerprint, meta.MappingFingerprint, meta.CuratedFingerprint, meta.AnalyzerVersion); err != nil {
+		return BuildResult{}, err
+	}
 	resolutions := Resolve(projectID, viewID, all, maps)
 	for _, r := range resolutions {
 		raw, err := json.Marshal(r)
@@ -282,7 +368,18 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 	if len(resolutions) == 0 {
 		coverage = "partial"
 	}
-	return BuildResult{viewID, snaps, len(all), len(resolutions), reused, analyzed, coverage}, nil
+	stale := []string{}
+	found := map[string]bool{}
+	for _, o := range all {
+		found[o.ID] = true
+	}
+	for _, m := range maps {
+		if m.Status == "accepted" && !found[m.ObservationID] {
+			stale = append(stale, m.ID)
+		}
+	}
+	sort.Strings(stale)
+	return BuildResult{viewID, snaps, len(all), len(resolutions), reused, analyzed, stale, coverage}, nil
 }
 func Active(projectID, root string) (View, error) {
 	path, err := Path(root)
@@ -309,7 +406,16 @@ func Active(projectID, root string) (View, error) {
 	if err != nil {
 		return View{}, err
 	}
-	v := View{1, projectID, id, []Snapshot{}, at, "partial", []knowledge.Observation{}, []Resolution{}}
+	v := View{SchemaVersion: 1, ProjectID: projectID, KnowledgeViewID: id, RepositorySnapshots: []Snapshot{}, ActivatedAt: at, Coverage: "partial", Observations: []knowledge.Observation{}, Resolutions: []Resolution{}}
+	var meta Metadata
+	err = tx.QueryRowContext(ctx, "SELECT manifest_fingerprint,mapping_fingerprint,curated_fingerprint,analyzer_version FROM view_metadata WHERE view_id=?", id).Scan(&meta.ManifestFingerprint, &meta.MappingFingerprint, &meta.CuratedFingerprint, &meta.AnalyzerVersion)
+	if err != nil && !errors.Is(err, sql.ErrNoRows) {
+		if !strings.Contains(err.Error(), "no such table") {
+			return View{}, err
+		}
+	} else if err == nil {
+		v.Metadata = meta
+	}
 	rows, err := tx.QueryContext(ctx, "SELECT s.id,s.repository_id,s.source_revision FROM repository_snapshots s JOIN knowledge_view_repositories vr ON vr.snapshot_id=s.id WHERE vr.view_id=? ORDER BY s.repository_id", id)
 	if err != nil {
 		return View{}, err
@@ -404,12 +510,15 @@ func ResolutionFor(v View, id string) (Resolution, bool) {
 	}
 	return Resolution{}, false
 }
-func ValidateMappings(v View, maps []knowledge.Mapping) error {
+func ValidateMappings(v View, maps []knowledge.Mapping, allowStale ...bool) error {
 	for _, m := range maps {
 		if m.Status != "accepted" {
 			continue
 		}
 		o, ok := Observation(v, m.ObservationID)
+		if !ok && len(allowStale) > 0 && allowStale[0] {
+			continue
+		}
 		if !ok || o.EntityType != "http-outbound" {
 			return fmt.Errorf("mapping %s refers to unavailable outbound observation", m.ID)
 		}
