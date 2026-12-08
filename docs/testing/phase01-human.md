@@ -51,7 +51,7 @@ Expected: the first `project status` exits nonzero with `PROJECT_NOT_SELECTED`; 
 ```sh
 bin/lattice --json storage info
 bin/lattice --json storage init
-bin/lattice --json storage info
+bin/lattice --json storage init
 bin/lattice --json doctor
 ```
 

@@ -3,7 +3,7 @@ statusAuthority: Actual implementation evidence, never design confirmation
 features:
 - id: F-001
   name: Project registration, selection and isolation
-  status: implemented
+  status: verified
   decisionIds:
   - D-018
   - D-021
@@ -14,7 +14,7 @@ features:
   contract: contracts/v1/project-manifest.schema.json
   slice: S1
   implementationEvidence: docs/verification/phase01.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  acceptanceEvidence: docs/verification/gate-a.md#human-acceptance
   responsibility: Project registration, selection and isolation
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -43,14 +43,14 @@ features:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Automated checks passed; Human Acceptance Gate A remains open.
+  - Automated and human Gate A checks passed.
   implementationCompleteness: complete
-  verificationState: partial
+  verificationState: verified
   runtimeAvailability: available
   normativeSections: []
 - id: F-002
   name: Repository registration and source pins
-  status: implemented
+  status: verified
   decisionIds:
   - D-032
   - D-035
@@ -59,7 +59,7 @@ features:
   contract: contracts/v1/project-manifest.schema.json
   slice: S1
   implementationEvidence: docs/verification/phase01.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  acceptanceEvidence: docs/verification/gate-a.md#human-acceptance
   responsibility: Repository registration and source pins
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -85,14 +85,14 @@ features:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Automated checks passed; Human Acceptance Gate A remains open.
+  - Automated and human Gate A checks passed.
   implementationCompleteness: complete
-  verificationState: partial
+  verificationState: verified
   runtimeAvailability: available
   normativeSections: []
 - id: F-003
   name: Go source ingestion and atomic snapshots
-  status: planned
+  status: in_progress
   decisionIds:
   - D-037
   - D-038
@@ -102,8 +102,8 @@ features:
   - D-142
   contract: contracts/v1/observation.schema.json
   slice: S2
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase02.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase02.md#automated-checks
   responsibility: Go source ingestion and atomic snapshots
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -123,16 +123,21 @@ features:
   - contracts/v1/observation.schema.json
   acceptanceCriteriaIds:
   - AC-003
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/analyzer.go
+  - internal/storage/knowledge.go
+  - cmd/lattice/phase02.go
+  verificationRefs:
+  - internal/knowledge/analyzer_test.go
+  - scripts/acceptance_phase02.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Pinned Git Go HTTP observations and atomic activation work; broader Go model, bounded workers and incremental fingerprints beyond source SHA are later work.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections: []
 - id: F-004
   name: Knowledge storage and revision-aware query
@@ -146,8 +151,8 @@ features:
   - D-181
   contract: contracts/v1/query.schema.json
   slice: S2
-  implementationEvidence: docs/verification/phase01.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  implementationEvidence: docs/verification/phase02.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase02.md#automated-checks
   responsibility: Knowledge storage and revision-aware query
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -170,22 +175,24 @@ features:
   implementationRefs:
   - internal/storage/storage.go
   - cmd/lattice/main.go
+  - internal/storage/knowledge.go
+  - cmd/lattice/phase02.go
   verificationRefs:
   - internal/storage/storage_test.go
   - tests/cli_test.go
+  - scripts/acceptance_phase02.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - SQLite initialization, schema compatibility, WAL and empty view lifecycle work; source ingestion and revision-aware
-    queries remain Phase 02+ work.
+  - Phase 02 activates consistent views and supports one-edge queries; general graph and FTS5 remain later work.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: unknown
   normativeSections: []
 - id: F-005
   name: Source search and bounded graph traversal
-  status: planned
+  status: in_progress
   decisionIds:
   - D-072
   - D-076
@@ -195,8 +202,8 @@ features:
   - D-135
   contract: contracts/v1/query.schema.json
   slice: S3
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase02.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase02.md#automated-checks
   responsibility: Source search and bounded graph traversal
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -215,20 +222,23 @@ features:
   - contracts/v1/query.schema.json
   acceptanceCriteriaIds:
   - AC-005
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/storage/knowledge.go
+  - cmd/lattice/phase02.go
+  verificationRefs:
+  - scripts/acceptance_phase02.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Forward/reverse one-edge HTTP queries and bounded observation search work; FTS5, general typed traversal and full source-text search remain later work.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections: []
 - id: F-006
   name: Evidence requests and human mappings
-  status: planned
+  status: in_progress
   decisionIds:
   - D-057
   - D-092
@@ -238,8 +248,8 @@ features:
   - D-115
   contract: contracts/v1/evidence-request.schema.json
   slice: S4
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase02.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase02.md#automated-checks
   responsibility: Evidence requests and human mappings
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -258,20 +268,23 @@ features:
   - contracts/v1/evidence-request.schema.json
   acceptanceCriteriaIds:
   - AC-006
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/mapping.go
+  - cmd/lattice/phase02.go
+  verificationRefs:
+  - scripts/acceptance_phase02.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Pending HTTP mapping requests and accepted listed YAML submission work; full request lifecycle and batch preview remain later work.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections: []
 - id: F-007
   name: Cross-repository resolution and freshness
-  status: planned
+  status: in_progress
   decisionIds:
   - D-040
   - D-066
@@ -281,8 +294,8 @@ features:
   - D-117
   contract: contracts/v1/mapping.schema.json
   slice: S4
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase02.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase02.md#automated-checks
   responsibility: Cross-repository resolution and freshness
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -304,16 +317,19 @@ features:
   - contracts/v1/mapping.schema.json
   acceptanceCriteriaIds:
   - AC-007
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/storage/knowledge.go
+  - cmd/lattice/phase02.go
+  verificationRefs:
+  - scripts/acceptance_phase02.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Accepted service mapping plus exact method/path endpoint resolution works; gateway and broader cross-repository candidate resolution remain later work.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections: []
 - id: F-008
   name: Tool discovery and structured invocation
@@ -632,7 +648,7 @@ features:
   normativeSections: []
 - id: F-016
   name: CLI foundation and machine response envelope
-  status: implemented
+  status: verified
   decisionIds:
   - D-010
   - D-014
@@ -642,7 +658,7 @@ features:
   contract: contracts/v1/response.schema.json
   slice: S1
   implementationEvidence: docs/verification/phase01.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  acceptanceEvidence: docs/verification/gate-a.md#human-acceptance
   responsibility: CLI foundation and machine response envelope
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies: []
@@ -666,13 +682,13 @@ features:
   limitations:
   - Canonical lattice binary works; optional lat install alias and release packaging remain later milestones.
   implementationCompleteness: complete
-  verificationState: partial
+  verificationState: verified
   runtimeAvailability: available
   normativeSections:
   - BC-19
 - id: F-017
   name: YAML manifest and machine-local configuration
-  status: implemented
+  status: verified
   decisionIds:
   - D-027
   - D-062
@@ -682,7 +698,7 @@ features:
   contract: contracts/v1/local-config.schema.json
   slice: S1
   implementationEvidence: docs/verification/phase01.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  acceptanceEvidence: docs/verification/gate-a.md#human-acceptance
   responsibility: YAML manifest and machine-local configuration
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -705,9 +721,9 @@ features:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Automated checks passed; Human Acceptance Gate A remains open.
+  - Automated and human Gate A checks passed.
   implementationCompleteness: complete
-  verificationState: partial
+  verificationState: verified
   runtimeAvailability: available
   normativeSections:
   - BC-01
@@ -722,8 +738,8 @@ features:
   - D-151
   contract: contracts/v1/doctor.schema.json
   slice: S1
-  implementationEvidence: docs/verification/phase01.md#source-fingerprint
-  acceptanceEvidence: docs/verification/phase01.md#automated-checks
+  implementationEvidence: docs/verification/phase02.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase02.md#automated-checks
   responsibility: Project doctor and storage diagnostics
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -741,15 +757,17 @@ features:
   implementationRefs:
   - cmd/lattice/main.go
   - internal/storage/storage.go
+  - internal/knowledge/analyzer.go
+  - cmd/lattice/main.go
   verificationRefs:
   - tests/cli_test.go
   - scripts/acceptance_phase01.py
+  - scripts/acceptance_phase02.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Project, Git and storage diagnostics work; analyzer and runtime-adapter readiness are reported unknown until
-    later phases.
+  - Doctor now recognizes the Go HTTP analyzer and active view; runtime adapter diagnostics remain unknown until later phases.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -757,7 +775,7 @@ features:
   - BC-18
 - id: F-019
   name: Go implementation knowledge
-  status: planned
+  status: in_progress
   decisionIds:
   - D-044
   - D-074
@@ -766,8 +784,8 @@ features:
   - D-086
   contract: contracts/v1/observation.schema.json
   slice: S3
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase02.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase02.md#automated-checks
   responsibility: Go implementation knowledge
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -782,21 +800,24 @@ features:
   - contracts/v1/observation.schema.json
   acceptanceCriteriaIds:
   - AC-019
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/analyzer.go
+  verificationRefs:
+  - internal/knowledge/analyzer_test.go
+  - scripts/acceptance_phase02.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Literal routes, Resty-shaped calls and config references work; symbols, call graph and broad Go patterns remain Phase 03 work.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections:
   - BC-05
 - id: F-020
   name: Resty outbound HTTP evidence and endpoint resolution
-  status: planned
+  status: in_progress
   decisionIds:
   - D-017
   - D-080
@@ -804,8 +825,8 @@ features:
   - D-113
   contract: contracts/v1/resolution.schema.json
   slice: S4
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase02.md#source-fingerprint
+  acceptanceEvidence: docs/verification/phase02.md#automated-checks
   responsibility: Resty outbound HTTP evidence and endpoint resolution
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -825,16 +846,20 @@ features:
   - contracts/v1/resolution.schema.json
   acceptanceCriteriaIds:
   - AC-020
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/analyzer.go
+  - internal/storage/knowledge.go
+  verificationRefs:
+  - internal/knowledge/analyzer_test.go
+  - scripts/acceptance_phase02.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Resty-shaped outbound evidence and mapped exact endpoint resolution work; dynamic destinations, multiple clients and gateway rewrites remain partial.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections:
   - BC-06
 - id: F-021

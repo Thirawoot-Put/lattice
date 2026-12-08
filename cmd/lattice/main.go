@@ -101,6 +101,13 @@ func usage() string {
   storage init                  initialize the project SQLite store
   storage info                  inspect SQLite schema and active view
   doctor                        inspect prerequisites
+  ingest run                    analyze pinned Git revisions and activate view
+  evidence list                 list unresolved HTTP bindings
+  mapping validate <file>       validate a listed mapping
+  evidence submit <file>        activate an accepted human mapping
+  query forward|reverse <id>    inspect bounded HTTP dependencies
+  query search <text>           search current observations
+  source show <observation-id>  inspect pinned source evidence
 `
 }
 func execute(args []string) response {
@@ -117,7 +124,7 @@ func execute(args []string) response {
 	}
 	if len(rest) >= 2 {
 		switch rest[0] {
-		case "project", "repository", "storage":
+		case "project", "repository", "storage", "ingest", "evidence", "mapping", "query", "source":
 			op = rest[0] + "." + rest[1]
 		}
 	}
@@ -189,6 +196,20 @@ func execute(args []string) response {
 			statuses = append(statuses, s)
 		}
 		var view *string
+		if active, err := storage.Active(m.ProjectID, filepath.Dir(m.Path)); err == nil {
+			for i := range statuses {
+				for _, snapshot := range active.RepositorySnapshots {
+					if snapshot.RepositoryID == statuses[i].RepositoryID {
+						statuses[i].ActiveRevision = ptr(snapshot.SourceRevision)
+						if statuses[i].DesiredRevision != nil && *statuses[i].DesiredRevision == snapshot.SourceRevision {
+							statuses[i].Freshness = "current"
+						} else {
+							statuses[i].Freshness = "stale"
+						}
+					}
+				}
+			}
+		}
 		if info, err := storage.ReadInfo(m.ProjectID, filepath.Dir(m.Path)); err == nil {
 			view = info.KnowledgeViewID
 		} else if !errors.Is(err, storage.ErrNotInitialized) {
@@ -241,6 +262,8 @@ func execute(args []string) response {
 			return failure(op, classify(err, "STORAGE_ERROR"), err.Error(), ptr(m.ProjectID))
 		}
 		return success(op, ptr(m.ProjectID), info, "unknown", nil, info.KnowledgeViewID)
+	case "ingest.run", "evidence.list", "evidence.submit", "mapping.validate", "query.forward", "query.reverse", "query.search", "source.show":
+		return phase02(op, rest, explicit, config)
 	case "doctor":
 		if len(rest) != 1 {
 			return failure(op, "INVALID_ARGUMENT", "doctor takes no arguments", nil)
@@ -280,13 +303,13 @@ func execute(args []string) response {
 			view = info.KnowledgeViewID
 			checks = append(checks, doctorCheck{ID: "storage", Status: "pass", Message: fmt.Sprintf("schema v%d, WAL=%t", info.SchemaVersion, info.WALMode)})
 			if view == nil {
-				checks = append(checks, doctorCheck{ID: "knowledge-view", Status: "warn", Message: "no active knowledge view; ingestion is a later phase"})
+				checks = append(checks, doctorCheck{ID: "knowledge-view", Status: "warn", Message: "no active knowledge view; run ingest run"})
 				if overall == "ready" {
 					overall = "partial"
 				}
 			}
 		}
-		checks = append(checks, doctorCheck{ID: "analyzer-go", Status: "unknown", Message: "Go analyzer is planned for Phase 02"})
+		checks = append(checks, doctorCheck{ID: "analyzer-go", Status: "pass", Message: "Go HTTP route, Resty-shaped call and config-reference extraction available"})
 		checks = append(checks, doctorCheck{ID: "runtime-adapters", Status: "unknown", Message: "runtime adapters are planned for later phases"})
 		if overall == "ready" {
 			overall = "partial"

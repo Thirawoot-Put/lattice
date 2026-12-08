@@ -50,8 +50,8 @@ for x in f:
   check(bool(set(x['decisionIds']) & set(rm[rid]['decisionIds'])),'feature requirement has no shared decision '+x['id']+' '+rid)
  if x['status']=='planned':
   check(x['implementationCompleteness']=='none' and x['verificationState']=='none' and x['runtimeAvailability']=='unknown' and not x['implementationRefs'] and not x['verificationRefs'] and not x['implementationEvidence'] and not x['acceptanceEvidence'],'false planned feature evidence '+x['id'])
- elif x['status']=='implemented':
-  check(x['implementationCompleteness']=='complete' and x['verificationState'] in ('partial','verified') and x['runtimeAvailability']=='available' and bool(x['implementationRefs']) and bool(x['verificationRefs']),'implemented feature lacks evidence '+x['id'])
+ elif x['status'] in ('implemented','verified'):
+  check(x['implementationCompleteness']=='complete' and x['verificationState'] in ('partial','verified') and (x['status']!='verified' or x['verificationState']=='verified') and x['runtimeAvailability']=='available' and bool(x['implementationRefs']) and bool(x['verificationRefs']),'implemented feature lacks evidence '+x['id'])
  elif x['status']=='in_progress':
   check(x['implementationCompleteness']=='partial' and bool(x['implementationRefs']) and bool(x['verificationRefs']),'partial feature lacks evidence '+x['id'])
  for ref in x['implementationRefs']+x['verificationRefs']:

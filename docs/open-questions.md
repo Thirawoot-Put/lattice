@@ -8,15 +8,15 @@
 - `EVR-001` is the evidence-request ID form. A project knowledge view is distinct from repository snapshots. Early errors may lack project/view context. Resolution records carry unresolved, ambiguous and conflict states separately from human mappings.
 - Phase 00–11 milestones are restored in `roadmap.md`.
 
-## Remaining for owner review
+## Deferred capability detail after Phase 00 acceptance
 
-1. No verbatim historical decision text is present in the registry; some older decisions retain title/summary-level coverage only. Confirm consolidated interpretations before declaring full architectural approval.
-2. Older decisions with only title/summary-level evidence still need focused owner review before dependent implementation.
+1. No verbatim historical decision text is present in the registry; some older decisions retain title/summary-level coverage only. The owner accepted the consolidated baseline; preserve provenance and refine dependent details during their implementation phase.
+2. Older decisions with only title/summary-level evidence need focused detail when their dependent capability is implemented, without reopening Phase 00.
 3. Installer behavior for `lat` is specified as collision-safe symlink preference; exact platform-specific install/rollback behavior remains an implementation design decision.
 4. Traversal, retention, ingestion concurrency and benchmark thresholds need representative measurements; do not invent numeric targets.
 5. YAML manifest paths and local overrides have v1 structural schemas, but security policy for allowed filesystem roots and path normalization needs Phase 01 acceptance cases.
 6. Runtime provider payload redaction and adapters need Phase 07 contracts and project-specific review.
-7. Phase 00 structural validation does not constitute human approval. Feature and AC evidence remain empty.
+7. The owner confirmed Phase 00 passed and accepted Human Acceptance Gate A on 2026-12-03; implementation evidence is tracked in the feature and AC registries.
 
 ## Behavioral audit findings
 
@@ -35,4 +35,4 @@ The per-decision classification is in `decisions/registry.yaml`. The following c
 - D-185: mapping file grouping and sharding rules.
 - D-191: skill/project workflow composition interface and precedence.
 
-These are later-phase capability gaps except where Phase 01 uses logical identity or configuration. Phase 01 may define a provisional project/repository ID policy while the full entity identity registry is completed before Phase 02. Human approval of this limitation is required before declaring Phase 00 closed. Exact historical wording remains unavailable; the audit does not claim verbatim recovery.
+These are later-phase capability gaps except where Phase 01 uses logical identity or configuration. Phase 01 may define a provisional project/repository ID policy while the full entity identity registry is completed before Phase 02. The owner accepted Phase 00 with these classified later-phase gaps. Exact historical wording remains unavailable; the audit does not claim verbatim recovery.

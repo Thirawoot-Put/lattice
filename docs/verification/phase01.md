@@ -1,6 +1,6 @@
-# Phase 01 automated verification — Gate A candidate
+# Phase 01 automated verification — Gate A accepted
 
-The approved Phase 00 baseline is used for the Engine & Project Foundation slice. This record covers the current uncommitted source fingerprint, not a Git commit. Human Acceptance Gate A remains open.
+The approved Phase 00 baseline is used for the Engine & Project Foundation slice. This record covers the current uncommitted source fingerprint, not a Git commit. Human Acceptance Gate A was accepted by the project owner on 2026-12-03.
 
 ## Source fingerprint
 
@@ -27,4 +27,4 @@ Observed during Phase 01 development on 2026-12-03:
 - Draft 2020-12 specification validation passed from the final repository: 17 schemas, 228 decisions, 30 requirements, 27 features, 27 ACs and positive/negative fixtures.
 - Black-box acceptance passed 15 schema-validated CLI invocations from the final repository, including early errors, setup before an active knowledge view, desired SHA reporting, storage initialization and diagnostics. `go vet ./...` also passed.
 
-No analyzer, ingestion, graph query, runtime adapter or agent workflow is implemented or verified by these checks. `F-004` and `F-018` are partial capabilities. Human testing and acceptance have not occurred.
+No analyzer, ingestion, graph query, runtime adapter or agent workflow is implemented or verified by these checks. `F-004` and `F-018` are partial capabilities. Human acceptance passed for the Phase 01 foundation; see `docs/verification/gate-a.md`.

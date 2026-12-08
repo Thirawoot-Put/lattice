@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://lattice.local/contracts/v1/query-result.schema.json",
+  "title":"Phase 02 bounded knowledge query result",
+  "type":"object","additionalProperties":false,
+  "required":["kind"],
+  "properties":{
+    "kind":{"enum":["search","forward","reverse"]},
+    "startId":{"type":"string","pattern":"^[a-z][a-z0-9._-]*$"},
+    "nodes":{"type":"array","items":{"type":"object"}},
+    "edges":{"type":"array","items":{"type":"object"}},
+    "maxDepth":{"type":"integer","minimum":0,"maximum":32},
+    "items":{"type":"array","items":{"type":"object"}}
+  },
+  "allOf":[
+    {"if":{"properties":{"kind":{"const":"search"}}},"then":{"required":["items"]}},
+    {"if":{"properties":{"kind":{"enum":["forward","reverse"]}}},"then":{"required":["startId","nodes","edges","maxDepth"]}}
+  ]
+}

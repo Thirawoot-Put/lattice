@@ -32,7 +32,7 @@ The CLI, tools and workflows share query primitives and a structured response en
 
 ## Contract rules
 
-The `contracts/v1` schemas define the proposed public wire shape and validate YAML configuration as parsed data. Observable feature status remains planned. `schemaVersion` is `1`; unknown top-level fields are rejected at this version. IDs are stable and opaque. Timestamps are RFC 3339 UTC. `sourceRevision` is a 40-character Git SHA. Successful responses use `ok: true`, `data`, and no `error`; failures use `ok: false` and a typed `error`, with `data` absent. A successful query response identifies the project knowledge view and source coverage; setup/status/doctor success can precede view activation, and early errors may have no project or view context. No schema implies a command has been implemented. Breaking changes require `/v2/` rather than silently changing `/v1/`.
+The `contracts/v1` schemas define the public wire shape and validate YAML configuration as parsed data. Observable feature status is recorded in `docs/features/registry.yaml` and must match implemented and verified behavior. `schemaVersion` is `1`; unknown top-level fields are rejected at this version. IDs are stable and opaque. Timestamps are RFC 3339 UTC. `sourceRevision` is a 40-character Git SHA. Successful responses use `ok: true`, `data`, and no `error`; failures use `ok: false` and a typed `error`, with `data` absent. A successful query response identifies the project knowledge view and source coverage; setup/status/doctor success can precede view activation, and early errors may have no project or view context. No schema implies a command has been implemented. Breaking changes require `/v2/` rather than silently changing `/v1/`.
 
 ## Migration boundary
 
@@ -125,3 +125,7 @@ Named baselines, knowledge export/import and dynamic plugin loading are deferred
 ## Phase 01 implementation boundary
 
 The implemented foundation provides `project add/use/status`, `repository set-path`, `storage init/info`, `doctor`, YAML validation and versioned JSON responses. It does not ingest source, activate a knowledge view or answer graph queries. The local registry defaults to `~/.config/lattice/config.yaml` and may be redirected by `LATTICE_CONFIG`; the derived SQLite store is `<project-root>/.state/knowledge.db`. See `docs/verification/phase01.md` for actual checks and limitations.
+
+## Phase 02 implementation boundary
+
+The current implementation reads exact local Git commits, recognizes literal Chi-style `Get/Post/…` routes, Resty-style `R().Get/Post/…` outbound calls and `os.Getenv` base-URL references, and stores deterministic observations with source SHA and line. A project view atomically references repository snapshots. Missing accepted service binding produces a stable evidence request. A listed human YAML mapping with `status: accepted` binds an outbound observation to a service; exact method/path picks a unique route, otherwise resolution remains unresolved or ambiguous. Submission reuses unchanged snapshots. Forward and reverse queries cover one HTTP edge and report partial coverage and bounds. This slice does not claim full Go analysis, arbitrary framework support, FTS5 source search or general graph traversal.

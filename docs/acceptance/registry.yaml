@@ -11,9 +11,10 @@ criteria:
   criterion: Valid YAML manifest selects the explicit project over the active-project setting; duplicate IDs, absent
     required fields and unsafe local paths fail with stable errors without changing state.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: in_progress
+  status: verified
   evidenceRefs:
   - docs/verification/phase01.md#automated-checks
+  - docs/verification/gate-a.md#human-acceptance
   preconditions: A valid YAML manifest and empty or known local registry
   action: Register then select explicit and active projects
   expectedBehavior: Explicit selection wins; project state remains isolated
@@ -26,9 +27,10 @@ criteria:
   criterion: Registered repositories resolve desired refs to exact SHA pins without implicit fetch, pull, checkout
     or reset; unavailable revisions report SOURCE_REVISION_UNAVAILABLE and leave checkouts unchanged.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: in_progress
+  status: verified
   evidenceRefs:
   - docs/verification/phase01.md#automated-checks
+  - docs/verification/gate-a.md#human-acceptance
   preconditions: Two local Git revisions and no fetch permission
   action: Register repository and resolve desired ref
   expectedBehavior: Exact SHA pin is reported; checkout remains untouched
@@ -46,8 +48,9 @@ criteria:
   criterion: A reviewed Go golden fixture yields deterministic observations tied to exact SHA; failed analysis or
     activation leaves the prior project knowledge view available.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase02.md#automated-checks
   preconditions: Reviewed disposable Go fixture and prior active view
   action: Analyze and activate a new view
   expectedBehavior: Deterministic observations cite source SHA
@@ -67,6 +70,8 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase01.md#automated-checks
+  - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-a.md#human-acceptance
   preconditions: Authoritative YAML and pinned source with writable local state
   action: Initialize and rebuild SQLite store
   expectedBehavior: One store and consistent project view are queryable
@@ -82,8 +87,9 @@ criteria:
   criterion: Search and graph queries return stable IDs and provenance; depth, node, edge, time and result limits
     produce explicit truncation and partial coverage.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase02.md#automated-checks
   preconditions: Indexed synthetic graph with known path and partial edge
   action: Search and traverse with each bound
   expectedBehavior: Exact/FTS result and path evidence report truncation
@@ -100,8 +106,9 @@ criteria:
   criterion: EVR-001 style requests deduplicate by key; valid and invalid YAML mapping submissions are distinguished,
     and proposed human mappings do not auto-confirm resolution.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase02.md#automated-checks
   preconditions: Duplicate evidence requests and candidate mappings
   action: Submit interactive and batch YAML evidence
   expectedBehavior: Requests deduplicate; preview precedes accepted mapping
@@ -120,8 +127,9 @@ criteria:
   criterion: Cross-repository resolution records candidate IDs and environment; unresolved, ambiguous and conflict
     states never invent a target and persist across re-ingestion.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase02.md#automated-checks
   preconditions: Two repositories with one ambiguous dependency
   action: Change one repository and re-resolve
   expectedBehavior: Candidates and freshness update without reanalyzing unchanged repository
@@ -255,9 +263,10 @@ criteria:
   criterion: One parseable response envelope on stdout with stable code; Early error omits/nulls project and view
     context.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: in_progress
+  status: verified
   evidenceRefs:
   - docs/verification/phase01.md#automated-checks
+  - docs/verification/gate-a.md#human-acceptance
   preconditions: No selected project and valid/invalid CLI inputs
   action: Invoke --json commands
   expectedBehavior: One parseable response envelope on stdout with stable code
@@ -269,9 +278,10 @@ criteria:
   criterion: Relative paths resolve within project; overrides stay local; Duplicate key/ID, traversal or symlink
     escape fails closed.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: in_progress
+  status: verified
   evidenceRefs:
   - docs/verification/phase01.md#automated-checks
+  - docs/verification/gate-a.md#human-acceptance
   preconditions: YAML manifest, shared paths and local overrides
   action: Load and validate configuration
   expectedBehavior: Relative paths resolve within project; overrides stay local
@@ -286,6 +296,8 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase01.md#automated-checks
+  - docs/verification/phase02.md#automated-checks
+  - docs/verification/gate-a.md#human-acceptance
   preconditions: Valid and incompatible local SQLite stores
   action: Run doctor and storage info --json
   expectedBehavior: Schema, WAL, view, revision and prerequisites are disclosed
@@ -296,8 +308,9 @@ criteria:
   - REQ-FUN-011
   criterion: Stable IDs and source locations match expected output; Reflection/dynamic patterns report partial coverage.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase02.md#automated-checks
   preconditions: Reviewed Go source golden fixture
   action: Extract symbols, calls, routes and config
   expectedBehavior: Stable IDs and source locations match expected output
@@ -314,8 +327,9 @@ criteria:
   criterion: Method/path/base config and unique target are evidenced; Dynamic/ambiguous destination remains candidate
     or unresolved.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase02.md#automated-checks
   preconditions: Resty literal and dynamic outbound calls
   action: Extract and resolve destinations
   expectedBehavior: Method/path/base config and unique target are evidenced

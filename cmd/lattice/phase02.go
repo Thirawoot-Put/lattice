@@ -1,0 +1,313 @@
+package main
+
+import (
+	"fmt"
+	"lattice/internal/knowledge"
+	"lattice/internal/project"
+	"lattice/internal/storage"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+)
+
+func mappings(m project.Manifest) ([]knowledge.Mapping, error) {
+	out := []knowledge.Mapping{}
+	for _, rel := range m.Mappings {
+		item, err := knowledge.LoadMapping(filepath.Join(filepath.Dir(m.Path), rel), m.ProjectID)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", rel, err)
+		}
+		out = append(out, item)
+	}
+	return out, nil
+}
+func phase02(op string, rest []string, explicit string, c project.LocalConfig) response {
+	m, f := selectProject(c, explicit, op)
+	if f != nil {
+		return *f
+	}
+	root := filepath.Dir(m.Path)
+	id := ptr(m.ProjectID)
+	switch op {
+	case "ingest.run":
+		if len(rest) != 2 {
+			return failure(op, "INVALID_ARGUMENT", "ingest run takes no arguments", id)
+		}
+		if _, err := storage.Init(m.ProjectID, root); err != nil {
+			return failure(op, classify(err, "STORAGE_ERROR"), err.Error(), id)
+		}
+		snaps := []storage.Snapshot{}
+		analyzed := []string{}
+		reused := []string{}
+		for _, r := range m.Repositories {
+			checkout := c.RepositoryPaths[project.RepositoryKey(m.ProjectID, r.ID)]
+			if checkout == "" {
+				return failure(op, "SOURCE_REVISION_UNAVAILABLE", "local checkout not registered for "+r.ID, id)
+			}
+			profile := fmt.Sprintf("manifest-v%d|%s|%s", m.SchemaVersion, r.Language, strings.Join(r.Services, ","))
+			rev, err := project.ResolveRevision(checkout, r.DesiredRef)
+			if err != nil {
+				return failure(op, "SOURCE_REVISION_UNAVAILABLE", err.Error(), id)
+			}
+			if s, ok, err := storage.ExistingSnapshot(m.ProjectID, root, r.ID, rev, profile); err != nil {
+				return failure(op, "STORAGE_ERROR", err.Error(), id)
+			} else if ok {
+				snaps = append(snaps, s)
+				reused = append(reused, r.ID)
+				continue
+			}
+			service := ""
+			if len(r.Services) > 0 {
+				service = r.Services[0]
+			}
+			obs, err := knowledge.Analyze(m.ProjectID, knowledge.Source{RepositoryID: r.ID, Checkout: checkout, Revision: rev, Service: service, Profile: profile})
+			if err != nil {
+				return failure(op, "ANALYSIS_FAILED", err.Error(), id)
+			}
+			snaps = append(snaps, storage.Snapshot{ID: storage.SnapshotID(m.ProjectID, r.ID, rev, profile), RepositoryID: r.ID, SourceRevision: rev, Observations: obs, Profile: profile})
+			analyzed = append(analyzed, r.ID)
+		}
+		maps, err := mappings(m)
+		if err != nil {
+			return failure(op, "INVALID_MAPPING", err.Error(), id)
+		}
+		pre := storage.View{Observations: []knowledge.Observation{}}
+		for _, s := range snaps {
+			pre.Observations = append(pre.Observations, s.Observations...)
+		}
+		if err := storage.ValidateMappings(pre, maps); err != nil {
+			return failure(op, "INVALID_MAPPING", err.Error(), id)
+		}
+		result, err := storage.Activate(m.ProjectID, root, snaps, maps, analyzed, reused)
+		if err != nil {
+			return failure(op, "INGEST_FAILED", err.Error(), id)
+		}
+		return success(op, id, result, result.Coverage, nil, ptr(result.KnowledgeViewID))
+	case "mapping.validate", "evidence.submit":
+		if len(rest) != 3 {
+			return failure(op, "INVALID_ARGUMENT", "requires one mapping file path", id)
+		}
+		path, err := knowledge.ListedMapping(root, m.Mappings, rest[2])
+		if err != nil {
+			return failure(op, "INVALID_MAPPING", err.Error(), id)
+		}
+		submitted, err := knowledge.LoadMapping(path, m.ProjectID)
+		if err != nil {
+			return failure(op, "INVALID_MAPPING", err.Error(), id)
+		}
+		v, err := storage.Active(m.ProjectID, root)
+		if err != nil {
+			return failure(op, "SNAPSHOT_UNAVAILABLE", err.Error(), id)
+		}
+		maps, err := mappings(m)
+		if err != nil {
+			return failure(op, "INVALID_MAPPING", err.Error(), id)
+		}
+		if err := storage.ValidateMappings(v, maps); err != nil {
+			return failure(op, "INVALID_MAPPING", err.Error(), id)
+		}
+		if op == "mapping.validate" {
+			return success(op, id, submitted, "partial", nil, ptr(v.KnowledgeViewID))
+		}
+		if submitted.Status != "accepted" {
+			return failure(op, "INVALID_MAPPING", "submit requires status: accepted", id)
+		}
+		result, err := storage.Activate(m.ProjectID, root, storage.SnapshotSet(v), maps, nil, repoIDs(v.RepositorySnapshots))
+		if err != nil {
+			return failure(op, "INGEST_FAILED", err.Error(), id)
+		}
+		return success(op, id, result, "partial", nil, ptr(result.KnowledgeViewID))
+	case "evidence.list":
+		if len(rest) != 2 {
+			return failure(op, "INVALID_ARGUMENT", "evidence list takes no arguments", id)
+		}
+		v, err := storage.Active(m.ProjectID, root)
+		if err != nil {
+			return failure(op, "SNAPSHOT_UNAVAILABLE", err.Error(), id)
+		}
+		requests := []map[string]any{}
+		for _, r := range v.Resolutions {
+			if r.Status == "resolved" {
+				continue
+			}
+			o, _ := storage.Observation(v, r.ObservationIDs[0])
+			candidates := []string{}
+			for _, route := range v.Observations {
+				if route.EntityType == "http-route" && route.Attributes["method"] == o.Attributes["method"] && route.Attributes["path"] == o.Attributes["path"] {
+					candidates = append(candidates, route.ID)
+				}
+			}
+			sort.Strings(candidates)
+			requests = append(requests, map[string]any{"schemaVersion": 1, "id": evidenceID(o.ID), "projectId": m.ProjectID, "kind": "mapping", "subjectId": o.ID, "question": "Which service provides the target for this outbound HTTP call?", "status": "pending", "candidateIds": candidates, "dedupeKey": o.ID})
+		}
+		return success(op, id, map[string]any{"requests": requests}, "partial", nil, ptr(v.KnowledgeViewID))
+	case "source.show":
+		if len(rest) != 3 {
+			return failure(op, "INVALID_ARGUMENT", "source show requires observation ID", id)
+		}
+		v, err := storage.Active(m.ProjectID, root)
+		if err != nil {
+			return failure(op, "SNAPSHOT_UNAVAILABLE", err.Error(), id)
+		}
+		o, ok := storage.Observation(v, rest[2])
+		if !ok {
+			return failure(op, "OBSERVATION_NOT_FOUND", "observation not in active view", id)
+		}
+		checkout := c.RepositoryPaths[project.RepositoryKey(m.ProjectID, o.RepositoryID)]
+		if checkout == "" {
+			return failure(op, "SOURCE_REVISION_UNAVAILABLE", "local checkout unavailable", id)
+		}
+		ref := o.Provenance[0]
+		prefix := o.RepositoryID + "@" + o.SourceRevision + ":"
+		if !strings.HasPrefix(ref.Reference, prefix) {
+			return failure(op, "SOURCE_EVIDENCE_INVALID", "source reference does not match active pin", id)
+		}
+		line, err := knowledge.SourceLine(checkout, o.SourceRevision, strings.TrimPrefix(ref.Reference, prefix), ref.Line)
+		if err != nil {
+			return failure(op, "SOURCE_REVISION_UNAVAILABLE", err.Error(), id)
+		}
+		return success(op, id, map[string]any{"observation": o, "sourceLine": line}, "partial", nil, ptr(v.KnowledgeViewID))
+	case "query.forward", "query.reverse", "query.search":
+		return queryPhase02(op, rest, m, root)
+	}
+	return failure(op, "INVALID_ARGUMENT", "unknown Phase 02 command", id)
+}
+func evidenceID(observationID string) string {
+	n, _ := strconv.ParseUint(strings.TrimPrefix(observationID, "obs-"), 16, 64)
+	return fmt.Sprintf("EVR-%020d", n)
+}
+func repoIDs(snaps []storage.Snapshot) []string {
+	out := []string{}
+	for _, s := range snaps {
+		out = append(out, s.RepositoryID)
+	}
+	return out
+}
+func queryPhase02(op string, rest []string, m project.Manifest, root string) response {
+	id := ptr(m.ProjectID)
+	if len(rest) < 3 {
+		return failure(op, "INVALID_ARGUMENT", "query requires an ID or search text", id)
+	}
+	v, err := storage.Active(m.ProjectID, root)
+	if err != nil {
+		return failure(op, "SNAPSHOT_UNAVAILABLE", err.Error(), id)
+	}
+	limit := 100
+	depth := 1
+	maxNodes := 100
+	maxEdges := 100
+	timeoutMs := 30000
+	for i := 3; i < len(rest); i += 2 {
+		if i+1 >= len(rest) {
+			return failure(op, "INVALID_ARGUMENT", "option requires integer", id)
+		}
+		n, e := strconv.Atoi(rest[i+1])
+		if e != nil || n < 0 {
+			return failure(op, "INVALID_ARGUMENT", "invalid query bound", id)
+		}
+		switch rest[i] {
+		case "--limit":
+			if n < 1 || n > 1000 {
+				return failure(op, "INVALID_ARGUMENT", "limit outside 1..1000", id)
+			}
+			limit = n
+		case "--max-depth":
+			if n > 32 {
+				return failure(op, "INVALID_ARGUMENT", "depth exceeds 32", id)
+			}
+			depth = n
+		case "--max-nodes":
+			if n < 1 || n > 100000 {
+				return failure(op, "INVALID_ARGUMENT", "nodes outside 1..100000", id)
+			}
+			maxNodes = n
+		case "--timeout-ms":
+			if n < 1 || n > 300000 {
+				return failure(op, "INVALID_ARGUMENT", "timeout outside 1..300000", id)
+			}
+			timeoutMs = n
+		case "--max-edges":
+			if n < 1 || n > 10000 {
+				return failure(op, "INVALID_ARGUMENT", "edges outside 1..10000", id)
+			}
+			maxEdges = n
+		default:
+			return failure(op, "INVALID_ARGUMENT", "unknown query option", id)
+		}
+	}
+	deadline := time.Now().Add(time.Duration(timeoutMs) * time.Millisecond)
+	if op == "query.search" {
+		items := []knowledge.Observation{}
+		q := strings.ToLower(rest[2])
+		for _, o := range v.Observations {
+			if time.Now().After(deadline) {
+				break
+			}
+			raw := fmt.Sprint(o.Attributes)
+			if strings.Contains(strings.ToLower(raw), q) || strings.Contains(o.ID, q) {
+				items = append(items, o)
+			}
+		}
+		truncated := len(items) > limit || time.Now().After(deadline)
+		if truncated {
+			items = items[:limit]
+		}
+		r := success("query", id, map[string]any{"kind": "search", "items": items}, "partial", []string{"Phase 02 search covers indexed observations, not all source text"}, ptr(v.KnowledgeViewID))
+		r.Truncated = truncated
+		return r
+	}
+	start, ok := storage.Observation(v, rest[2])
+	if !ok {
+		return failure("query", "ENTITY_NOT_FOUND", "entity not in active view", id)
+	}
+	nodes := []knowledge.Observation{start}
+	edges := []storage.Resolution{}
+	truncated := false
+	unknowns := []string{}
+	// Phase 02's HTTP graph has one typed outbound->route edge. Every bound still applies.
+	matches := []storage.Resolution{}
+	for _, res := range v.Resolutions {
+		if res.Status != "resolved" {
+			if op == "query.forward" && res.ObservationIDs[0] == start.ID {
+				unknowns = append(unknowns, res.Reason)
+			}
+			continue
+		}
+		if op == "query.forward" && res.ObservationIDs[0] == start.ID {
+			matches = append(matches, res)
+		}
+		if op == "query.reverse" && res.TargetID == start.ID {
+			matches = append(matches, res)
+		}
+	}
+	if depth == 0 && len(matches) > 0 {
+		truncated = true
+	} else {
+		for _, res := range matches {
+			if time.Now().After(deadline) {
+				truncated = true
+				break
+			}
+			if len(edges) >= maxEdges || len(edges) >= limit || len(nodes) >= maxNodes {
+				truncated = true
+				break
+			}
+			target := res.TargetID
+			if op == "query.reverse" {
+				target = res.ObservationIDs[0]
+			}
+			other, ok := storage.Observation(v, target)
+			if !ok {
+				unknowns = append(unknowns, "target observation missing")
+				continue
+			}
+			edges = append(edges, res)
+			nodes = append(nodes, other)
+		}
+	}
+	r := success("query", id, map[string]any{"kind": strings.TrimPrefix(op, "query."), "startId": start.ID, "nodes": nodes, "edges": edges, "maxDepth": depth}, "partial", unknowns, ptr(v.KnowledgeViewID))
+	r.Truncated = truncated
+	return r
+}

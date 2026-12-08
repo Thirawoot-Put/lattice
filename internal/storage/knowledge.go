@@ -1,0 +1,428 @@
+package storage
+
+import (
+	"context"
+	"crypto/sha256"
+	"database/sql"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"lattice/internal/knowledge"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"syscall"
+	"time"
+)
+
+type Snapshot struct {
+	ID             string                  `json:"snapshotId"`
+	RepositoryID   string                  `json:"repositoryId"`
+	SourceRevision string                  `json:"sourceRevision"`
+	Observations   []knowledge.Observation `json:"-"`
+	Profile        string                  `json:"-"`
+}
+type Resolution struct {
+	SchemaVersion   int      `json:"schemaVersion"`
+	ID              string   `json:"id"`
+	ProjectID       string   `json:"projectId"`
+	KnowledgeViewID string   `json:"knowledgeViewId"`
+	ObservationIDs  []string `json:"observationIds"`
+	Status          string   `json:"status"`
+	CandidateIDs    []string `json:"candidateIds"`
+	TargetID        string   `json:"targetId,omitempty"`
+	Environment     string   `json:"environment,omitempty"`
+	EvidenceRefs    []string `json:"evidenceRefs"`
+	Reason          string   `json:"reason,omitempty"`
+}
+type View struct {
+	SchemaVersion       int                     `json:"schemaVersion"`
+	ProjectID           string                  `json:"projectId"`
+	KnowledgeViewID     string                  `json:"knowledgeViewId"`
+	RepositorySnapshots []Snapshot              `json:"repositorySnapshots"`
+	ActivatedAt         string                  `json:"activatedAt"`
+	Coverage            string                  `json:"coverage"`
+	Observations        []knowledge.Observation `json:"observations"`
+	Resolutions         []Resolution            `json:"resolutions"`
+}
+type BuildResult struct {
+	KnowledgeViewID      string     `json:"knowledgeViewId"`
+	RepositorySnapshots  []Snapshot `json:"repositorySnapshots"`
+	ObservationCount     int        `json:"observationCount"`
+	ResolutionCount      int        `json:"resolutionCount"`
+	ReusedRepositories   []string   `json:"reusedRepositories"`
+	AnalyzedRepositories []string   `json:"analyzedRepositories"`
+	Coverage             string     `json:"coverage"`
+}
+
+func hash(prefix string, parts ...string) string {
+	h := sha256.Sum256([]byte(strings.Join(parts, "\x00")))
+	return prefix + hex.EncodeToString(h[:8])
+}
+func SnapshotID(project, repo, rev, profile string) string {
+	return hash("snap-", project, repo, rev, profile, knowledge.AnalyzerVersion)
+}
+func ensureKnowledge(ctx context.Context, tx *sql.Tx) error {
+	stmts := []string{
+		`CREATE TABLE IF NOT EXISTS observations (id TEXT PRIMARY KEY, snapshot_id TEXT NOT NULL REFERENCES repository_snapshots(id), data TEXT NOT NULL)`,
+		`CREATE INDEX IF NOT EXISTS observations_snapshot ON observations(snapshot_id)`,
+		`CREATE TABLE IF NOT EXISTS resolutions (view_id TEXT NOT NULL REFERENCES knowledge_views(id), observation_id TEXT NOT NULL REFERENCES observations(id), data TEXT NOT NULL, PRIMARY KEY(view_id,observation_id))`,
+	}
+	for _, stmt := range stmts {
+		if _, err := tx.ExecContext(ctx, stmt); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+func ExistingSnapshot(projectID, root, repo, rev, profile string) (Snapshot, bool, error) {
+	path, err := Path(root)
+	if err != nil {
+		return Snapshot{}, false, err
+	}
+	db, err := open(path, "ro")
+	if err != nil {
+		if strings.Contains(err.Error(), "unable to open database file") {
+			return Snapshot{}, false, nil
+		}
+		return Snapshot{}, false, err
+	}
+	defer db.Close()
+	id := SnapshotID(projectID, repo, rev, profile)
+	var count int
+	err = db.QueryRow("SELECT count(*) FROM sqlite_master WHERE type='table' AND name='observations'").Scan(&count)
+	if err != nil {
+		return Snapshot{}, false, err
+	}
+	if count == 0 {
+		return Snapshot{}, false, nil
+	}
+	rows, err := db.Query("SELECT data FROM observations WHERE snapshot_id=? ORDER BY id", id)
+	if err != nil {
+		return Snapshot{}, false, err
+	}
+	defer rows.Close()
+	obs := []knowledge.Observation{}
+	for rows.Next() {
+		var raw string
+		if err := rows.Scan(&raw); err != nil {
+			return Snapshot{}, false, err
+		}
+		var o knowledge.Observation
+		if err := json.Unmarshal([]byte(raw), &o); err != nil {
+			return Snapshot{}, false, err
+		}
+		obs = append(obs, o)
+	}
+	if err := rows.Err(); err != nil {
+		return Snapshot{}, false, err
+	}
+	var found int
+	if err := db.QueryRow("SELECT count(*) FROM repository_snapshots WHERE id=? AND repository_id=? AND source_revision=?", id, repo, rev).Scan(&found); err != nil {
+		return Snapshot{}, false, err
+	}
+	if found == 0 {
+		return Snapshot{}, false, nil
+	}
+	return Snapshot{id, repo, rev, obs, profile}, true, nil
+}
+func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowledge.Mapping) []Resolution {
+	routes := []knowledge.Observation{}
+	for _, o := range obs {
+		if o.EntityType == "http-route" {
+			routes = append(routes, o)
+		}
+	}
+	byObs := map[string][]knowledge.Mapping{}
+	for _, m := range maps {
+		if m.Status == "accepted" {
+			byObs[m.ObservationID] = append(byObs[m.ObservationID], m)
+		}
+	}
+	out := []Resolution{}
+	for _, o := range obs {
+		if o.EntityType != "http-outbound" {
+			continue
+		}
+		candidates := []string{}
+		status := "unresolved"
+		reason := "missing accepted service binding"
+		target := ""
+		env := ""
+		ev := []string{}
+		ms := byObs[o.ID]
+		if len(ms) > 1 {
+			status = "conflict"
+			reason = "multiple accepted mappings"
+		} else if len(ms) == 1 {
+			m := ms[0]
+			env = m.Environment
+			ev = append(ev, m.Evidence...)
+			for _, r := range routes {
+				if r.Attributes["serviceId"] == m.TargetID && r.Attributes["method"] == o.Attributes["method"] && r.Attributes["path"] == o.Attributes["path"] {
+					candidates = append(candidates, r.ID)
+				}
+			}
+			sort.Strings(candidates)
+			switch len(candidates) {
+			case 0:
+				reason = "no matching endpoint in mapped service"
+			case 1:
+				status = "resolved"
+				target = candidates[0]
+				reason = "accepted mapping and exact method/path match"
+			default:
+				status = "ambiguous"
+				reason = "multiple matching endpoints"
+			}
+		}
+		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, env, ev, reason})
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].ObservationIDs[0] < out[j].ObservationIDs[0] })
+	return out
+}
+func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping, analyzed, reused []string) (BuildResult, error) {
+	if analyzed == nil {
+		analyzed = []string{}
+	}
+	if reused == nil {
+		reused = []string{}
+	}
+	if len(snaps) == 0 {
+		return BuildResult{}, errors.New("no repository snapshots")
+	}
+	info, err := Init(projectID, root)
+	if err != nil {
+		return BuildResult{}, err
+	}
+	lock, err := os.OpenFile(filepath.Join(filepath.Dir(info.Path), "ingest.lock"), os.O_CREATE|os.O_RDWR, 0600)
+	if err != nil {
+		return BuildResult{}, err
+	}
+	defer lock.Close()
+	if err := syscall.Flock(int(lock.Fd()), syscall.LOCK_EX); err != nil {
+		return BuildResult{}, err
+	}
+	defer syscall.Flock(int(lock.Fd()), syscall.LOCK_UN)
+	db, err := open(info.Path, "rwc")
+	if err != nil {
+		return BuildResult{}, err
+	}
+	defer db.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		return BuildResult{}, err
+	}
+	defer tx.Rollback()
+	if err := ensureKnowledge(ctx, tx); err != nil {
+		return BuildResult{}, err
+	}
+	ids := []string{}
+	all := []knowledge.Observation{}
+	now := time.Now().UTC().Format(time.RFC3339Nano)
+	for _, s := range snaps {
+		if s.Profile != "" && s.ID != SnapshotID(projectID, s.RepositoryID, s.SourceRevision, s.Profile) {
+			return BuildResult{}, errors.New("snapshot ID mismatch")
+		}
+		ids = append(ids, s.ID)
+		if _, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO repository_snapshots(id,repository_id,source_revision,created_at) VALUES(?,?,?,?)", s.ID, s.RepositoryID, s.SourceRevision, now); err != nil {
+			return BuildResult{}, err
+		}
+		for _, o := range s.Observations {
+			if o.ProjectID != projectID || o.RepositoryID != s.RepositoryID || o.SourceRevision != s.SourceRevision {
+				return BuildResult{}, errors.New("observation scope mismatch")
+			}
+			raw, err := json.Marshal(o)
+			if err != nil {
+				return BuildResult{}, err
+			}
+			if _, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO observations(id,snapshot_id,data) VALUES(?,?,?)", o.ID, s.ID, string(raw)); err != nil {
+				return BuildResult{}, err
+			}
+			all = append(all, o)
+		}
+	}
+	sort.Strings(ids)
+	viewID := hash("view-", append([]string{projectID, now}, ids...)...)
+	if _, err := tx.ExecContext(ctx, "INSERT INTO knowledge_views(id,created_at,state) VALUES(?,?,'staging')", viewID, now); err != nil {
+		return BuildResult{}, err
+	}
+	for _, id := range ids {
+		if _, err := tx.ExecContext(ctx, "INSERT INTO knowledge_view_repositories(view_id,snapshot_id) VALUES(?,?)", viewID, id); err != nil {
+			return BuildResult{}, err
+		}
+	}
+	resolutions := Resolve(projectID, viewID, all, maps)
+	for _, r := range resolutions {
+		raw, err := json.Marshal(r)
+		if err != nil {
+			return BuildResult{}, err
+		}
+		if _, err := tx.ExecContext(ctx, "INSERT INTO resolutions(view_id,observation_id,data) VALUES(?,?,?)", viewID, r.ObservationIDs[0], string(raw)); err != nil {
+			return BuildResult{}, err
+		}
+	}
+	if _, err := tx.ExecContext(ctx, "UPDATE knowledge_views SET state='retired' WHERE state='active'"); err != nil {
+		return BuildResult{}, err
+	}
+	if _, err := tx.ExecContext(ctx, "UPDATE knowledge_views SET state='active' WHERE id=?", viewID); err != nil {
+		return BuildResult{}, err
+	}
+	if _, err := tx.ExecContext(ctx, "INSERT INTO active_knowledge_view(singleton,view_id) VALUES(1,?) ON CONFLICT(singleton) DO UPDATE SET view_id=excluded.view_id", viewID); err != nil {
+		return BuildResult{}, err
+	}
+	if err := tx.Commit(); err != nil {
+		return BuildResult{}, err
+	}
+	coverage := "partial"
+	if len(resolutions) == 0 {
+		coverage = "partial"
+	}
+	return BuildResult{viewID, snaps, len(all), len(resolutions), reused, analyzed, coverage}, nil
+}
+func Active(projectID, root string) (View, error) {
+	path, err := Path(root)
+	if err != nil {
+		return View{}, err
+	}
+	db, err := open(path, "ro")
+	if err != nil {
+		return View{}, err
+	}
+	defer db.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
+	if err != nil {
+		return View{}, err
+	}
+	defer tx.Rollback()
+	var id, at string
+	err = tx.QueryRowContext(ctx, "SELECT v.id, v.created_at FROM active_knowledge_view a JOIN knowledge_views v ON v.id=a.view_id WHERE a.singleton=1").Scan(&id, &at)
+	if errors.Is(err, sql.ErrNoRows) {
+		return View{}, errors.New("no active knowledge view")
+	}
+	if err != nil {
+		return View{}, err
+	}
+	v := View{1, projectID, id, []Snapshot{}, at, "partial", []knowledge.Observation{}, []Resolution{}}
+	rows, err := tx.QueryContext(ctx, "SELECT s.id,s.repository_id,s.source_revision FROM repository_snapshots s JOIN knowledge_view_repositories vr ON vr.snapshot_id=s.id WHERE vr.view_id=? ORDER BY s.repository_id", id)
+	if err != nil {
+		return View{}, err
+	}
+	for rows.Next() {
+		var s Snapshot
+		if err := rows.Scan(&s.ID, &s.RepositoryID, &s.SourceRevision); err != nil {
+			rows.Close()
+			return View{}, err
+		}
+		v.RepositorySnapshots = append(v.RepositorySnapshots, s)
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return View{}, err
+	}
+	rows.Close()
+	rows, err = tx.QueryContext(ctx, "SELECT o.data FROM observations o JOIN knowledge_view_repositories vr ON vr.snapshot_id=o.snapshot_id WHERE vr.view_id=? ORDER BY o.id", id)
+	if err != nil {
+		return View{}, err
+	}
+	for rows.Next() {
+		var raw string
+		if err := rows.Scan(&raw); err != nil {
+			rows.Close()
+			return View{}, err
+		}
+		var o knowledge.Observation
+		if err := json.Unmarshal([]byte(raw), &o); err != nil {
+			rows.Close()
+			return View{}, err
+		}
+		v.Observations = append(v.Observations, o)
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return View{}, err
+	}
+	rows.Close()
+	rows, err = tx.QueryContext(ctx, "SELECT data FROM resolutions WHERE view_id=? ORDER BY observation_id", id)
+	if err != nil {
+		return View{}, err
+	}
+	for rows.Next() {
+		var raw string
+		if err := rows.Scan(&raw); err != nil {
+			rows.Close()
+			return View{}, err
+		}
+		var r Resolution
+		if err := json.Unmarshal([]byte(raw), &r); err != nil {
+			rows.Close()
+			return View{}, err
+		}
+		v.Resolutions = append(v.Resolutions, r)
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return View{}, err
+	}
+	rows.Close()
+	if err := tx.Commit(); err != nil {
+		return View{}, err
+	}
+	return v, nil
+}
+func SnapshotSet(v View) []Snapshot {
+	out := make([]Snapshot, len(v.RepositorySnapshots))
+	copy(out, v.RepositorySnapshots)
+	for i := range out {
+		for _, o := range v.Observations {
+			if o.RepositoryID == out[i].RepositoryID && o.SourceRevision == out[i].SourceRevision {
+				out[i].Observations = append(out[i].Observations, o)
+			}
+		}
+	}
+	return out
+}
+func Observation(v View, id string) (knowledge.Observation, bool) {
+	for _, o := range v.Observations {
+		if o.ID == id {
+			return o, true
+		}
+	}
+	return knowledge.Observation{}, false
+}
+func ResolutionFor(v View, id string) (Resolution, bool) {
+	for _, r := range v.Resolutions {
+		if r.ObservationIDs[0] == id {
+			return r, true
+		}
+	}
+	return Resolution{}, false
+}
+func ValidateMappings(v View, maps []knowledge.Mapping) error {
+	for _, m := range maps {
+		if m.Status != "accepted" {
+			continue
+		}
+		o, ok := Observation(v, m.ObservationID)
+		if !ok || o.EntityType != "http-outbound" {
+			return fmt.Errorf("mapping %s refers to unavailable outbound observation", m.ID)
+		}
+		found := false
+		for _, r := range v.Observations {
+			if r.EntityType == "http-route" && r.Attributes["serviceId"] == m.TargetID {
+				found = true
+				break
+			}
+		}
+		if !found {
+			return fmt.Errorf("mapping %s target service unavailable", m.ID)
+		}
+	}
+	return nil
+}
