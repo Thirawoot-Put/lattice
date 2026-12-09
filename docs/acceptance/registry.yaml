@@ -53,6 +53,7 @@ criteria:
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase05.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Reviewed disposable Go fixture and prior active view
   action: Analyze and activate a new view
   expectedBehavior: Deterministic observations cite source SHA
@@ -76,6 +77,7 @@ criteria:
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/gate-a.md#human-acceptance
   - docs/verification/phase05.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Authoritative YAML and pinned source with writable local state
   action: Initialize and rebuild SQLite store
   expectedBehavior: One store and consistent project view are queryable
@@ -96,6 +98,8 @@ criteria:
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase03.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
+  - docs/verification/phase06.md#automated-checks
   preconditions: Indexed synthetic graph with known path and partial edge
   action: Search and traverse with each bound
   expectedBehavior: Exact/FTS result and path evidence report truncation
@@ -117,6 +121,8 @@ criteria:
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase05.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
+  - docs/verification/phase06.md#automated-checks
   preconditions: Duplicate evidence requests and candidate mappings
   action: Submit interactive and batch YAML evidence
   expectedBehavior: Requests deduplicate; preview precedes accepted mapping
@@ -140,6 +146,7 @@ criteria:
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase04.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Two repositories with one ambiguous dependency
   action: Change one repository and re-resolve
   expectedBehavior: Candidates and freshness update without reanalyzing unchanged repository
@@ -154,8 +161,9 @@ criteria:
   criterion: Tool discovery reports capability, versioned input/output contracts, prerequisites and trust mode;
     unavailable or unauthorized invocation returns stable typed error.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase07.md#automated-checks
   preconditions: Installed and unavailable project tools
   action: Discover then invoke a declared capability
   expectedBehavior: Contract and prerequisites are reported
@@ -171,8 +179,9 @@ criteria:
   criterion: Runtime inquiry is read-only by default, bounded and redacted; missing provider or permission yields
     an explicit unavailable result without external mutation.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase07.md#automated-checks
   preconditions: Configured and missing runtime provider
   action: Run bounded read-only inquiry
   expectedBehavior: Result is scoped, redacted and provenance-bearing
@@ -184,8 +193,9 @@ criteria:
   criterion: Structural reachability and reasoned impact are separate, cite evidence and uncertainty, and do not
     claim complete coverage from partial analyzers.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase06.md#automated-checks
   preconditions: Synthetic change and incomplete consumer graph
   action: Run impact query
   expectedBehavior: Structural and reasoned effects are separate
@@ -199,8 +209,9 @@ criteria:
   criterion: Agent-independent skills load relevant context progressively, distinguish developer from operational
     agent roles and expose only verified runtime capabilities.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase08.md#automated-checks
   preconditions: Feature registry with planned and verified fixtures
   action: Load agent skill context
   expectedBehavior: Only verified binary capability is offered as available
@@ -229,8 +240,9 @@ criteria:
   criterion: Debug workflow records hypotheses, supporting/contradicting evidence, runtime unknowns and bounded
     next actions; no inferred root cause is labeled verified.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase08.md#automated-checks
   preconditions: Hypothesis and mixed static/runtime evidence
   action: Run debug workflow
   expectedBehavior: Supporting and contradicting evidence and unknowns appear
@@ -310,6 +322,7 @@ criteria:
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/gate-a.md#human-acceptance
   - docs/verification/phase05.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Valid and incompatible local SQLite stores
   action: Run doctor and storage info --json
   expectedBehavior: Schema, WAL, view, revision and prerequisites are disclosed
@@ -325,6 +338,7 @@ criteria:
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase03.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Reviewed Go source golden fixture
   action: Extract symbols, calls, routes and config
   expectedBehavior: Stable IDs and source locations match expected output
@@ -346,6 +360,7 @@ criteria:
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase04.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Resty literal and dynamic outbound calls
   action: Extract and resolve destinations
   expectedBehavior: Method/path/base config and unique target are evidenced
@@ -364,6 +379,7 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase04.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Static and dynamically composed SQL fixture
   action: Extract datastore operations
   expectedBehavior: Known tables/columns and source locations are reported
@@ -381,6 +397,7 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase04.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Literal and dynamic Redis keys
   action: Extract resource and operation observations
   expectedBehavior: Key pattern and operation type cite source
@@ -398,6 +415,7 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase04.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Producer/consumer with environment bindings
   action: Extract and resolve logical topic
   expectedBehavior: Physical cluster/topic is bound only by config evidence
@@ -412,6 +430,7 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase04.md#automated-checks
+  - docs/verification/gate-c.md#owner-reported-human-verification
   preconditions: Gateway route and rewrite configuration
   action: Resolve public route to upstream operation
   expectedBehavior: Rewrite and destination evidence are separate
@@ -423,8 +442,9 @@ criteria:
   - REQ-FUN-019
   criterion: Rule owner, provenance and staleness reason are returned; Stale rule is not silently rewritten.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase06.md#automated-checks
   preconditions: Reviewed business rule with changed source revision
   action: Query semantic knowledge freshness
   expectedBehavior: Rule owner, provenance and staleness reason are returned
@@ -450,8 +470,9 @@ criteria:
   criterion: Versioned JSON and limits are enforced; Timeout, cancellation, oversized output and secret exposure
     fail safely.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase07.md#automated-checks
   preconditions: Declared external analyzer and malformed output
   action: Invoke with bounded argv contract
   expectedBehavior: Versioned JSON and limits are enforced

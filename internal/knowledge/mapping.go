@@ -17,7 +17,10 @@ type Mapping struct {
 	ID            string   `yaml:"id" json:"id"`
 	ProjectID     string   `yaml:"projectId" json:"projectId"`
 	Environment   string   `yaml:"environment" json:"environment"`
-	ObservationID string   `yaml:"observationId" json:"observationId"`
+	ObservationID string   `yaml:"observationId,omitempty" json:"observationId,omitempty"`
+	LogicalID     string   `yaml:"logicalId,omitempty" json:"logicalId,omitempty"`
+	SubjectMethod string   `yaml:"subjectMethod,omitempty" json:"subjectMethod,omitempty"`
+	SubjectPath   string   `yaml:"subjectPath,omitempty" json:"subjectPath,omitempty"`
 	TargetID      string   `yaml:"targetId" json:"targetId"`
 	Status        string   `yaml:"status" json:"status"`
 	Evidence      []string `yaml:"evidence" json:"evidence"`
@@ -68,13 +71,31 @@ func LoadMapping(path, projectID string) (Mapping, error) {
 		return m, errors.New("multiple YAML documents are not allowed")
 	}
 	m.Path = path
-	if m.SchemaVersion != 1 || m.ProjectID != projectID || !project.ValidID(m.ID) || !project.ValidID(m.ObservationID) || !project.ValidID(m.TargetID) || strings.TrimSpace(m.Environment) == "" || len(m.Evidence) == 0 {
-		return m, errors.New("mapping missing required v1 fields or wrong project")
+	if (m.SchemaVersion != 1 && m.SchemaVersion != 2) || m.ProjectID != projectID || !project.ValidID(m.ID) || !project.ValidID(m.TargetID) || strings.TrimSpace(m.Environment) == "" || len(m.Evidence) == 0 {
+		return m, errors.New("mapping missing required fields or wrong project")
+	}
+	if m.SchemaVersion == 1 && (!project.ValidID(m.ObservationID) || m.LogicalID != "" || m.SubjectMethod != "" || m.SubjectPath != "") {
+		return m, errors.New("v1 mapping requires observationId and no v2 applicability fields")
+	}
+	if m.SchemaVersion == 2 && (!project.ValidID(m.LogicalID) || strings.TrimSpace(m.SubjectMethod) == "" || strings.TrimSpace(m.SubjectPath) == "" || (m.ObservationID != "" && !project.ValidID(m.ObservationID))) {
+		return m, errors.New("v2 mapping requires logicalId, subjectMethod and subjectPath")
 	}
 	if m.Status != "proposed" && m.Status != "accepted" && m.Status != "rejected" && m.Status != "stale" {
 		return m, errors.New("invalid mapping status")
 	}
 	return m, nil
+}
+
+// AppliesTo keeps a reviewed logical binding independent of observation revisions
+// while requiring the same operation method and path.
+func (m Mapping) AppliesTo(o Observation) bool {
+	if o.EntityType != "http-outbound" {
+		return false
+	}
+	if m.SchemaVersion == 1 {
+		return m.ObservationID == o.ID
+	}
+	return m.LogicalID == o.LogicalID && m.SubjectMethod == o.Attributes["method"] && m.SubjectPath == o.Attributes["path"]
 }
 func ListedMapping(root string, listed []string, path string) (string, error) {
 	abs, err := filepath.EvalSymlinks(path)

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v1/workflow-context.schema.json",
+  "title": "Agent-independent workflow context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "projectId", "knowledgeViewId", "manifestPath", "focus", "observations", "forwardEdges", "reverseEdges", "curatedClaims", "tools", "repositories", "projectInstructionPaths", "reasoningStatus", "hypotheses", "systemPlan", "repositoryPlans", "nextActions"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "kind": {"enum": ["qa", "debug", "impact", "plan"]},
+    "projectId": {"type": "string"},
+    "knowledgeViewId": {"type": "string"},
+    "manifestPath": {"type": "string"},
+    "focus": {"type": "object"},
+    "observations": {"type": "array", "items": {"type": "object"}},
+    "forwardEdges": {"type": "array", "items": {"type": "object"}},
+    "reverseEdges": {"type": "array", "items": {"type": "object"}},
+    "curatedClaims": {"type": "array", "items": {"type": "object"}},
+    "tools": {"type": "array", "items": {"type": "object"}},
+    "repositories": {"type": "array", "items": {"type": "object"}},
+    "projectInstructionPaths": {"type": "array", "items": {"type": "string"}},
+    "reasoningStatus": {"const": "not_assessed"},
+    "hypotheses": {"type": "array", "items": {"type": "object"}},
+    "rootCauseStatus": {"const": "unverified"},
+    "systemPlan": {"type": "object"},
+    "repositoryPlans": {"type": "array", "items": {"type": "object"}},
+    "nextActions": {"type": "array", "items": {"type": "string"}}
+  }
+}

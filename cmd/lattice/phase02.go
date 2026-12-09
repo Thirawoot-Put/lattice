@@ -1,8 +1,10 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"lattice/internal/knowledge"
 	"lattice/internal/project"
@@ -65,7 +67,7 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 			return failure(op, "INGEST_FAILED", err.Error(), id)
 		}
 		return success(op, id, result, result.Coverage, nil, ptr(result.KnowledgeViewID))
-	case "mapping.validate", "evidence.submit":
+	case "mapping.validate", "mapping.preview", "evidence.submit":
 		if len(rest) != 3 {
 			return failure(op, "INVALID_ARGUMENT", "requires one mapping file path", id)
 		}
@@ -91,8 +93,51 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 		if op == "mapping.validate" {
 			return success(op, id, submitted, "partial", nil, ptr(v.KnowledgeViewID))
 		}
+		if op == "mapping.preview" {
+			if submitted.Status != "proposed" && submitted.Status != "accepted" {
+				return failure(op, "INVALID_MAPPING", "preview requires proposed or accepted mapping", id)
+			}
+			projected := append([]knowledge.Mapping(nil), maps...)
+			for i := range projected {
+				if projected[i].ID == submitted.ID {
+					projected[i].Status = "accepted"
+				}
+			}
+			if err := storage.ValidateMappings(v, projected); err != nil {
+				return failure(op, "INVALID_MAPPING", err.Error(), id)
+			}
+			subjectID := submitted.ObservationID
+			if submitted.SchemaVersion == 2 {
+				for _, o := range v.Observations {
+					if submitted.AppliesTo(o) {
+						subjectID = o.ID
+						break
+					}
+				}
+			}
+			before := storage.Resolution{}
+			for _, r := range v.Resolutions {
+				if len(r.ObservationIDs) > 0 && r.ObservationIDs[0] == subjectID {
+					before = r
+					break
+				}
+			}
+			after := storage.Resolution{}
+			for _, r := range storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, projected) {
+				if len(r.ObservationIDs) > 0 && r.ObservationIDs[0] == subjectID {
+					after = r
+					break
+				}
+			}
+			return success(op, id, map[string]any{"mappingId": submitted.ID, "authoritativePath": path, "activeViewId": v.KnowledgeViewID, "current": before, "projected": after, "wouldChange": before.Status != after.Status || before.TargetID != after.TargetID, "requiresAcceptedSubmission": submitted.Status != "accepted"}, "partial", nil, ptr(v.KnowledgeViewID))
+		}
 		if submitted.Status != "accepted" {
 			return failure(op, "INVALID_MAPPING", "submit requires status: accepted", id)
+		}
+		for _, resolution := range storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, maps) {
+			if resolution.Status == "conflict" {
+				return failure(op, "MAPPING_CONFLICT", "accepted mappings conflict for an observation", id)
+			}
 		}
 		meta, err := viewMetadata(m)
 		if err != nil {
@@ -130,6 +175,67 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 			requests = append(requests, map[string]any{"schemaVersion": 1, "id": evidenceID(o.ID), "projectId": m.ProjectID, "kind": "mapping", "subjectId": o.ID, "question": "Which service provides the target for this outbound HTTP call?", "status": "pending", "candidateIds": candidates, "dedupeKey": o.ID})
 		}
 		return success(op, id, map[string]any{"requests": requests}, "partial", nil, ptr(v.KnowledgeViewID))
+	case "evidence.preview", "evidence.submit-batch":
+		if len(rest) != 2 {
+			return failure(op, "INVALID_ARGUMENT", "command takes no arguments", id)
+		}
+		v, err := storage.Active(m.ProjectID, root)
+		if err != nil {
+			return failure(op, "SNAPSHOT_UNAVAILABLE", err.Error(), id)
+		}
+		maps, err := mappings(m)
+		if err != nil {
+			return failure(op, "INVALID_MAPPING", err.Error(), id)
+		}
+		if op == "evidence.preview" {
+			projected := append([]knowledge.Mapping(nil), maps...)
+			invalid := []map[string]string{}
+			for i := range projected {
+				if projected[i].Status == "proposed" {
+					projected[i].Status = "accepted"
+				}
+				if projected[i].Status == "accepted" {
+					if err := storage.ValidateMappings(v, []knowledge.Mapping{projected[i]}); err != nil {
+						invalid = append(invalid, map[string]string{"mappingId": projected[i].ID, "reason": err.Error()})
+						projected[i].Status = "rejected"
+					}
+				}
+			}
+			resolutions := storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, projected)
+			conflicts := []storage.Resolution{}
+			for _, resolution := range resolutions {
+				if resolution.Status == "conflict" || resolution.Status == "ambiguous" {
+					conflicts = append(conflicts, resolution)
+				}
+			}
+			return success(op, id, map[string]any{"schemaVersion": 2, "mappings": maps, "projectedResolutions": resolutions, "invalid": invalid, "conflicts": conflicts, "activeViewId": v.KnowledgeViewID}, "partial", nil, ptr(v.KnowledgeViewID))
+		}
+		accepted := 0
+		for _, mapping := range maps {
+			if mapping.Status == "accepted" {
+				accepted++
+			}
+		}
+		if accepted == 0 {
+			return failure(op, "INVALID_MAPPING", "no accepted mappings to submit", id)
+		}
+		if err := storage.ValidateMappings(v, maps); err != nil {
+			return failure(op, "INVALID_MAPPING", err.Error(), id)
+		}
+		for _, resolution := range storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, maps) {
+			if resolution.Status == "conflict" {
+				return failure(op, "MAPPING_CONFLICT", "accepted mappings conflict for an observation", id)
+			}
+		}
+		meta, err := viewMetadata(m)
+		if err != nil {
+			return failure(op, "INVALID_MANIFEST", err.Error(), id)
+		}
+		result, err := storage.Activate(m.ProjectID, root, storage.SnapshotSet(v), maps, nil, repoIDs(v.RepositorySnapshots), meta)
+		if err != nil {
+			return failure(op, "INGEST_FAILED", err.Error(), id)
+		}
+		return success(op, id, result, "partial", nil, ptr(result.KnowledgeViewID))
 	case "source.show":
 		if len(rest) != 3 {
 			return failure(op, "INVALID_ARGUMENT", "source show requires observation ID", id)
@@ -156,7 +262,7 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 			return failure(op, "SOURCE_REVISION_UNAVAILABLE", err.Error(), id)
 		}
 		return success(op, id, map[string]any{"observation": o, "sourceLine": line}, "partial", nil, ptr(v.KnowledgeViewID))
-	case "query.get", "query.forward", "query.reverse", "query.search":
+	case "query.get", "query.forward", "query.reverse", "query.search", "query.impact":
 		return queryPhase02(op, rest, m, root)
 	}
 	return failure(op, "INVALID_ARGUMENT", "unknown Phase 02 command", id)
@@ -241,6 +347,25 @@ func queryPhase02(op string, rest []string, m project.Manifest, root string) res
 		return success("query", id, map[string]any{"kind": "get", "item": o, "resolution": resolution}, "partial", nil, ptr(v.KnowledgeViewID))
 	}
 	if op == "query.search" {
+		if strings.TrimSpace(rest[2]) == "" {
+			return failure("query", "INVALID_ARGUMENT", "search text must not be empty", id)
+		}
+		if indexed, clipped, e := storage.SearchFTS(root, v.KnowledgeViewID, rest[2], limit, timeoutMs); e == nil {
+			unknowns := []string{"FTS5 indexes active observations; unextracted source text is not searchable"}
+			if clipped {
+				unknowns = append(unknowns, "limit reached")
+			}
+			r := success("query", id, map[string]any{"kind": "search", "items": indexed}, "partial", unknowns, ptr(v.KnowledgeViewID))
+			r.Truncated = clipped
+			return r
+		} else if e != storage.ErrFTSUnavailable {
+			if errors.Is(e, context.DeadlineExceeded) {
+				r := success("query", id, map[string]any{"kind": "search", "items": []knowledge.Observation{}}, "partial", []string{"timeoutMs reached"}, ptr(v.KnowledgeViewID))
+				r.Truncated = true
+				return r
+			}
+			return failure("query", "SEARCH_FAILED", e.Error(), id)
+		}
 		items := []knowledge.Observation{}
 		q := strings.ToLower(rest[2])
 		for _, o := range v.Observations {
@@ -256,7 +381,15 @@ func queryPhase02(op string, rest []string, m project.Manifest, root string) res
 		if len(items) > limit {
 			items = items[:limit]
 		}
-		r := success("query", id, map[string]any{"kind": "search", "items": items}, "partial", []string{"Phase 02 search covers indexed observations, not all source text"}, ptr(v.KnowledgeViewID))
+		unknowns := []string{"FTS5 unavailable; searched loaded observations only (build with -tags sqlite_fts5 and ingest)"}
+		if truncated {
+			if time.Now().After(deadline) {
+				unknowns = append(unknowns, "timeoutMs reached")
+			} else {
+				unknowns = append(unknowns, "limit reached")
+			}
+		}
+		r := success("query", id, map[string]any{"kind": "search", "items": items}, "partial", unknowns, ptr(v.KnowledgeViewID))
 		r.Truncated = truncated
 		return r
 	}
@@ -264,51 +397,20 @@ func queryPhase02(op string, rest []string, m project.Manifest, root string) res
 	if !ok {
 		return failure("query", "ENTITY_NOT_FOUND", "entity not in active view", id)
 	}
-	nodes := []knowledge.Observation{start}
-	edges := []storage.Resolution{}
-	truncated := false
-	unknowns := []string{}
-	// Phase 02's HTTP graph has one typed outbound->route edge. Every bound still applies.
-	matches := []storage.Resolution{}
-	for _, res := range v.Resolutions {
-		if res.Status != "resolved" {
-			if op == "query.forward" && res.ObservationIDs[0] == start.ID {
-				unknowns = append(unknowns, res.Reason)
-			}
-			continue
-		}
-		if op == "query.forward" && res.ObservationIDs[0] == start.ID {
-			matches = append(matches, res)
-		}
-		if op == "query.reverse" && res.TargetID == start.ID {
-			matches = append(matches, res)
-		}
+	if op == "query.impact" {
+		nodes, edges, truncated, unknowns := walkGraph(v, start.ID, true, depth, maxNodes, maxEdges, limit, deadline)
+		unknowns = append(unknowns, "structural reachability is partial; reasoned effects require separate review")
+		result := success("query", id, map[string]any{
+			"schemaVersion": 2,
+			"kind":          "impact",
+			"startId":       start.ID,
+			"structural":    map[string]any{"nodes": nodes, "edges": edges, "maxDepth": depth},
+			"reasoned":      map[string]any{"status": "not_assessed", "effects": []any{}},
+		}, "partial", unknowns, ptr(v.KnowledgeViewID))
+		result.Truncated = truncated
+		return result
 	}
-	if depth == 0 && len(matches) > 0 {
-		truncated = true
-	} else {
-		for _, res := range matches {
-			if time.Now().After(deadline) {
-				truncated = true
-				break
-			}
-			if len(edges) >= maxEdges || len(edges) >= limit || len(nodes) >= maxNodes {
-				truncated = true
-				break
-			}
-			target := res.TargetID
-			if op == "query.reverse" {
-				target = res.ObservationIDs[0]
-			}
-			other, ok := storage.Observation(v, target)
-			if !ok {
-				unknowns = append(unknowns, "target observation missing")
-				continue
-			}
-			edges = append(edges, res)
-			nodes = append(nodes, other)
-		}
-	}
+	nodes, edges, truncated, unknowns := walkGraph(v, start.ID, op == "query.reverse", depth, maxNodes, maxEdges, limit, deadline)
 	r := success("query", id, map[string]any{"kind": strings.TrimPrefix(op, "query."), "startId": start.ID, "nodes": nodes, "edges": edges, "maxDepth": depth}, "partial", unknowns, ptr(v.KnowledgeViewID))
 	r.Truncated = truncated
 	return r
@@ -344,5 +446,18 @@ func viewMetadata(m project.Manifest) (storage.Metadata, error) {
 	if err != nil {
 		return storage.Metadata{}, err
 	}
-	return storage.Metadata{ManifestFingerprint: manifest, MappingFingerprint: mapping, CuratedFingerprint: curated, AnalyzerVersion: knowledge.AnalyzerVersion}, nil
+	claims := []knowledge.CuratedClaim{}
+	seen := map[string]bool{}
+	for _, rel := range m.CuratedKnowledge {
+		claim, err := knowledge.LoadCurated(filepath.Join(root, rel), m.ProjectID)
+		if err != nil {
+			return storage.Metadata{}, fmt.Errorf("%s: %w", rel, err)
+		}
+		if seen[claim.ID] {
+			return storage.Metadata{}, fmt.Errorf("duplicate curated claim ID %s", claim.ID)
+		}
+		seen[claim.ID] = true
+		claims = append(claims, claim)
+	}
+	return storage.Metadata{ManifestFingerprint: manifest, MappingFingerprint: mapping, CuratedFingerprint: curated, AnalyzerVersion: knowledge.AnalyzerVersion, CuratedClaims: claims}, nil
 }

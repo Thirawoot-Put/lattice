@@ -1,0 +1,13 @@
+# Lattice evidence workflows
+
+Use this skill when answering system questions, debugging, assessing impact or planning implementation with a Lattice project. The Lattice Engine supplies evidence and context; the coding agent performs reasoning. Read the project's manifest-listed `.md` instructions before proposing project-specific changes.
+
+1. Run `lattice --json project status` and `lattice --json knowledge status`. Record the project ID, active view ID, source revisions and freshness. Stop if the selected project differs from the intended project.
+2. Find a relevant observation with `query search`, then run `workflow context qa|debug|impact|plan <observation-id>`. Save the JSON response as a task artifact if the work spans sessions. Keep the view ID with every citation; refresh context after ingestion changes it.
+3. Cite observation IDs, pinned source revisions and resolution evidence. Use `source show <observation-id>` to inspect the exact Git blob. Label curated claims separately from extracted facts and runtime adapter output. Treat candidates, unresolved links and partial coverage as unknowns.
+4. For debugging, write a hypothesis file with `schemaVersion`, `hypotheses`, each hypothesis `id`, `claim`, `supportingIds` and `contradictingIds`. Run `workflow review <observation-id> <file>` to check that evidence IDs exist in the active view. The Engine returns `unverified`; the agent must assess support and contradiction without claiming an unverified root cause.
+5. For impact, run `query impact <observation-id>` and separate structural reachability from reasoned effects. State how depth, node, edge, time and result bounds limit the result. Never infer that an absent edge proves no dependency under partial coverage.
+6. For planning, inspect the `repositories[].worktree` states in the context packet. Draft system-level intent, then repository-level changes, tests and rollback. Request action-specific human approval before external mutations or implementation actions that require it. The Engine does not execute the plan.
+7. Continue the task with a concise artifact containing the active view ID, evidence IDs, hypotheses, unknowns, verification completed, remaining work and next commands. Exclude credentials, raw sensitive logs and production payloads.
+
+Tool declarations are project-owned. `tool list` reports runtime availability; planned registry features are not installed tools. `tool invoke` is restricted to permitted local read-only adapters. Agent-managed tools must be invoked by the agent under its own permissions. Treat synthetic adapter output as synthetic evidence only.

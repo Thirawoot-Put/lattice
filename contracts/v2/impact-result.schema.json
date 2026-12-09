@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v2/impact-result.schema.json",
+  "title": "Structural and reasoned impact result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "startId", "structural", "reasoned"],
+  "properties": {
+    "schemaVersion": {"const": 2},
+    "kind": {"const": "impact"},
+    "startId": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "structural": {"type": "object", "additionalProperties": false, "required": ["nodes", "edges", "maxDepth"], "properties": {
+      "nodes": {"type": "array", "items": {"type": "object"}},
+      "edges": {"type": "array", "items": {"type": "object"}},
+      "maxDepth": {"type": "integer", "minimum": 0, "maximum": 32}
+    }},
+    "reasoned": {"type": "object", "additionalProperties": false, "required": ["status", "effects"], "properties": {
+      "status": {"enum": ["not_assessed", "assessed"]},
+      "effects": {"type": "array", "items": {"type": "object"}}
+    }}
+  }
+}

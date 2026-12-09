@@ -40,7 +40,7 @@ func Recover(projectID, root string) (RecoveryResult, error) {
 		return RecoveryResult{}, err
 	}
 	predicate := "view_id IN (SELECT id FROM knowledge_views WHERE state='staging' AND id NOT IN (SELECT view_id FROM active_knowledge_view))"
-	for _, table := range []string{"resolutions", "view_metadata", "knowledge_view_repositories"} {
+	for _, table := range []string{"resolutions", "curated_claims", "view_metadata", "knowledge_view_repositories"} {
 		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table+" WHERE "+predicate); err != nil {
 			return RecoveryResult{}, err
 		}

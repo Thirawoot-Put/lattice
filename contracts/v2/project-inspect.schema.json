@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v2/project-inspect.schema.json",
+  "title": "Effective project paths",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "projectId", "selection", "configPath", "manifestPath", "projectRoot", "mappingPaths", "curatedPaths", "extensionPaths", "repositories", "knowledgeViewId"],
+  "properties": {
+    "schemaVersion": {"const": 2},
+    "projectId": {"type": "string"},
+    "selection": {"enum": ["active", "explicit"]},
+    "configPath": {"type": "string"},
+    "manifestPath": {"type": "string"},
+    "projectRoot": {"type": "string"},
+    "mappingPaths": {"type": "array", "items": {"type": "string"}},
+    "curatedPaths": {"type": "array", "items": {"type": "string"}},
+    "extensionPaths": {"type": "array", "items": {"type": "string"}},
+    "repositories": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["repositoryId", "checkoutPath", "desiredRef"], "properties": {
+      "repositoryId": {"type": "string"}, "checkoutPath": {"type": "string"}, "desiredRef": {"type": "string"}
+    }}},
+    "knowledgeViewId": {"type": ["string", "null"]}
+  }
+}

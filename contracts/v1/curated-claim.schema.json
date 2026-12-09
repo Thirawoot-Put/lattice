@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v1/curated-claim.schema.json",
+  "title": "Reviewed curated semantic claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "projectId", "owner", "statement", "sourceRefs"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "projectId": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "owner": {"type": "string", "minLength": 1},
+    "statement": {"type": "string", "minLength": 1},
+    "sourceRefs": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["repositoryId", "sourceRevision", "logicalId"], "properties": {
+      "repositoryId": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+      "sourceRevision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+      "logicalId": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"}
+    }}},
+    "mappingIds": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"}}
+  }
+}

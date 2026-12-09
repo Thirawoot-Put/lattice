@@ -35,21 +35,23 @@ type Resolution struct {
 	Reason          string   `json:"reason,omitempty"`
 }
 type Metadata struct {
-	ManifestFingerprint string `json:"manifestFingerprint"`
-	MappingFingerprint  string `json:"mappingFingerprint"`
-	CuratedFingerprint  string `json:"curatedFingerprint"`
-	AnalyzerVersion     string `json:"analyzerVersion"`
+	ManifestFingerprint string                   `json:"manifestFingerprint"`
+	MappingFingerprint  string                   `json:"mappingFingerprint"`
+	CuratedFingerprint  string                   `json:"curatedFingerprint"`
+	AnalyzerVersion     string                   `json:"analyzerVersion"`
+	CuratedClaims       []knowledge.CuratedClaim `json:"-"`
 }
 type View struct {
-	SchemaVersion       int                     `json:"schemaVersion"`
-	ProjectID           string                  `json:"projectId"`
-	KnowledgeViewID     string                  `json:"knowledgeViewId"`
-	RepositorySnapshots []Snapshot              `json:"repositorySnapshots"`
-	ActivatedAt         string                  `json:"activatedAt"`
-	Coverage            string                  `json:"coverage"`
-	Metadata            Metadata                `json:"-"`
-	Observations        []knowledge.Observation `json:"observations"`
-	Resolutions         []Resolution            `json:"resolutions"`
+	SchemaVersion       int                      `json:"schemaVersion"`
+	ProjectID           string                   `json:"projectId"`
+	KnowledgeViewID     string                   `json:"knowledgeViewId"`
+	RepositorySnapshots []Snapshot               `json:"repositorySnapshots"`
+	ActivatedAt         string                   `json:"activatedAt"`
+	Coverage            string                   `json:"coverage"`
+	Metadata            Metadata                 `json:"-"`
+	Observations        []knowledge.Observation  `json:"observations"`
+	Resolutions         []Resolution             `json:"resolutions"`
+	CuratedClaims       []knowledge.CuratedClaim `json:"curatedClaims,omitempty"`
 }
 type BuildResult struct {
 	KnowledgeViewID      string     `json:"knowledgeViewId"`
@@ -61,6 +63,8 @@ type BuildResult struct {
 	StaleMappings        []string   `json:"staleMappings"`
 	Coverage             string     `json:"coverage"`
 }
+
+var ErrFTSUnavailable = errors.New("FTS5 index unavailable; build with -tags sqlite_fts5 and ingest")
 
 func hash(prefix string, parts ...string) string {
 	h := sha256.Sum256([]byte(strings.Join(parts, "\x00")))
@@ -75,6 +79,7 @@ func ensureKnowledge(ctx context.Context, tx *sql.Tx) error {
 		`CREATE INDEX IF NOT EXISTS observations_snapshot ON observations(snapshot_id)`,
 		`CREATE TABLE IF NOT EXISTS resolutions (view_id TEXT NOT NULL REFERENCES knowledge_views(id), observation_id TEXT NOT NULL REFERENCES observations(id), data TEXT NOT NULL, PRIMARY KEY(view_id,observation_id))`,
 		`CREATE TABLE IF NOT EXISTS view_metadata (view_id TEXT PRIMARY KEY REFERENCES knowledge_views(id), manifest_fingerprint TEXT NOT NULL, mapping_fingerprint TEXT NOT NULL, curated_fingerprint TEXT NOT NULL, analyzer_version TEXT NOT NULL)`,
+		`CREATE TABLE IF NOT EXISTS curated_claims (view_id TEXT NOT NULL REFERENCES knowledge_views(id), id TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY(view_id,id))`,
 	}
 	for _, stmt := range stmts {
 		if _, err := tx.ExecContext(ctx, stmt); err != nil {
@@ -82,6 +87,65 @@ func ensureKnowledge(ctx context.Context, tx *sql.Tx) error {
 		}
 	}
 	return nil
+}
+
+func ensureFTS(ctx context.Context, tx *sql.Tx) (bool, error) {
+	_, err := tx.ExecContext(ctx, "CREATE VIRTUAL TABLE IF NOT EXISTS observation_fts USING fts5(id UNINDEXED, content)")
+	if err != nil && strings.Contains(err.Error(), "no such module: fts5") {
+		return false, nil
+	}
+	return err == nil, err
+}
+
+// SearchFTS searches only observations belonging to the specified knowledge view.
+func SearchFTS(root, viewID, phrase string, limit, timeoutMs int) ([]knowledge.Observation, bool, error) {
+	path, err := Path(root)
+	if err != nil {
+		return nil, false, err
+	}
+	db, err := open(path, "ro")
+	if err != nil {
+		return nil, false, err
+	}
+	defer db.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(timeoutMs)*time.Millisecond)
+	defer cancel()
+	var present int
+	if err := db.QueryRowContext(ctx, "SELECT count(*) FROM sqlite_master WHERE type='table' AND name='observation_fts'").Scan(&present); err != nil {
+		return nil, false, err
+	}
+	if present == 0 {
+		return nil, false, ErrFTSUnavailable
+	}
+	match := `"` + strings.ReplaceAll(phrase, `"`, `""`) + `"`
+	rows, err := db.QueryContext(ctx, `SELECT o.data FROM observation_fts JOIN observations o ON o.id=observation_fts.id JOIN knowledge_view_repositories vr ON vr.snapshot_id=o.snapshot_id WHERE vr.view_id=? AND observation_fts MATCH ? ORDER BY o.id LIMIT ?`, viewID, match, limit+1)
+	if err != nil {
+		if strings.Contains(err.Error(), "no such module: fts5") {
+			return nil, false, ErrFTSUnavailable
+		}
+		return nil, false, err
+	}
+	defer rows.Close()
+	items := []knowledge.Observation{}
+	for rows.Next() {
+		var raw string
+		if err := rows.Scan(&raw); err != nil {
+			return nil, false, err
+		}
+		var o knowledge.Observation
+		if err := json.Unmarshal([]byte(raw), &o); err != nil {
+			return nil, false, err
+		}
+		items = append(items, o)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, false, err
+	}
+	truncated := len(items) > limit
+	if truncated {
+		items = items[:limit]
+	}
+	return items, truncated, nil
 }
 func ExistingSnapshot(projectID, root, repo, rev, profile string) (Snapshot, bool, error) {
 	path, err := Path(root)
@@ -143,8 +207,13 @@ func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowl
 	}
 	byObs := map[string][]knowledge.Mapping{}
 	for _, m := range maps {
-		if m.Status == "accepted" {
-			byObs[m.ObservationID] = append(byObs[m.ObservationID], m)
+		if m.Status != "accepted" {
+			continue
+		}
+		for _, o := range obs {
+			if m.AppliesTo(o) {
+				byObs[o.ID] = append(byObs[o.ID], m)
+			}
 		}
 	}
 	out := []Resolution{}
@@ -304,6 +373,10 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 	if err := ensureKnowledge(ctx, tx); err != nil {
 		return BuildResult{}, err
 	}
+	fts, err := ensureFTS(ctx, tx)
+	if err != nil {
+		return BuildResult{}, err
+	}
 	ids := []string{}
 	all := []knowledge.Observation{}
 	now := time.Now().UTC().Format(time.RFC3339Nano)
@@ -326,6 +399,11 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 			if _, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO observations(id,snapshot_id,data) VALUES(?,?,?)", o.ID, s.ID, string(raw)); err != nil {
 				return BuildResult{}, err
 			}
+			if fts {
+				if _, err := tx.ExecContext(ctx, "INSERT INTO observation_fts(id,content) SELECT ?,? WHERE NOT EXISTS (SELECT 1 FROM observation_fts WHERE id=?)", o.ID, string(raw), o.ID); err != nil {
+					return BuildResult{}, err
+				}
+			}
 			all = append(all, o)
 		}
 	}
@@ -341,6 +419,18 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 	}
 	if _, err := tx.ExecContext(ctx, "INSERT INTO view_metadata(view_id,manifest_fingerprint,mapping_fingerprint,curated_fingerprint,analyzer_version) VALUES(?,?,?,?,?)", viewID, meta.ManifestFingerprint, meta.MappingFingerprint, meta.CuratedFingerprint, meta.AnalyzerVersion); err != nil {
 		return BuildResult{}, err
+	}
+	for _, claim := range meta.CuratedClaims {
+		if claim.ProjectID != projectID {
+			return BuildResult{}, errors.New("curated claim project mismatch")
+		}
+		raw, err := json.Marshal(claim)
+		if err != nil {
+			return BuildResult{}, err
+		}
+		if _, err := tx.ExecContext(ctx, "INSERT INTO curated_claims(view_id,id,data) VALUES(?,?,?)", viewID, claim.ID, string(raw)); err != nil {
+			return BuildResult{}, err
+		}
 	}
 	resolutions := Resolve(projectID, viewID, all, maps)
 	for _, r := range resolutions {
@@ -369,12 +459,18 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 		coverage = "partial"
 	}
 	stale := []string{}
-	found := map[string]bool{}
-	for _, o := range all {
-		found[o.ID] = true
-	}
 	for _, m := range maps {
-		if m.Status == "accepted" && !found[m.ObservationID] {
+		if m.Status != "accepted" {
+			continue
+		}
+		applies := false
+		for _, o := range all {
+			if m.AppliesTo(o) {
+				applies = true
+				break
+			}
+		}
+		if !applies {
 			stale = append(stale, m.ID)
 		}
 	}
@@ -477,6 +573,30 @@ func Active(projectID, root string) (View, error) {
 		return View{}, err
 	}
 	rows.Close()
+	rows, err = tx.QueryContext(ctx, "SELECT data FROM curated_claims WHERE view_id=? ORDER BY id", id)
+	if err != nil && !strings.Contains(err.Error(), "no such table") {
+		return View{}, err
+	}
+	if err == nil {
+		for rows.Next() {
+			var raw string
+			if err := rows.Scan(&raw); err != nil {
+				rows.Close()
+				return View{}, err
+			}
+			var claim knowledge.CuratedClaim
+			if err := json.Unmarshal([]byte(raw), &claim); err != nil {
+				rows.Close()
+				return View{}, err
+			}
+			v.CuratedClaims = append(v.CuratedClaims, claim)
+		}
+		if err := rows.Err(); err != nil {
+			rows.Close()
+			return View{}, err
+		}
+		rows.Close()
+	}
 	if err := tx.Commit(); err != nil {
 		return View{}, err
 	}
@@ -515,11 +635,16 @@ func ValidateMappings(v View, maps []knowledge.Mapping, allowStale ...bool) erro
 		if m.Status != "accepted" {
 			continue
 		}
-		o, ok := Observation(v, m.ObservationID)
-		if !ok && len(allowStale) > 0 && allowStale[0] {
+		matched := 0
+		for _, o := range v.Observations {
+			if m.AppliesTo(o) {
+				matched++
+			}
+		}
+		if matched == 0 && len(allowStale) > 0 && allowStale[0] {
 			continue
 		}
-		if !ok || o.EntityType != "http-outbound" {
+		if matched != 1 {
 			return fmt.Errorf("mapping %s refers to unavailable outbound observation", m.ID)
 		}
 		found := false

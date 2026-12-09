@@ -97,18 +97,28 @@ func usage() string {
   project add <manifest.yaml>   register a project
   project use <project-id>      select a registered project
   project status                inspect project and source pins
+  project inspect               show effective config and authority paths
   repository set-path <id> <absolute-git-root>
   storage init                  initialize the project SQLite store
   storage info                  inspect SQLite schema and active view
   storage recover               remove inactive staging views
   knowledge status              inspect separate freshness dimensions
+  semantic list                 inspect curated claims and staleness
+  tool list|inspect <id>        discover project tool availability
+  tool invoke <id> <json-file>  run permitted local read-only tool
+  workflow context <kind> <id>  collect bounded agent context
+  workflow review <id> <file>  validate debugging evidence references
   doctor                        inspect prerequisites
   ingest run                    analyze pinned Git revisions and activate view
   evidence list                 list unresolved HTTP bindings
+  evidence preview              preview all manifest mappings and conflicts
+  evidence submit-batch         activate all accepted manifest mappings
   mapping validate <file>       validate a listed mapping
+  mapping preview <file>        inspect projected binding without activation
   evidence submit <file>        activate an accepted human mapping
   query get <id>                inspect one active observation
   query forward|reverse <id>    inspect bounded dependencies
+  query impact <id>             inspect structural reverse reachability
   query search <text>           search current observations
   source show <observation-id>  inspect pinned source evidence
 `
@@ -219,6 +229,8 @@ func execute(args []string) response {
 			unknowns = append(unknowns, "storage: "+err.Error())
 		}
 		return success(op, ptr(m.ProjectID), projectStatus{ProjectID: m.ProjectID, ManifestPath: m.Path, KnowledgeViewID: view, Repositories: statuses, Coverage: "unknown"}, "unknown", unknowns, view)
+	case "project.inspect":
+		return projectInspect(rest, explicit, path, config)
 	case "repository.set-path":
 		if len(rest) != 4 {
 			return failure(op, "INVALID_ARGUMENT", "repository set-path requires repository ID and absolute Git root", nil)
@@ -267,7 +279,15 @@ func execute(args []string) response {
 		return success(op, ptr(m.ProjectID), info, "unknown", nil, info.KnowledgeViewID)
 	case "knowledge.status", "storage.recover":
 		return lifecycle(op, rest, explicit, config)
-	case "ingest.run", "evidence.list", "evidence.submit", "mapping.validate", "query.get", "query.forward", "query.reverse", "query.search", "source.show":
+	case "semantic.list":
+		return semanticList(rest, explicit, config)
+	case "tool.list", "tool.inspect", "tool.invoke":
+		return toolCommand(op, rest, explicit, config)
+	case "workflow.context":
+		return workflow(op, rest, explicit, config)
+	case "workflow.review":
+		return workflowReview(rest, explicit, config)
+	case "ingest.run", "evidence.list", "evidence.preview", "evidence.submit", "evidence.submit-batch", "mapping.validate", "mapping.preview", "query.get", "query.forward", "query.reverse", "query.search", "query.impact", "source.show":
 		return phase02(op, rest, explicit, config)
 	case "doctor":
 		if len(rest) != 1 {

@@ -1,6 +1,6 @@
 # Gate C Test 03.2 — mapping freshness investigation
 
-Gate C remains open. This investigation used read-only inspection of the existing synthetic fixtures on 2026-12-09; no human fixture was edited.
+This investigation used read-only inspection of the existing synthetic fixtures on 2026-12-09; no human fixture was edited. The owner later accepted Gate C after a clean-fixture retest; see `gate-c.md`.
 
 ## Root cause
 

@@ -95,18 +95,32 @@ func lifecycle(op string, rest []string, explicit string, c project.LocalConfig)
 	if err != nil {
 		return failure(op, "INVALID_MAPPING", err.Error(), id)
 	}
-	found := map[string]bool{}
-	for _, o := range v.Observations {
-		found[o.ID] = true
-	}
 	stale := []string{}
 	for _, mapping := range maps {
-		if mapping.Status == "accepted" && !found[mapping.ObservationID] {
-			stale = append(stale, mapping.ID)
+		if mapping.Status == "accepted" {
+			applies := false
+			for _, o := range v.Observations {
+				if mapping.AppliesTo(o) {
+					applies = true
+					break
+				}
+			}
+			if !applies {
+				stale = append(stale, mapping.ID)
+			}
 		}
 	}
 	sort.Strings(stale)
 	semantic := "not_indexed"
+	if len(m.CuratedKnowledge) > 0 {
+		semantic = compared(current.CuratedFingerprint, v.Metadata.CuratedFingerprint)
+		for _, claim := range v.CuratedClaims {
+			if len(claimStaleness(v, claim)) > 0 {
+				semantic = "stale"
+				break
+			}
+		}
+	}
 	status := knowledgeStatus{1, m.ProjectID, v.KnowledgeViewID, repos, compared(current.ManifestFingerprint, v.Metadata.ManifestFingerprint), compared(current.MappingFingerprint, v.Metadata.MappingFingerprint), semantic, compared(knowledge.AnalyzerVersion, v.Metadata.AnalyzerVersion), "not_checked", stale, "partial"}
 	if len(stale) > 0 {
 		unknowns = append(unknowns, "accepted mappings refer to older observations")

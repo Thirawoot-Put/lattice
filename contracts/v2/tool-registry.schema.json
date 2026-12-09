@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v2/tool-registry.schema.json",
+  "title": "Project tool registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "tools"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "tools": {"type": "array", "items": {"$ref": "tool.schema.json"}}
+  }
+}

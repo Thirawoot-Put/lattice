@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v2/tool.schema.json",
+  "title": "Project tool descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "capability", "mode", "trust", "inputSchema", "outputSchema", "prerequisites", "timeoutMs", "maxOutputBytes"],
+  "properties": {
+    "schemaVersion": {"const": 2},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "capability": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["engine-managed", "agent-managed"]},
+    "trust": {"enum": ["read-only", "local-write", "external-write"]},
+    "inputSchema": {"type": "string", "minLength": 1},
+    "outputSchema": {"type": "string", "minLength": 1},
+    "prerequisites": {"type": "array", "items": {"type": "string"}},
+    "timeoutMs": {"type": "integer", "minimum": 1, "maximum": 300000},
+    "maxOutputBytes": {"type": "integer", "minimum": 1, "maximum": 4194304}
+  }
+}

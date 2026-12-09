@@ -20,7 +20,7 @@ def y(path):return yaml.load((P/path).read_text(),Loader=UniqueKeyLoader)
 def schema(name):return json.loads((C/(name+'.schema.json')).read_text())
 def ok(data,name):V(schema(name),format_checker=FormatChecker()).validate(data)
 def bad(data,name):check(not V(schema(name),format_checker=FormatChecker()).is_valid(data),'negative fixture accepted: '+name)
-ss=list(C.glob('*.schema.json'))
+ss=list((P/'contracts').glob('v*/*.schema.json'))
 for path in ss:
  s=json.loads(path.read_text());V.check_schema(s)
  check(s['$schema']=='https://json-schema.org/draft/2020-12/schema','draft: '+path.name)
