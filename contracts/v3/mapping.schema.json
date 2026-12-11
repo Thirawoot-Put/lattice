@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v3/mapping.schema.json",
+  "title": "Configuration scoped HTTP service binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "projectId", "environment", "sourceRepositoryId", "sourceServiceId", "configReference", "targetId", "status", "evidence"],
+  "properties": {
+    "schemaVersion": {"const": 3},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "projectId": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "environment": {"type": "string", "minLength": 1},
+    "sourceRepositoryId": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "sourceServiceId": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "configReference": {"type": "string", "minLength": 1},
+    "environmentKey": {"type": "string", "minLength": 1},
+    "targetId": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "status": {"enum": ["proposed", "accepted", "rejected", "stale"]},
+    "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  }
+}

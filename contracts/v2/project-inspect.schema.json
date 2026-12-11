@@ -8,6 +8,7 @@
   "properties": {
     "schemaVersion": {"const": 2},
     "projectId": {"type": "string"},
+    "environment": {"type": "string"},
     "selection": {"enum": ["active", "explicit"]},
     "configPath": {"type": "string"},
     "manifestPath": {"type": "string"},

@@ -1,0 +1,23 @@
+{
+  "analyzerVersion": "source-knowledge-v8",
+  "blockers": [],
+  "boundaries": {
+    "coreEngine": "candidate",
+    "fullDlpPlatform": "not_verified",
+    "projectPilot": "candidate",
+    "realRegulatoryReports": "not_verified",
+    "runtimeProviders": "not_verified"
+  },
+  "candidateReadyForGateF": true,
+  "engineVersion": "v1.0.0-rc.1",
+  "knowledgeViewId": "view-c0f88ad82dcf2c8c",
+  "projectId": "dlp",
+  "releasePending": [
+    "Gate F owner acceptance",
+    "owner-approved representative performance thresholds",
+    "full-platform/runtime/report readiness is outside this pilot"
+  ],
+  "releaseReady": false,
+  "resolvedOperations": 8,
+  "schemaVersion": 1
+}

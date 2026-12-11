@@ -1,6 +1,8 @@
 # Confirmed implementation roadmap
 
-Phase 00 technical reconciliation and human acceptance passed on 2026-12-03. Phase 01 has a working foundation and Human Acceptance Gate A passed. Phase 02 and Human Acceptance Gate B passed on 2026-12-08. Phases 03–05 and Human Acceptance Gate C passed at their defined milestone scope on 2026-12-09, based on owner-reported clean-fixture tests. Phases 06–08 have automated Gate D candidate slices as of 2026-12-09; Human Acceptance Gate D remains open. Broader feature scopes remain in progress where documented. Phases are milestones; S1–S7 are subordinate technical slices, not replacements for the confirmed roadmap. Human acceptance is milestone-based. Core Engine readiness and project integration readiness are separate reports. Numeric performance thresholds require representative measurements.
+Phase 00 technical reconciliation and human acceptance passed on 2026-12-03. Phase 01 has a working foundation and Human Acceptance Gate A passed. Phase 02 and Human Acceptance Gate B passed on 2026-12-08. Phases 03–05 and Human Acceptance Gate C passed at their defined milestone scope on 2026-12-09, based on owner-reported clean-fixture tests. Phases 06–08 and Human Acceptance Gate D passed at their defined milestone scope on 2026-12-09, based on owner-reported tests. The owner reported PASS for all 16 Gate E tests on 2026-12-11: Phase 09 synthetic reports 7/7 and Phase 10 `dlp` pilot 9/9. The `sit2` configuration binding was accepted in view `view-40a9d65d1ff5b81c`; Gate E is closed at milestone scope. Phase 11 V1 Release Readiness is in progress, with Gate F pending. Broader feature scopes remain partial where documented. Phases are milestones; S1–S7 are subordinate technical slices. Core Engine, project pilot, full platform, real runtime and real regulatory readiness are separate assessments. No numeric performance superiority or approved representative threshold has been established.
+
+Phase 10 identity hardening checks duplicate mapping IDs and v3 canonical binding conflicts before activation. With owner authorization, the source pilot migrated from `loan-pilot` to permanent project ID `dlp` at the same preferred root on 2026-12-11 using fresh derived state. The original project remains a verified rollback archive. The owner subsequently accepted the one v3 binding; eight old v2 proposals remain archived and unlisted because their project-scoped IDs are inapplicable to `dlp`. See `docs/migration/project-id-dlp.md`, `docs/verification/gate-e.md` and the project verification record.
 
 | Phase | Prerequisites | Feature references | Deliverables | Measurable exit criteria |
 | --- | --- | --- | --- | --- |
@@ -18,6 +20,20 @@ Phase 00 technical reconciliation and human acceptance passed on 2026-12-03. Pha
 | Phase 11 V1 Release Readiness | Phase 10 | F-015 | Binary distribution, compatibility, performance and release record | Functional/technical/human evidence and measured thresholds accepted |
 
 Earlier S1–S7 map approximately to Phases 01–08; only the phase table is milestone authority. Full executable synthetic source fixtures are a Phase 02 deliverable. Phase 01 needs their contract and planned scenarios, not their implementation.
+
+## Remaining registered scope before V1
+
+Milestone acceptance does not close the broader features below. During Phase 10, test applicability and collect representative project evidence; unresolved scope remains a Phase 11 release-readiness issue unless the owner approves an explicit scope change.
+
+| Remaining capability | Feature references | Current boundary |
+| --- | --- | --- |
+| Qualified Go package identity, type-aware calls, error/log knowledge | F-019, F-005 | Direct calls and selected symbols only |
+| Physical PostgreSQL, Redis and Kafka bindings | F-021–F-023, F-007 | Source operations and candidates, no verified environment resource |
+| Stable logical mapping reuse, evidence lifecycle/history | F-007, F-006 | v2 operation and v3 configuration-scoped HTTP mappings work; history and physical binding freshness are not durable |
+| Explicit Git fetch/sync and snapshot retention | F-003, F-004 | Local pinned revisions and staging recovery work |
+| Curated semantic knowledge and complete contract validation | F-025, F-027 | Curated YAML and bounded tool envelope; broader formats/schema evaluation partial |
+| Durable agent task context, multi-hop integration and real runtime adapters | F-011, F-005, F-009 | View-scoped context, graph unit test and synthetic runtime only |
+| Regulatory lineage and shared datasource impact | F-014, F-026 | Phase 09 synthetic scope accepted at Gate E; real report and physical datasource still unverified |
 
 ## Subordinate slice mapping
 

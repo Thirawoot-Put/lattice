@@ -38,6 +38,11 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9._-]*$"
     },
+    "subjectIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"}
+    },
     "question": {
       "type": "string",
       "minLength": 1

@@ -1,0 +1,28 @@
+# Phase 11 V1 release candidate — automated verification
+
+Gate F remains open. This record concerns an uncommitted `v1.0.0-rc.1` candidate on top of the existing Engine HEAD; it is not a published release. Gate E human acceptance is recorded separately in `gate-e.md`. The owner-accepted real `dlp` view `view-40a9d65d1ff5b81c` and its authoritative mapping were not changed by the candidate rehearsal.
+
+Source fingerprint: SHA-256 `e7205d4e13ddb195d76257468377b965606874a6f1077f4b7dc232cc13f775ff` over sorted relative paths and bytes of 41 Go files plus `go.mod` and `go.sum`, with NUL separators after each path and body. Engine HEAD is `1755c39009297067454e3ef2a84f003904886828`; the candidate includes uncommitted Phase 11 changes. The local package stamp is `v1.0.0-rc.1` and its VCS modified flag is true.
+
+## Implemented candidate scope
+
+- `version` reports binary/VCS/analyzer/schema identity without requiring a selected project. The local installer builds before replacement, requires explicit `--force` for an existing `lattice` and leaves an unrelated `lat` alias untouched. A host package with checksum can be built; a dirty source tree requires explicit `--allow-dirty` for an internal candidate.
+- Registered malformed manifests return `INVALID_MANIFEST`; an unregistered project remains `PROJECT_NOT_FOUND`. Column-specific report impact reports unresolved potential lineage in `unknowns` instead of implying it cannot matter.
+- Analyzer v8 extracts selected literal standard/helper error and log templates as pinned `go-diagnostic` source observations. Dynamic arguments remain partial, long or obviously sensitive literals are omitted, and runtime occurrence is never inferred.
+- `scripts/release_check.py` checks version/schema compatibility, effective project paths, source pins, freshness, doctor and a measurement record, and reports Gate F candidacy separately from release readiness.
+
+## Isolated DLP rehearsal
+
+The accepted `dlp` package was copied to `/private/tmp/lattice-phase11-dlp-final-candidate` **without** `.state` or `config.local.yaml`. A fresh local config registered the same three `develop2` source paths, `sit2` environment and owner-accepted v3 mapping. `scripts/measure_pilot.py` recorded `measurement-phase11.json` in that temporary directory, with the same source revisions as Gate E. Fresh v8 ingestion analyzed all three repositories in **6,570.990 ms**; the next pass reused all three in **355.285 ms**. The resulting view `view-c0f88ad82dcf2c8c` had 14,678 observations, including 767 `go-diagnostic` observations, and 10 pending mapping requests. An accepted mapping preview affected eight operations, all resolved, with `wouldChange: false` and `requiresAcceptedSubmission: false`.
+
+Searching the Gate E debugging phrase `failed to get sub account statistics summary` returned exactly two partial source observations: `errx.Wrap` at `orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:221` and `errx.New` at line 233. These are static source templates, not a verified runtime error. The search median was **92.071 ms** over five samples. The earlier v7 pre-acceptance median of 85.405 ms is a different measured state; no controlled performance conclusion follows.
+
+## Automated verification
+
+`GOCACHE=/private/tmp/lattice-go-build go test -count=1 ./...`, the same command with `-tags sqlite_fts5`, `go vet ./...`, `bash -n scripts/install.sh scripts/package.sh`, and `git diff --check` passed on the staged candidate. `scripts/validate_spec.py` passed 32 schemas, D-001–D-228, 30 requirements, 27 features and 27 acceptance criteria with reference/dependency checks. Acceptance scripts Phase 01–09, Phase 10, Phase 10 multi-hop and Phase 11 all passed: **257 contract/schema-validated CLI calls** (202 + 30 + 14 + 11). Phase 11's 11 calls covered version schema, safe installer alias behavior, explicit upgrade, pinned diagnostic search and malformed registered manifest. Phase 09's 23 calls include unresolved column-impact visibility.
+
+`scripts/package.sh --version v1.0.0-rc.1 --output-dir /private/tmp/lattice-phase11-packages --allow-dirty` produced a 6.7 MiB `darwin/arm64` host archive with `lattice` and `README.install.txt`. `shasum -a 256 -c` passed; archive SHA-256 is `d2730c891ff894f0f68e209ccba597494fed25d1344d2be32b48bbfa968330f5`. This uncommitted candidate archive stays in `/private/tmp` and is not a published release.
+
+`scripts/release_check.py` on the isolated candidate reported `candidateReadyForGateF: true`, `resolvedOperations: 8`, `releaseReady: false` and no automated blockers; its JSON is `phase11-release-check.json`. Negative checks correctly exited nonzero for an unstamped `dev` binary, an incorrect required binding ID and the unchanged real Gate E view under analyzer v8 (`analyzerFreshness: stale`). The release check does not claim Gate F acceptance or an approved performance threshold. No Gate F human evidence is claimed here.
+
+After copying the candidate files into the Engine repository, `go test -count=1 ./...`, `go test -tags sqlite_fts5 -count=1 ./...`, `go vet ./...`, the specification validator, Phase 09 acceptance (23 calls), Phase 11 acceptance (11 calls), shell syntax and `git diff --check` passed there. The local Go build cache was redirected to `/private/tmp/lattice-phase11-go-cache` because the sandbox denies writes to the default user cache. The release check also passed using the installed candidate archive, the isolated candidate config and the project-package rehearsal measurement; it reported `candidateReadyForGateF: true` and `releaseReady: false`.

@@ -68,7 +68,10 @@
     },
     "reason": {
       "type": "string"
-    }
+    },
+    "serviceStatus": {"enum": ["unresolved", "resolved", "conflict"]},
+    "serviceTargetId": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "endpointStatus": {"enum": ["unresolved", "resolved", "ambiguous", "conflict"]}
   },
   "allOf": [
     {

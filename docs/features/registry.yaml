@@ -332,19 +332,25 @@ features:
   publicInterfaces:
   - contracts/v1/mapping.schema.json
   - contracts/v2/mapping.schema.json
+  - contracts/v3/mapping.schema.json
   acceptanceCriteriaIds:
   - AC-007
   implementationRefs:
   - internal/storage/knowledge.go
   - cmd/lattice/phase02.go
   - cmd/lattice/lifecycle.go
+  - internal/knowledge/http_routes.go
+  - internal/knowledge/http_resty.go
   verificationRefs:
   - scripts/acceptance_phase02.py
   - scripts/acceptance_phase04.py
+  - scripts/acceptance_phase10.py
+  - scripts/acceptance_phase10_multihop.py
   - scripts/acceptance_phase05.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
+  - docs/verification/phase10.md
   limitations:
   - HTTP and gateway endpoints resolve from explicit evidence; Kafka topic matches stay candidates; broader environment binding remains partial.
   implementationCompleteness: partial
@@ -364,7 +370,7 @@ features:
   contract: contracts/v1/tool.schema.json
   slice: S5
   implementationEvidence: docs/verification/phase07.md#automated-checks
-  acceptanceEvidence: null
+  acceptanceEvidence: docs/verification/gate-d.md#owner-reported-human-verification
   responsibility: Tool discovery and structured invocation
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -409,7 +415,7 @@ features:
   contract: contracts/v1/tool.schema.json
   slice: S6
   implementationEvidence: docs/verification/phase07.md#automated-checks
-  acceptanceEvidence: null
+  acceptanceEvidence: docs/verification/gate-d.md#owner-reported-human-verification
   responsibility: Runtime inquiry adapters
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -454,7 +460,7 @@ features:
   contract: contracts/v1/response.schema.json
   slice: S6
   implementationEvidence: docs/verification/phase06.md#automated-checks
-  acceptanceEvidence: null
+  acceptanceEvidence: docs/verification/gate-d.md#owner-reported-human-verification
   responsibility: Structural and reasoned impact assessment
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -496,7 +502,7 @@ features:
   contract: contracts/v1/response.schema.json
   slice: S7
   implementationEvidence: docs/verification/phase08.md#automated-checks
-  acceptanceEvidence: null
+  acceptanceEvidence: docs/verification/gate-d.md#owner-reported-human-verification
   responsibility: Agent skills and documentation
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -578,7 +584,7 @@ features:
   contract: contracts/v1/response.schema.json
   slice: S6
   implementationEvidence: docs/verification/phase08.md#automated-checks
-  acceptanceEvidence: null
+  acceptanceEvidence: docs/verification/gate-d.md#owner-reported-human-verification
   responsibility: Hypothesis-driven debugging
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -610,17 +616,17 @@ features:
   normativeSections: []
 - id: F-014
   name: Regulatory report lineage workflow
-  status: planned
+  status: in_progress
   decisionIds:
   - D-006
   - D-083
   - D-170
-  contract: contracts/v1/response.schema.json
+  contract: contracts/v1/report-result.schema.json
   slice: S6
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase09.md#automated-checks
+  acceptanceEvidence: docs/verification/gate-e.md#phase-09-synthetic-report-scope
   responsibility: Regulatory report lineage workflow
-  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  scope: Static synthetic report workflow is implemented; real-project and full lineage verification remain outstanding.
   dependencies:
   - F-005
   - F-007
@@ -635,22 +641,27 @@ features:
   - docs/contracts-and-lifecycle.md
   publicInterfaces:
   - contracts/v1/response.schema.json
+  - contracts/v1/report-result.schema.json
   acceptanceCriteriaIds:
   - AC-014
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/report.go
+  - internal/storage/knowledge.go
+  - cmd/lattice/report.go
+  verificationRefs:
+  - scripts/acceptance_phase09.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Supported static SQL/Python/Glue patterns only; physical datasource binding and regulatory correctness remain unverified.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections: []
 - id: F-015
   name: Release and compatibility verification
-  status: planned
+  status: in_progress
   decisionIds:
   - D-197
   - D-198
@@ -659,7 +670,7 @@ features:
   - D-227
   contract: contracts/v1/response.schema.json
   slice: S7
-  implementationEvidence: null
+  implementationEvidence: docs/verification/phase11.md#automated-verification
   acceptanceEvidence: null
   responsibility: Release and compatibility verification
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
@@ -675,18 +686,25 @@ features:
   - docs/contracts-and-lifecycle.md
   publicInterfaces:
   - contracts/v1/response.schema.json
+  - contracts/v1/version.schema.json
   acceptanceCriteriaIds:
   - AC-015
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - cmd/lattice/main.go
+  - scripts/install.sh
+  - scripts/package.sh
+  - scripts/release_check.py
+  verificationRefs:
+  - cmd/lattice/phase11_test.go
+  - scripts/acceptance_phase11.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Candidate binary identity and install path work; Gate F human acceptance, representative release thresholds and final release packaging remain open.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections: []
 - id: F-016
   name: CLI foundation and machine response envelope
@@ -848,15 +866,18 @@ features:
   implementationRefs:
   - internal/knowledge/analyzer.go
   - internal/knowledge/go_structure.go
+  - internal/knowledge/diagnostics.go
   verificationRefs:
   - internal/knowledge/analyzer_test.go
+  - internal/knowledge/diagnostics_test.go
   - scripts/acceptance_phase02.py
   - scripts/acceptance_phase03.py
+  - scripts/acceptance_phase11.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Packages, types, interfaces, functions and direct calls are recorded; reflection, full call graph, error/log extraction and all frameworks remain partial.
+  - Packages, types, interfaces, functions and direct calls are recorded. Selected literal standard/helper error and log templates are discoverable with provenance; dynamic messages, reflection, full call graph and other frameworks remain partial.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -891,6 +912,7 @@ features:
   - docs/contracts-and-lifecycle.md
   publicInterfaces:
   - contracts/v1/resolution.schema.json
+  - contracts/v3/mapping.schema.json
   acceptanceCriteriaIds:
   - AC-020
   implementationRefs:
@@ -898,15 +920,19 @@ features:
   - internal/storage/knowledge.go
   - internal/knowledge/integrations.go
   - internal/knowledge/gateway.go
+  - internal/knowledge/http_routes.go
+  - internal/knowledge/http_resty.go
   verificationRefs:
   - internal/knowledge/analyzer_test.go
   - scripts/acceptance_phase02.py
   - scripts/acceptance_phase04.py
+  - scripts/acceptance_phase10.py
+  - scripts/acceptance_phase10_multihop.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Resty-shaped calls and mapped endpoint resolution work; dynamic destination, multi-client inference and runtime behavior remain partial.
+  - Supported Resty clients and static grouped Gin routes resolve in synthetic tests; dynamic prefixes, cross-package handlers, physical routing and runtime behavior remain partial.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available
@@ -1092,7 +1118,7 @@ features:
   contract: contracts/v1/curated-claim.schema.json
   slice: S4
   implementationEvidence: docs/verification/phase06.md#automated-checks
-  acceptanceEvidence: null
+  acceptanceEvidence: docs/verification/gate-d.md#owner-reported-human-verification
   responsibility: Curated business rules and semantic freshness
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -1128,15 +1154,15 @@ features:
   - BC-13
 - id: F-026
   name: Regulatory shared datasource analysis
-  status: planned
+  status: in_progress
   decisionIds:
   - D-006
   - D-083
   - D-170
-  contract: contracts/v1/response.schema.json
+  contract: contracts/v1/report-result.schema.json
   slice: S6
-  implementationEvidence: null
-  acceptanceEvidence: null
+  implementationEvidence: docs/verification/phase09.md#automated-checks
+  acceptanceEvidence: docs/verification/gate-e.md#phase-09-synthetic-report-scope
   responsibility: Regulatory shared datasource analysis
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:
@@ -1150,18 +1176,23 @@ features:
   - docs/contracts-and-lifecycle.md
   publicInterfaces:
   - contracts/v1/response.schema.json
+  - contracts/v1/report-result.schema.json
   acceptanceCriteriaIds:
   - AC-026
-  implementationRefs: []
-  verificationRefs: []
+  implementationRefs:
+  - internal/knowledge/report.go
+  - internal/storage/knowledge.go
+  - cmd/lattice/report.go
+  verificationRefs:
+  - scripts/acceptance_phase09.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Not implemented or verified
-  implementationCompleteness: none
-  verificationState: none
-  runtimeAvailability: unknown
+  - Supported static SQL/Python/Glue patterns only; physical datasource binding and regulatory correctness remain unverified.
+  implementationCompleteness: partial
+  verificationState: partial
+  runtimeAvailability: available
   normativeSections:
   - BC-17
 - id: F-027
@@ -1174,7 +1205,7 @@ features:
   contract: contracts/v1/tool.schema.json
   slice: S5
   implementationEvidence: docs/verification/phase07.md#automated-checks
-  acceptanceEvidence: null
+  acceptanceEvidence: docs/verification/gate-d.md#owner-reported-human-verification
   responsibility: External analyzer and tool subprocess contract
   scope: Independently implementable capability with separate implementation and runtime status.
   dependencies:

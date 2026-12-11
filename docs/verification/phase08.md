@@ -1,6 +1,6 @@
 # Phase 08 partial implementation verification
 
-Phase 08 is in progress. Gate D remains open. This slice provides bounded, agent-independent context packets and evidence-ID validation for hypothesis review. It does not embed an AI agent or generate reasoned answers and plans.
+Phase 08 passed at its Gate D milestone scope on 2026-12-09; broader registered features may remain in progress. This slice provides bounded, agent-independent context packets and evidence-ID validation for hypothesis review. It does not embed an AI agent or generate reasoned answers and plans.
 
 ## Automated checks
 

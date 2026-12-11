@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v1/version.schema.json",
+  "title": "Engine binary and compatibility information",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["engineVersion", "vcsRevision", "vcsModified", "goVersion", "analyzerVersion", "manifestSchemaVersion", "storageSchemaVersion", "mappingSchemaVersions", "responseSchemaVersion"],
+  "properties": {
+    "engineVersion": {"type": "string", "minLength": 1},
+    "vcsRevision": {"type": "string", "minLength": 1},
+    "vcsModified": {"type": "boolean"},
+    "goVersion": {"type": "string", "minLength": 1},
+    "analyzerVersion": {"type": "string", "minLength": 1},
+    "manifestSchemaVersion": {"type": "integer", "minimum": 1},
+    "storageSchemaVersion": {"type": "integer", "minimum": 1},
+    "mappingSchemaVersions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+    "responseSchemaVersion": {"type": "integer", "minimum": 1}
+  }
+}

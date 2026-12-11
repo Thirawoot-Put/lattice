@@ -33,6 +33,9 @@ type Resolution struct {
 	Environment     string   `json:"environment,omitempty"`
 	EvidenceRefs    []string `json:"evidenceRefs"`
 	Reason          string   `json:"reason,omitempty"`
+	ServiceStatus   string   `json:"serviceStatus,omitempty"`
+	ServiceTargetID string   `json:"serviceTargetId,omitempty"`
+	EndpointStatus  string   `json:"endpointStatus,omitempty"`
 }
 type Metadata struct {
 	ManifestFingerprint string                   `json:"manifestFingerprint"`
@@ -40,6 +43,7 @@ type Metadata struct {
 	CuratedFingerprint  string                   `json:"curatedFingerprint"`
 	AnalyzerVersion     string                   `json:"analyzerVersion"`
 	CuratedClaims       []knowledge.CuratedClaim `json:"-"`
+	Environment         string                   `json:"-"`
 }
 type View struct {
 	SchemaVersion       int                      `json:"schemaVersion"`
@@ -90,11 +94,23 @@ func ensureKnowledge(ctx context.Context, tx *sql.Tx) error {
 }
 
 func ensureFTS(ctx context.Context, tx *sql.Tx) (bool, error) {
+	var present int
+	if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM sqlite_master WHERE type='table' AND name='observation_fts'").Scan(&present); err != nil {
+		return false, err
+	}
 	_, err := tx.ExecContext(ctx, "CREATE VIRTUAL TABLE IF NOT EXISTS observation_fts USING fts5(id UNINDEXED, content)")
 	if err != nil && strings.Contains(err.Error(), "no such module: fts5") {
 		return false, nil
 	}
-	return err == nil, err
+	if err != nil {
+		return false, err
+	}
+	if present == 0 {
+		if _, err := tx.ExecContext(ctx, "INSERT INTO observation_fts(id,content) SELECT id,data FROM observations"); err != nil {
+			return false, err
+		}
+	}
+	return true, nil
 }
 
 // SearchFTS searches only observations belonging to the specified knowledge view.
@@ -198,7 +214,11 @@ func ExistingSnapshot(projectID, root, repo, rev, profile string) (Snapshot, boo
 	}
 	return Snapshot{id, repo, rev, obs, profile}, true, nil
 }
-func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowledge.Mapping) []Resolution {
+func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowledge.Mapping, environments ...string) []Resolution {
+	activeEnvironment := ""
+	if len(environments) > 0 {
+		activeEnvironment = environments[0]
+	}
 	routes := []knowledge.Observation{}
 	for _, o := range obs {
 		if o.EntityType == "http-route" {
@@ -207,7 +227,7 @@ func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowl
 	}
 	byObs := map[string][]knowledge.Mapping{}
 	for _, m := range maps {
-		if m.Status != "accepted" {
+		if m.ProjectID != projectID || m.Status != "accepted" || (m.SchemaVersion == 3 && (activeEnvironment == "" || m.Environment != activeEnvironment)) {
 			continue
 		}
 		for _, o := range obs {
@@ -227,12 +247,17 @@ func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowl
 		target := ""
 		env := ""
 		ev := []string{}
+		serviceStatus := "unresolved"
+		serviceTarget := ""
 		ms := byObs[o.ID]
 		if len(ms) > 1 {
 			status = "conflict"
+			serviceStatus = "conflict"
 			reason = "multiple accepted mappings"
 		} else if len(ms) == 1 {
 			m := ms[0]
+			serviceStatus = "resolved"
+			serviceTarget = m.TargetID
 			env = m.Environment
 			ev = append(ev, m.Evidence...)
 			for _, r := range routes {
@@ -253,7 +278,35 @@ func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowl
 				reason = "multiple matching endpoints"
 			}
 		}
-		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, env, ev, reason})
+		out = append(out, Resolution{SchemaVersion: 1, ID: hash("res-", viewID, o.ID), ProjectID: projectID, KnowledgeViewID: viewID, ObservationIDs: []string{o.ID}, Status: status, CandidateIDs: candidates, TargetID: target, Environment: env, EvidenceRefs: ev, Reason: reason, ServiceStatus: serviceStatus, ServiceTargetID: serviceTarget, EndpointStatus: status})
+	}
+	// A direct handler with one source-backed outbound provides a structural
+	// continuation for bounded HTTP traversal. Dynamic handlers and fan-out
+	// remain explicit unknowns rather than invented single edges.
+	for _, route := range routes {
+		handler, ok := route.Attributes["handler"].(string)
+		if !ok || handler == "" || strings.Contains(handler, ".") || route.Quality != "known" {
+			continue
+		}
+		candidates := []string{}
+		for _, outbound := range obs {
+			if outbound.EntityType == "http-outbound" && outbound.RepositoryID == route.RepositoryID && outbound.Attributes["packagePath"] == route.Attributes["packagePath"] && outbound.Attributes["containingFunction"] == handler {
+				candidates = append(candidates, outbound.ID)
+			}
+		}
+		if len(candidates) == 0 {
+			continue
+		}
+		sort.Strings(candidates)
+		status := "unresolved"
+		target := ""
+		reason := "handler has multiple outbound operations; fan-out is not modeled"
+		if len(candidates) == 1 {
+			status = "resolved"
+			target = candidates[0]
+			reason = "direct handler contains one source-backed outbound"
+		}
+		out = append(out, Resolution{SchemaVersion: 1, ID: hash("res-", viewID, route.ID), ProjectID: projectID, KnowledgeViewID: viewID, ObservationIDs: []string{route.ID}, Status: status, CandidateIDs: candidates, TargetID: target, EvidenceRefs: []string{route.Provenance[0].Reference}, Reason: reason})
 	}
 	for _, o := range obs {
 		if o.EntityType != "go-call" {
@@ -282,7 +335,7 @@ func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowl
 				reason = "multiple matching declarations"
 			}
 		}
-		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, "", []string{o.Provenance[0].Reference}, reason})
+		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, "", []string{o.Provenance[0].Reference}, reason, "", "", ""})
 	}
 	for _, o := range obs {
 		switch o.EntityType {
@@ -330,12 +383,38 @@ func Resolve(projectID, viewID string, obs []knowledge.Observation, maps []knowl
 			status = "ambiguous"
 			reason = "multiple compatible candidates"
 		}
-		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, environment, []string{o.Provenance[0].Reference}, reason})
+		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, environment, []string{o.Provenance[0].Reference}, reason, "", "", ""})
+	}
+	byID := map[string]knowledge.Observation{}
+	for _, o := range obs {
+		byID[o.ID] = o
+	}
+	for _, o := range obs {
+		if o.EntityType != "report-field" {
+			continue
+		}
+		status, reason, target := "unresolved", "static source column or transformation not established", ""
+		candidates := []string{}
+		if ref, ok := o.Attributes["sourceObservationId"].(string); ok {
+			if source, found := byID[ref]; found && source.EntityType == "datasource-column" && source.RepositoryID == o.RepositoryID && source.Attributes["table"] == o.Attributes["table"] && source.Attributes["column"] == o.Attributes["sourceColumn"] {
+				status, reason, target = "resolved", "supported static SQL projection; physical datasource binding remains unknown", ref
+				candidates = append(candidates, ref)
+			}
+		}
+		out = append(out, Resolution{1, hash("res-", viewID, o.ID), projectID, viewID, []string{o.ID}, status, candidates, target, "", []string{o.Provenance[0].Reference}, reason, "", "", ""})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ObservationIDs[0] < out[j].ObservationIDs[0] })
 	return out
 }
 func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping, analyzed, reused []string, metadata ...Metadata) (BuildResult, error) {
+	if err := knowledge.ValidateMappingSet(maps); err != nil {
+		return BuildResult{}, err
+	}
+	for _, mapping := range maps {
+		if mapping.ProjectID != projectID {
+			return BuildResult{}, fmt.Errorf("mapping %s belongs to project %s, not %s", mapping.ID, mapping.ProjectID, projectID)
+		}
+	}
 	if analyzed == nil {
 		analyzed = []string{}
 	}
@@ -385,6 +464,19 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 			return BuildResult{}, errors.New("snapshot ID mismatch")
 		}
 		ids = append(ids, s.ID)
+		var existing int
+		if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM repository_snapshots WHERE id=?", s.ID).Scan(&existing); err != nil {
+			return BuildResult{}, err
+		}
+		if existing != 0 {
+			var count int
+			if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM observations WHERE snapshot_id=?", s.ID).Scan(&count); err != nil {
+				return BuildResult{}, err
+			}
+			if count != len(s.Observations) {
+				return BuildResult{}, fmt.Errorf("snapshot %s has %d stored observations, expected %d", s.ID, count, len(s.Observations))
+			}
+		}
 		if _, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO repository_snapshots(id,repository_id,source_revision,created_at) VALUES(?,?,?,?)", s.ID, s.RepositoryID, s.SourceRevision, now); err != nil {
 			return BuildResult{}, err
 		}
@@ -396,12 +488,22 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 			if err != nil {
 				return BuildResult{}, err
 			}
-			if _, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO observations(id,snapshot_id,data) VALUES(?,?,?)", o.ID, s.ID, string(raw)); err != nil {
-				return BuildResult{}, err
-			}
-			if fts {
-				if _, err := tx.ExecContext(ctx, "INSERT INTO observation_fts(id,content) SELECT ?,? WHERE NOT EXISTS (SELECT 1 FROM observation_fts WHERE id=?)", o.ID, string(raw), o.ID); err != nil {
+			if existing == 0 {
+				inserted, err := tx.ExecContext(ctx, "INSERT OR IGNORE INTO observations(id,snapshot_id,data) VALUES(?,?,?)", o.ID, s.ID, string(raw))
+				if err != nil {
 					return BuildResult{}, err
+				}
+				rows, err := inserted.RowsAffected()
+				if err != nil {
+					return BuildResult{}, err
+				}
+				if rows == 0 {
+					return BuildResult{}, fmt.Errorf("observation ID %s collides with another snapshot", o.ID)
+				}
+				if fts {
+					if _, err := tx.ExecContext(ctx, "INSERT INTO observation_fts(id,content) VALUES(?,?)", o.ID, string(raw)); err != nil {
+						return BuildResult{}, err
+					}
 				}
 			}
 			all = append(all, o)
@@ -432,7 +534,7 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 			return BuildResult{}, err
 		}
 	}
-	resolutions := Resolve(projectID, viewID, all, maps)
+	resolutions := Resolve(projectID, viewID, all, maps, meta.Environment)
 	for _, r := range resolutions {
 		raw, err := json.Marshal(r)
 		if err != nil {
@@ -631,9 +733,18 @@ func ResolutionFor(v View, id string) (Resolution, bool) {
 	return Resolution{}, false
 }
 func ValidateMappings(v View, maps []knowledge.Mapping, allowStale ...bool) error {
+	return ValidateMappingsInEnvironment(v, maps, "", allowStale...)
+}
+func ValidateMappingsInEnvironment(v View, maps []knowledge.Mapping, environment string, allowStale ...bool) error {
+	if err := knowledge.ValidateMappingSet(maps); err != nil {
+		return err
+	}
 	for _, m := range maps {
-		if m.Status != "accepted" {
+		if (v.ProjectID != "" && m.ProjectID != v.ProjectID) || m.Status != "accepted" || (m.SchemaVersion == 3 && environment != "" && m.Environment != environment) {
 			continue
+		}
+		if m.SchemaVersion == 3 && environment == "" {
+			return fmt.Errorf("mapping %s requires selected project environment", m.ID)
 		}
 		matched := 0
 		for _, o := range v.Observations {
@@ -644,7 +755,7 @@ func ValidateMappings(v View, maps []knowledge.Mapping, allowStale ...bool) erro
 		if matched == 0 && len(allowStale) > 0 && allowStale[0] {
 			continue
 		}
-		if matched != 1 {
+		if matched == 0 || (m.SchemaVersion != 3 && matched != 1) {
 			return fmt.Errorf("mapping %s refers to unavailable outbound observation", m.ID)
 		}
 		found := false

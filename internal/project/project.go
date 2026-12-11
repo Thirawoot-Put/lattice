@@ -18,6 +18,11 @@ import (
 
 const SchemaVersion = 1
 
+var ErrProjectNotSelected = errors.New("project not selected")
+var ErrProjectNotFound = errors.New("project not registered")
+var ErrInvalidManifest = errors.New("registered manifest invalid")
+var ErrProjectConflict = errors.New("registered project ID mismatch")
+
 var idPattern = regexp.MustCompile(`^[a-z][a-z0-9._-]*$`)
 var shaPattern = regexp.MustCompile(`^[0-9a-f]{40}$`)
 
@@ -26,6 +31,7 @@ type Manifest struct {
 	SchemaVersion    int          `yaml:"schemaVersion" json:"schemaVersion"`
 	ProjectID        string       `yaml:"projectId" json:"projectId"`
 	Name             string       `yaml:"name" json:"name"`
+	Environment      string       `yaml:"environment,omitempty" json:"environment,omitempty"`
 	Repositories     []Repository `yaml:"repositories" json:"repositories"`
 	Mappings         []string     `yaml:"mappings,omitempty" json:"mappings,omitempty"`
 	CuratedKnowledge []string     `yaml:"curatedKnowledge,omitempty" json:"curatedKnowledge,omitempty"`
@@ -288,18 +294,18 @@ func Select(c LocalConfig, explicit string) (Manifest, error) {
 		return LoadManifest(explicit)
 	}
 	if c.ActiveProject == "" {
-		return Manifest{}, errors.New("no active project; use --project or project use")
+		return Manifest{}, fmt.Errorf("%w: use --project or project use", ErrProjectNotSelected)
 	}
 	path, ok := c.ProjectManifests[c.ActiveProject]
 	if !ok {
-		return Manifest{}, fmt.Errorf("active project %s is not registered", c.ActiveProject)
+		return Manifest{}, fmt.Errorf("%w: active project %s", ErrProjectNotFound, c.ActiveProject)
 	}
 	m, err := LoadManifest(path)
 	if err != nil {
-		return Manifest{}, err
+		return Manifest{}, fmt.Errorf("%w: %s: %v", ErrInvalidManifest, path, err)
 	}
 	if m.ProjectID != c.ActiveProject {
-		return Manifest{}, errors.New("registered project ID does not match manifest")
+		return Manifest{}, fmt.Errorf("%w: registered %s, manifest %s", ErrProjectConflict, c.ActiveProject, m.ProjectID)
 	}
 	return m, nil
 }

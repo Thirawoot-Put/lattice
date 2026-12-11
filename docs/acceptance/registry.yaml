@@ -95,6 +95,7 @@ criteria:
   verificationMethod: automated contract/integration checks plus milestone review
   status: in_progress
   evidenceRefs:
+  - docs/verification/gate-d.md#owner-reported-human-verification
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase03.md#automated-checks
@@ -118,6 +119,7 @@ criteria:
   verificationMethod: automated contract/integration checks plus milestone review
   status: in_progress
   evidenceRefs:
+  - docs/verification/gate-d.md#owner-reported-human-verification
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase05.md#automated-checks
@@ -143,6 +145,7 @@ criteria:
   verificationMethod: automated contract/integration checks plus milestone review
   status: in_progress
   evidenceRefs:
+  - docs/verification/phase10.md#automated-verification
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase04.md#automated-checks
@@ -163,6 +166,7 @@ criteria:
   verificationMethod: automated contract/integration checks plus milestone review
   status: in_progress
   evidenceRefs:
+  - docs/verification/gate-d.md#owner-reported-human-verification
   - docs/verification/phase07.md#automated-checks
   preconditions: Installed and unavailable project tools
   action: Discover then invoke a declared capability
@@ -181,6 +185,7 @@ criteria:
   verificationMethod: automated contract/integration checks plus milestone review
   status: in_progress
   evidenceRefs:
+  - docs/verification/gate-d.md#owner-reported-human-verification
   - docs/verification/phase07.md#automated-checks
   preconditions: Configured and missing runtime provider
   action: Run bounded read-only inquiry
@@ -195,6 +200,7 @@ criteria:
   verificationMethod: automated contract/integration checks plus milestone review
   status: in_progress
   evidenceRefs:
+  - docs/verification/gate-d.md#owner-reported-human-verification
   - docs/verification/phase06.md#automated-checks
   preconditions: Synthetic change and incomplete consumer graph
   action: Run impact query
@@ -211,6 +217,7 @@ criteria:
   verificationMethod: automated contract/integration checks plus milestone review
   status: in_progress
   evidenceRefs:
+  - docs/verification/gate-d.md#owner-reported-human-verification
   - docs/verification/phase08.md#automated-checks
   preconditions: Feature registry with planned and verified fixtures
   action: Load agent skill context
@@ -242,6 +249,7 @@ criteria:
   verificationMethod: automated contract/integration checks plus milestone review
   status: in_progress
   evidenceRefs:
+  - docs/verification/gate-d.md#owner-reported-human-verification
   - docs/verification/phase08.md#automated-checks
   preconditions: Hypothesis and mixed static/runtime evidence
   action: Run debug workflow
@@ -257,8 +265,10 @@ criteria:
   criterion: Synthetic regulatory report field tracing links source, SQL/transformation and output with provenance;
     unknown lineage remains explicit and is reviewed by a human.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase09.md#automated-checks
+  - docs/verification/gate-e.md#phase-09-synthetic-report-scope
   preconditions: Synthetic report lineage with missing transformation
   action: Trace report field
   expectedBehavior: Known lineage cites source and curated rule
@@ -272,8 +282,9 @@ criteria:
   criterion: Release gate checks version compatibility, functional and failure tests, measured performance targets,
     limitations and milestone human acceptance against one revision.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase11.md#automated-verification
   preconditions: Candidate release revision and test evidence
   action: Run release gate
   expectedBehavior: Compatibility, benchmark and human evidence are checked
@@ -339,6 +350,7 @@ criteria:
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase03.md#automated-checks
   - docs/verification/gate-c.md#owner-reported-human-verification
+  - docs/verification/phase11.md#automated-verification
   preconditions: Reviewed Go source golden fixture
   action: Extract symbols, calls, routes and config
   expectedBehavior: Stable IDs and source locations match expected output
@@ -357,6 +369,7 @@ criteria:
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
   status: in_progress
   evidenceRefs:
+  - docs/verification/phase10.md#automated-verification
   - docs/verification/phase02.md#automated-checks
   - docs/verification/gate-b.md#owner-reported-human-verification
   - docs/verification/phase04.md#automated-checks
@@ -444,6 +457,7 @@ criteria:
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
   status: in_progress
   evidenceRefs:
+  - docs/verification/gate-d.md#owner-reported-human-verification
   - docs/verification/phase06.md#automated-checks
   preconditions: Reviewed business rule with changed source revision
   action: Query semantic knowledge freshness
@@ -457,8 +471,10 @@ criteria:
   criterion: Candidate report fields cite datasource and transformation evidence; Missing SQL does not imply complete
     report impact.
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
-  status: planned
-  evidenceRefs: []
+  status: in_progress
+  evidenceRefs:
+  - docs/verification/phase09.md#automated-checks
+  - docs/verification/gate-e.md#phase-09-synthetic-report-scope
   preconditions: Two reports sharing a datasource
   action: Query shared impact/lineage
   expectedBehavior: Candidate report fields cite datasource and transformation evidence
@@ -472,6 +488,7 @@ criteria:
   verificationMethod: planned unit, contract and synthetic integration tests; human milestone review where applicable
   status: in_progress
   evidenceRefs:
+  - docs/verification/gate-d.md#owner-reported-human-verification
   - docs/verification/phase07.md#automated-checks
   preconditions: Declared external analyzer and malformed output
   action: Invoke with bounded argv contract

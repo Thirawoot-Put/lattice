@@ -6,8 +6,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
+	"runtime/debug"
 	"strings"
 
+	"lattice/internal/knowledge"
 	"lattice/internal/project"
 	"lattice/internal/storage"
 )
@@ -56,6 +59,24 @@ type doctorData struct {
 	Overall   string        `json:"overall"`
 }
 
+var engineVersion = "dev"
+
+func versionData() map[string]any {
+	revision := "unknown"
+	modified := false
+	if info, ok := debug.ReadBuildInfo(); ok {
+		for _, setting := range info.Settings {
+			switch setting.Key {
+			case "vcs.revision":
+				revision = setting.Value
+			case "vcs.modified":
+				modified = setting.Value == "true"
+			}
+		}
+	}
+	return map[string]any{"engineVersion": engineVersion, "vcsRevision": revision, "vcsModified": modified, "goVersion": runtime.Version(), "analyzerVersion": knowledge.AnalyzerVersion, "manifestSchemaVersion": project.SchemaVersion, "storageSchemaVersion": storage.SchemaVersion, "mappingSchemaVersions": []int{1, 2, 3}, "responseSchemaVersion": 1}
+}
+
 func ptr(s string) *string { return &s }
 func success(op string, id *string, data any, coverage string, unknowns []string, view *string) response {
 	if unknowns == nil {
@@ -94,6 +115,7 @@ func parse(args []string) (rest []string, explicit string, jsonMode bool, err er
 }
 func usage() string {
 	return `lattice [--json] [--project manifest.yaml] <command>
+  version                      identify binary and contract compatibility
   project add <manifest.yaml>   register a project
   project use <project-id>      select a registered project
   project status                inspect project and source pins
@@ -120,6 +142,8 @@ func usage() string {
   query forward|reverse <id>    inspect bounded dependencies
   query impact <id>             inspect structural reverse reachability
   query search <text>           search current observations
+  report list|trace <id>        inspect static report lineage
+  report impact <table>         inspect candidate report impact
   source show <observation-id>  inspect pinned source evidence
 `
 }
@@ -131,13 +155,19 @@ func execute(args []string) response {
 	if len(rest) == 0 || rest[0] == "help" || rest[0] == "--help" {
 		return success("help", nil, map[string]string{"usage": usage()}, "unknown", nil, nil)
 	}
+	if rest[0] == "version" {
+		if len(rest) != 1 {
+			return failure("version", "INVALID_ARGUMENT", "version takes no arguments", nil)
+		}
+		return success("version", nil, versionData(), "complete", nil, nil)
+	}
 	op := strings.Join(rest[:min(2, len(rest))], ".")
 	if len(rest) == 1 {
 		op = rest[0]
 	}
 	if len(rest) >= 2 {
 		switch rest[0] {
-		case "project", "repository", "storage", "knowledge", "ingest", "evidence", "mapping", "query", "source":
+		case "project", "repository", "storage", "knowledge", "ingest", "evidence", "mapping", "query", "report", "source":
 			op = rest[0] + "." + rest[1]
 		}
 	}
@@ -287,6 +317,8 @@ func execute(args []string) response {
 		return workflow(op, rest, explicit, config)
 	case "workflow.review":
 		return workflowReview(rest, explicit, config)
+	case "report.list", "report.trace", "report.impact":
+		return reportCommand(op, rest, explicit, config)
 	case "ingest.run", "evidence.list", "evidence.preview", "evidence.submit", "evidence.submit-batch", "mapping.validate", "mapping.preview", "query.get", "query.forward", "query.reverse", "query.search", "query.impact", "source.show":
 		return phase02(op, rest, explicit, config)
 	case "doctor":
@@ -350,10 +382,13 @@ func selectProject(c project.LocalConfig, explicit, op string) (project.Manifest
 		return m, nil
 	}
 	code := "PROJECT_NOT_FOUND"
-	if explicit != "" {
+	switch {
+	case explicit != "", errors.Is(err, project.ErrInvalidManifest):
 		code = "INVALID_MANIFEST"
-	} else if c.ActiveProject == "" {
+	case errors.Is(err, project.ErrProjectNotSelected):
 		code = "PROJECT_NOT_SELECTED"
+	case errors.Is(err, project.ErrProjectConflict):
+		code = "PROJECT_CONFLICT"
 	}
 	f := failure(op, code, err.Error(), nil)
 	return project.Manifest{}, &f

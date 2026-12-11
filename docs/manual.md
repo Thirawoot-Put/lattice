@@ -2,7 +2,7 @@
 
 ## Available in Phases 01–05
 
-Build the canonical `lattice` binary as shown in the repository README. `lat` is an optional future installer alias and is not installed by this source tree. Use `--json` for one structured response on stdout. Errors use stable codes and a nonzero exit status.
+Build the canonical `lattice` binary as shown in the repository README, or install it with `scripts/install.sh`. The optional `lat` alias is added only when explicitly requested and unoccupied. Run `lattice --json version` before using a project to see the binary's analyzer and schema versions. Use `--json` for one structured response on stdout. Errors use stable codes and a nonzero exit status.
 
 A project repository contains `lattice.project.yaml`, mappings and curated knowledge. Shared paths are relative to the manifest and cannot escape its directory. Local checkout paths live in `~/.config/lattice/config.yaml` (or `LATTICE_CONFIG`), separately from shared project files. The manifest and local configuration reject unknown or duplicate YAML keys.
 
@@ -60,7 +60,7 @@ Go observations include package, type/interface, function/method and direct call
 
 Current limitations: source recognizers cover selected syntactic patterns; simple SQL metadata is not a full SQL parser; dynamic Redis keys are not concrete inventory; Kafka matches do not establish physical environment binding; gateway YAML is one supported format. General graph traversal, FTS5 source-text search, curated semantic indexing, remote freshness and runtime adapters remain incomplete.
 
-## Phase 06 query and evidence slice in progress
+## Phase 06 query and evidence slice
 
 Build with `GOWORK=off go build -tags sqlite_fts5 -o bin/lattice ./cmd/lattice` to enable FTS5 indexing. Re-run `ingest run` after switching an existing store to this build so its observations are indexed. `query search <text>` then searches indexed observation metadata in the active view. It does not index full source bodies. An ordinary build remains usable and reports an explicit loaded-observation fallback in `unknowns`.
 
@@ -74,7 +74,7 @@ Version 2 mappings use `logicalId`, `subjectMethod` and `subjectPath` in place o
 
 Curated YAML claims listed under `curatedKnowledge` in the manifest carry an owner, statement and exact source SHA/logical-ID references. Ingestion stores them with the active view. `semantic list` returns the claims with `freshness` and `staleReasons`; `knowledge status` reports semantic freshness separately. Editing a curated file before ingestion makes it stale. Changing a cited source revision after ingestion also makes the claim stale; Lattice does not rewrite the claim. This slice supports YAML claims with source references. Curated Markdown, richer business reasoning and semantic search remain outside it.
 
-## Phase 07 project tools in progress
+## Phase 07 project tools
 
 A project can list `tools.yaml` under its manifest `extensions`. The file contains version 2 tool descriptors with capability, invocation mode, trust, relative input/output schema paths, prerequisites, timeout and output limit. `tool list` and `tool inspect <id>` report actual local availability. An `agent-managed` descriptor is visible but is not asserted to be installed by the Engine.
 
@@ -84,8 +84,43 @@ For an `engine-managed` descriptor, set `LATTICE_TOOL_<ID>_BIN` to an absolute l
 
 The reproducible synthetic adapter is `scripts/mock_runtime_tool.py`. It is explicitly synthetic and read-only. Real provider credentials, provider adapters and full validation of project-specific input/output JSON Schema content are not available in this slice.
 
-## Phase 08 agent workflows in progress
+## Phase 08 agent workflows
 
 Use `workflow context qa|debug|impact|plan <observation-id>` to collect a bounded context packet with project/view identity, source revisions, cited observations and resolved edges, curated claims, available tool descriptors, worktree state, unknowns and manifest-listed project instruction paths. The Engine marks reasoning `not_assessed` and leaves plans `not_proposed`. A coding agent can use [the generic workflow skill](../skills/lattice-workflows/SKILL.md) with project-specific instructions to produce an evidence-based answer or plan.
 
 For debugging, create a JSON file with `schemaVersion: 1` and a nonempty `hypotheses` array. Each entry needs `id`, `claim`, `supportingIds` and `contradictingIds`. `workflow review <observation-id> <file>` checks that every cited observation exists in the active view and returns `assessment: unverified` and `rootCauseStatus: unverified`. The Engine never promotes the supplied hypothesis to a verified root cause. If the view changes during review, it fails with `VIEW_CHANGED` so the agent can refresh context.
+
+## Phase 09 regulatory report candidate
+
+Declare a report repository with `language: sql` or `language: python` and register its local Git checkout. `ingest run` reads the selected commit without executing report code. SQL files and literal `spark.sql(...)` calls yield report definitions, queries, output fields and source table/column observations. Glue job JSON adds job-name metadata; recognized read calls are partial source observations. Use:
+
+```sh
+lattice --json report list
+lattice --json report trace <report-id>
+lattice --json report trace <repository-id>/<report-id>
+lattice --json report impact <schema.table> --column <column>
+lattice --json evidence list
+```
+
+`report trace` returns each field, its supported static resolution, source column and pinned provenance. `report impact` identifies candidate fields sharing a logical table name; `--column` narrows it. Both return partial coverage and a view ID. Unsupported computations, joins, dynamic SQL and missing fields remain unresolved and may produce a source evidence request. Static table identity does not establish a physical PostgreSQL binding, deployed Glue behavior or regulatory correctness. The [Phase 09 synthetic guide](testing/gate-e-human.md) gives reproducible commands.
+
+## Phase 10 pilot preparation
+
+Use [the real-project onboarding checklist](onboarding/real-project-pilot.md) to select a small, authorized repository set, record branch and environment evidence, and keep project-specific files outside the reusable Engine. `scripts/measure_pilot.py` measures first and immediate repeat ingestion, snapshot reuse, SQLite size, observation/resolution counts, query latency and evidence workload. It labels an existing-view baseline accurately; agent accuracy, completion time and token use require separately recorded comparable tasks. Core Engine readiness and real-project readiness are reported independently.
+
+The Phase 10 HTTP analyzer identifies configured Resty clients separately and composes supported static Gin groups across files/functions. The v3 mapping contract (`contracts/v3/mapping.schema.json`) binds a source repository/service configuration reference to a target service for one selected manifest environment. One accepted v3 binding can apply to several operations; v1/v2 mappings remain supported. `mapping preview` lists every affected operation and its projected service and endpoint statuses without changing the active view. `evidence list` groups missing service questions by configuration identity and environment and keeps unresolved endpoint questions separate. A selector does not reveal the effective environment value. The project-specific Kustomize evidence requires owner review, and a proposed mapping never resolves the active view. Dynamic Gin groups, cross-package handler dispatch, unsupported base URL path/rewrite behavior, physical resources and runtime reachability remain partial. After an analyzer upgrade, re-run ingestion and refresh observation IDs and agent context; stored snapshot counts are checked before reuse.
+# Phase 10 mapping and project identity
+
+Mapping IDs must be unique among all files listed by one project manifest. A v3 HTTP binding also has one logical scope per environment, source repository, source service and configuration reference. If two v3 files claim that scope, validation reports a duplicate or conflicting target even when both are proposed. A single v3 binding may cover multiple operations and remain stable through revisions, evidence edits and status changes. Existing mapping IDs remain valid; suggested deterministic IDs are optional. `mapping validate`, preview, submission and ingestion return `INVALID_MAPPING` for duplicate IDs or canonical scopes. The `dlp` pilot binding was owner-accepted at Gate E; archived `loan-pilot` v2 files are not active mappings.
+
+The `dlp` migration used fresh staging state and a new local config before a verified transition to the preferred permanent project root. Do not change only `projectId` in a manifest: `.state/knowledge.db` has a single active view. `docs/migration/project-id-dlp.md` records the completed procedure and rollback; historical `loan-pilot` measurements retain their original project identity.
+
+## Phase 11 candidate operations
+
+Install the canonical binary into an absolute local prefix with `scripts/install.sh --prefix /absolute/bin --version v1.0.0-rc.1`. Add `--alias` if `lat` is desired and unoccupied. The installer refuses to replace an existing `lattice` unless `--force` is given; it never replaces an unrelated `lat`. A stamped version is a candidate identifier, not human approval to publish. `lattice --json version` works without project selection and reports Engine version, VCS revision/dirty flag, Go version, analyzer version and supported manifest/storage/mapping/response schema versions. Compare that output with `knowledge status`: an analyzer upgrade makes the old view stale until explicit re-ingestion. `project inspect` shows the effective config and authority paths. A malformed registered manifest now returns `INVALID_MANIFEST`; an absent registration returns `PROJECT_NOT_FOUND`.
+
+The v8 Go analyzer records `go-diagnostic` observations for supported standard error/log calls and error-helper packages whose name contains `err`. A literal message template of at most 256 bytes is searchable with pinned source provenance; wrapped, formatted and generic logger calls remain partial because runtime arguments are unknown. Dynamic, long and obviously sensitive literals are not stored as templates. This is source discovery, not evidence that an error occurred in a running service. `query search <message>` and `source show <observation-id>` are the read-only path. The real `dlp` error text from Gate E was found in a separate candidate rehearsal at `errx.Wrap` and `errx.New` source lines; the accepted production pilot view was not upgraded automatically.
+
+For a column-specific `report impact`, unresolved output fields in the selected table now appear in response `unknowns` when the queried column cannot be excluded. `candidateFields` still contains only structurally resolved lineages. This keeps possible effects visible without inventing a dependency.
+
+Use [developer onboarding](onboarding/developer.md) for exact project, repository, evidence, agent and runtime tool steps. [Gate F testing](testing/gate-f-human.md) uses an isolated copy of the accepted `dlp` package so it does not replace the owner-accepted Gate E view. `scripts/release_check.py` checks binary/schema identity, project pins, freshness, doctor and a measured candidate view; it reports `releaseReady: false` until human Gate F acceptance and approved performance thresholds exist.

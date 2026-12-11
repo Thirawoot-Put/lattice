@@ -26,6 +26,9 @@ func mappings(m project.Manifest) ([]knowledge.Mapping, error) {
 		}
 		out = append(out, item)
 	}
+	if err := knowledge.ValidateMappingSet(out); err != nil {
+		return nil, err
+	}
 	return out, nil
 }
 func phase02(op string, rest []string, explicit string, c project.LocalConfig) response {
@@ -55,7 +58,7 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 		for _, s := range snaps {
 			pre.Observations = append(pre.Observations, s.Observations...)
 		}
-		if err := storage.ValidateMappings(pre, maps, true); err != nil {
+		if err := storage.ValidateMappingsInEnvironment(pre, maps, m.Environment, true); err != nil {
 			return failure(op, "INVALID_MAPPING", err.Error(), id)
 		}
 		meta, err := viewMetadata(m)
@@ -87,7 +90,7 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 		if err != nil {
 			return failure(op, "INVALID_MAPPING", err.Error(), id)
 		}
-		if err := storage.ValidateMappings(v, maps); err != nil {
+		if err := storage.ValidateMappingsInEnvironment(v, maps, m.Environment); err != nil {
 			return failure(op, "INVALID_MAPPING", err.Error(), id)
 		}
 		if op == "mapping.validate" {
@@ -103,38 +106,46 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 					projected[i].Status = "accepted"
 				}
 			}
-			if err := storage.ValidateMappings(v, projected); err != nil {
+			if err := storage.ValidateMappingsInEnvironment(v, projected, m.Environment); err != nil {
 				return failure(op, "INVALID_MAPPING", err.Error(), id)
 			}
-			subjectID := submitted.ObservationID
-			if submitted.SchemaVersion == 2 {
-				for _, o := range v.Observations {
-					if submitted.AppliesTo(o) {
-						subjectID = o.ID
-						break
-					}
-				}
-			}
-			before := storage.Resolution{}
+			currentByID := map[string]storage.Resolution{}
 			for _, r := range v.Resolutions {
-				if len(r.ObservationIDs) > 0 && r.ObservationIDs[0] == subjectID {
-					before = r
-					break
+				if len(r.ObservationIDs) > 0 {
+					currentByID[r.ObservationIDs[0]] = r
 				}
 			}
+			projectedByID := map[string]storage.Resolution{}
+			for _, r := range storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, projected, m.Environment) {
+				if len(r.ObservationIDs) > 0 {
+					projectedByID[r.ObservationIDs[0]] = r
+				}
+			}
+			affected := []map[string]any{}
+			before := storage.Resolution{}
 			after := storage.Resolution{}
-			for _, r := range storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, projected) {
-				if len(r.ObservationIDs) > 0 && r.ObservationIDs[0] == subjectID {
-					after = r
-					break
+			changed := false
+			for _, o := range v.Observations {
+				if !submitted.AppliesTo(o) {
+					continue
 				}
+				old := currentByID[o.ID]
+				next := projectedByID[o.ID]
+				if len(affected) == 0 {
+					before = old
+					after = next
+				}
+				if old.Status != next.Status || old.TargetID != next.TargetID || old.ServiceStatus != next.ServiceStatus || old.ServiceTargetID != next.ServiceTargetID {
+					changed = true
+				}
+				affected = append(affected, map[string]any{"observationId": o.ID, "current": old, "projected": next})
 			}
-			return success(op, id, map[string]any{"mappingId": submitted.ID, "authoritativePath": path, "activeViewId": v.KnowledgeViewID, "current": before, "projected": after, "wouldChange": before.Status != after.Status || before.TargetID != after.TargetID, "requiresAcceptedSubmission": submitted.Status != "accepted"}, "partial", nil, ptr(v.KnowledgeViewID))
+			return success(op, id, map[string]any{"mappingId": submitted.ID, "authoritativePath": path, "activeViewId": v.KnowledgeViewID, "current": before, "projected": after, "affected": affected, "affectedCount": len(affected), "applicableEnvironment": submitted.SchemaVersion != 3 || (m.Environment != "" && submitted.Environment == m.Environment), "wouldChange": changed, "requiresAcceptedSubmission": submitted.Status != "accepted"}, "partial", nil, ptr(v.KnowledgeViewID))
 		}
 		if submitted.Status != "accepted" {
 			return failure(op, "INVALID_MAPPING", "submit requires status: accepted", id)
 		}
-		for _, resolution := range storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, maps) {
+		for _, resolution := range storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, maps, m.Environment) {
 			if resolution.Status == "conflict" {
 				return failure(op, "MAPPING_CONFLICT", "accepted mappings conflict for an observation", id)
 			}
@@ -157,22 +168,63 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 			return failure(op, "SNAPSHOT_UNAVAILABLE", err.Error(), id)
 		}
 		requests := []map[string]any{}
+		grouped := map[string]int{}
 		for _, r := range v.Resolutions {
-			if r.Status == "resolved" {
+			if r.Status == "resolved" || len(r.ObservationIDs) == 0 {
 				continue
 			}
-			o, _ := storage.Observation(v, r.ObservationIDs[0])
+			o, ok := storage.Observation(v, r.ObservationIDs[0])
+			if !ok {
+				continue
+			}
+			if o.EntityType == "report-field" {
+				requests = append(requests, map[string]any{"schemaVersion": 1, "id": evidenceID(o.ID), "projectId": m.ProjectID, "kind": "source", "subjectId": o.ID, "question": "Which source column or transformation establishes this report field?", "status": "pending", "candidateIds": []string{}, "dedupeKey": o.ID})
+				continue
+			}
 			if o.EntityType != "http-outbound" {
 				continue
 			}
+			key := o.ID
+			kind := "mapping"
+			question := "Which service provides the target for this outbound HTTP call?"
+			if r.ServiceStatus == "resolved" {
+				kind = "source"
+				question = "Which compatible target endpoint handles this outbound operation?"
+			} else if ref, ok := o.Attributes["configReferenceId"].(string); ok && ref != "" {
+				key = ref + "@" + m.Environment
+				question = "Which logical service is bound to this configuration reference in the selected environment?"
+			} else if client, ok := o.Attributes["clientIdentity"].(string); ok && client != "" {
+				key = client
+				kind = "source"
+				question = "Which configuration reference supplies this outbound HTTP client?"
+			}
 			candidates := []string{}
 			for _, route := range v.Observations {
-				if route.EntityType == "http-route" && route.Attributes["method"] == o.Attributes["method"] && route.Attributes["path"] == o.Attributes["path"] {
+				if route.EntityType == "http-route" && route.Quality == "known" && route.Attributes["method"] == o.Attributes["method"] && route.Attributes["path"] == o.Attributes["path"] {
 					candidates = append(candidates, route.ID)
 				}
 			}
 			sort.Strings(candidates)
-			requests = append(requests, map[string]any{"schemaVersion": 1, "id": evidenceID(o.ID), "projectId": m.ProjectID, "kind": "mapping", "subjectId": o.ID, "question": "Which service provides the target for this outbound HTTP call?", "status": "pending", "candidateIds": candidates, "dedupeKey": o.ID})
+			if index, found := grouped[key]; found {
+				subjects := requests[index]["subjectIds"].([]string)
+				requests[index]["subjectIds"] = append(subjects, o.ID)
+				old := requests[index]["candidateIds"].([]string)
+				seen := map[string]bool{}
+				for _, candidate := range old {
+					seen[candidate] = true
+				}
+				for _, candidate := range candidates {
+					if !seen[candidate] {
+						old = append(old, candidate)
+						seen[candidate] = true
+					}
+				}
+				sort.Strings(old)
+				requests[index]["candidateIds"] = old
+				continue
+			}
+			grouped[key] = len(requests)
+			requests = append(requests, map[string]any{"schemaVersion": 1, "id": evidenceID(key), "projectId": m.ProjectID, "kind": kind, "subjectId": o.ID, "subjectIds": []string{o.ID}, "question": question, "status": "pending", "candidateIds": candidates, "dedupeKey": key, "environment": m.Environment})
 		}
 		return success(op, id, map[string]any{"requests": requests}, "partial", nil, ptr(v.KnowledgeViewID))
 	case "evidence.preview", "evidence.submit-batch":
@@ -195,13 +247,13 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 					projected[i].Status = "accepted"
 				}
 				if projected[i].Status == "accepted" {
-					if err := storage.ValidateMappings(v, []knowledge.Mapping{projected[i]}); err != nil {
+					if err := storage.ValidateMappingsInEnvironment(v, []knowledge.Mapping{projected[i]}, m.Environment); err != nil {
 						invalid = append(invalid, map[string]string{"mappingId": projected[i].ID, "reason": err.Error()})
 						projected[i].Status = "rejected"
 					}
 				}
 			}
-			resolutions := storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, projected)
+			resolutions := storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, projected, m.Environment)
 			conflicts := []storage.Resolution{}
 			for _, resolution := range resolutions {
 				if resolution.Status == "conflict" || resolution.Status == "ambiguous" {
@@ -219,10 +271,10 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 		if accepted == 0 {
 			return failure(op, "INVALID_MAPPING", "no accepted mappings to submit", id)
 		}
-		if err := storage.ValidateMappings(v, maps); err != nil {
+		if err := storage.ValidateMappingsInEnvironment(v, maps, m.Environment); err != nil {
 			return failure(op, "INVALID_MAPPING", err.Error(), id)
 		}
-		for _, resolution := range storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, maps) {
+		for _, resolution := range storage.Resolve(m.ProjectID, v.KnowledgeViewID, v.Observations, maps, m.Environment) {
 			if resolution.Status == "conflict" {
 				return failure(op, "MAPPING_CONFLICT", "accepted mappings conflict for an observation", id)
 			}
@@ -268,7 +320,12 @@ func phase02(op string, rest []string, explicit string, c project.LocalConfig) r
 	return failure(op, "INVALID_ARGUMENT", "unknown Phase 02 command", id)
 }
 func evidenceID(observationID string) string {
-	n, _ := strconv.ParseUint(strings.TrimPrefix(observationID, "obs-"), 16, 64)
+	parts := strings.Split(observationID, "-")
+	n, err := strconv.ParseUint(parts[len(parts)-1], 16, 64)
+	if err != nil {
+		digest := sha256.Sum256([]byte(observationID))
+		n, _ = strconv.ParseUint(hex.EncodeToString(digest[:8]), 16, 64)
+	}
 	return fmt.Sprintf("EVR-%020d", n)
 }
 func repoIDs(snaps []storage.Snapshot) []string {
@@ -459,5 +516,5 @@ func viewMetadata(m project.Manifest) (storage.Metadata, error) {
 		seen[claim.ID] = true
 		claims = append(claims, claim)
 	}
-	return storage.Metadata{ManifestFingerprint: manifest, MappingFingerprint: mapping, CuratedFingerprint: curated, AnalyzerVersion: knowledge.AnalyzerVersion, CuratedClaims: claims}, nil
+	return storage.Metadata{ManifestFingerprint: manifest, MappingFingerprint: mapping, CuratedFingerprint: curated, AnalyzerVersion: knowledge.AnalyzerVersion, CuratedClaims: claims, Environment: m.Environment}, nil
 }

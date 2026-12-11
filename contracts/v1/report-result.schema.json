@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice.local/contracts/v1/report-result.schema.json",
+  "title": "Static regulatory report query result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "kind": {"enum": ["list", "trace", "impact"]},
+    "reports": {"type": "array", "items": {"$ref": "observation.schema.json"}},
+    "report": {"$ref": "observation.schema.json"},
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "resolution", "source"],
+        "properties": {
+          "field": {"$ref": "observation.schema.json"},
+          "resolution": {"$ref": "resolution.schema.json"},
+          "source": {"anyOf": [{"$ref": "observation.schema.json"}, {"type": "null"}]}
+        }
+      }
+    },
+    "queries": {"type": "array", "items": {"$ref": "observation.schema.json"}},
+    "metadata": {"type": "array", "items": {"$ref": "observation.schema.json"}},
+    "curatedClaims": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["claim", "freshness", "staleReasons"], "properties": {"claim": {"$ref": "curated-claim.schema.json"}, "freshness": {"enum": ["current", "stale"]}, "staleReasons": {"type": "array", "items": {"type": "string"}}}}},
+    "table": {"type": "string"},
+    "column": {"type": "string"},
+    "candidateFields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "source", "resolution"],
+        "properties": {
+          "field": {"$ref": "observation.schema.json"},
+          "source": {"$ref": "observation.schema.json"},
+          "resolution": {"$ref": "resolution.schema.json"}
+        }
+      }
+    },
+    "reasoned": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "effects"],
+      "properties": {
+        "status": {"const": "not_assessed"},
+        "effects": {"type": "array"}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"kind": {"const": "list"}}}, "then": {"required": ["reports"]}},
+    {"if": {"properties": {"kind": {"const": "trace"}}}, "then": {"required": ["report", "fields", "queries", "metadata", "curatedClaims"]}},
+    {"if": {"properties": {"kind": {"const": "impact"}}}, "then": {"required": ["table", "column", "candidateFields", "reasoned"]}}
+  ]
+}

@@ -72,3 +72,50 @@ func run(client interface{R() interface{Get(string)}; SetBaseURL(string)}) {
 		}
 	}
 }
+
+func TestAnalyzeChainedRestyAndConstantRoute(t *testing.T) {
+	root := t.TempDir()
+	gitTest(t, root, "init", "-q")
+	gitTest(t, root, "config", "user.email", "fixture@example.invalid")
+	gitTest(t, root, "config", "user.name", "Fixture")
+	source := `package demo
+const endpoint = "/v1/account"
+func run(client, router interface{}, cfg struct{ Service struct{ BaseURL string } }) {
+ client.SetBaseURL(cfg.Service.BaseURL)
+ client.R().SetHeader("x-test", "yes").Post(endpoint)
+ router.POST(endpoint, run)
+ client.Post("/unrelated")
+}`
+	if err := os.WriteFile(filepath.Join(root, "chain.go"), []byte(source), 0600); err != nil {
+		t.Fatal(err)
+	}
+	gitTest(t, root, "add", "chain.go")
+	gitTest(t, root, "commit", "-qm", "fixture")
+	sha := gitTest(t, root, "rev-parse", "HEAD")
+	observations, err := Analyze("demo", Source{RepositoryID: "caller", Checkout: root, Revision: sha})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var outbound, route, config int
+	for _, o := range observations {
+		switch o.EntityType {
+		case "http-outbound":
+			outbound++
+			if o.Attributes["path"] != "/v1/account" || o.Attributes["baseURLSelector"] != "cfg.Service.BaseURL" || o.Quality != "partial" {
+				t.Fatalf("unexpected outbound: %#v", o)
+			}
+		case "http-route":
+			route++
+			if o.Attributes["path"] != "/v1/account" {
+				t.Fatalf("constant route path not resolved: %#v", o)
+			}
+		case "config-reference":
+			if o.Attributes["selector"] == "cfg.Service.BaseURL" {
+				config++
+			}
+		}
+	}
+	if outbound != 1 || route != 1 || config != 1 {
+		t.Fatalf("outbound=%d route=%d config=%d", outbound, route, config)
+	}
+}

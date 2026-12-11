@@ -56,7 +56,7 @@ func acquireSnapshots(m project.Manifest, c project.LocalConfig) ([]storage.Snap
 				if len(r.Services) > 0 {
 					service = r.Services[0]
 				}
-				obs, err := knowledge.Analyze(m.ProjectID, knowledge.Source{RepositoryID: r.ID, Checkout: checkout, Revision: rev, Service: service, Profile: profile})
+				obs, err := knowledge.Analyze(m.ProjectID, knowledge.Source{RepositoryID: r.ID, Checkout: checkout, Revision: rev, Service: service, Profile: profile, Language: r.Language})
 				if err != nil {
 					results[i].fault = &fault{"ANALYSIS_FAILED", err.Error()}
 					continue

@@ -1,6 +1,6 @@
 # Human Acceptance Gate D — Phases 06–08
 
-Gate D is open. These steps use disposable synthetic Git repositories and a local mock runtime adapter. Run from `/Users/AR697079/Documents/_p/lattice`. Required: Go 1.27.4 or compatible, Git, Python 3, CGO and a C compiler.
+Gate D was accepted by the owner on 2026-12-09. These steps use disposable synthetic Git repositories and a local mock runtime adapter. Run from `/Users/AR697079/Documents/_p/lattice`. Required: Go 1.27.4 or compatible, Git, Python 3, CGO and a C compiler.
 
 ## 1. Build and initialize
 

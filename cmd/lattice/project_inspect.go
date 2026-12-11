@@ -39,6 +39,7 @@ func projectInspect(rest []string, explicit, configPath string, c project.LocalC
 	return success(op, ptr(m.ProjectID), map[string]any{
 		"schemaVersion":   2,
 		"projectId":       m.ProjectID,
+		"environment":     m.Environment,
 		"selection":       selection,
 		"configPath":      configPath,
 		"manifestPath":    m.Path,

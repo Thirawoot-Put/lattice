@@ -1,6 +1,6 @@
 # Phase 06 partial implementation verification
 
-Phase 06 is in progress. Gate D remains open. This record covers indexed observation search, bounded traversal and mapping preview only; it does not claim the complete Phase 06 feature scope.
+Phase 06 passed at its Gate D milestone scope on 2026-12-09; broader registered features may remain in progress. This record covers indexed observation search, bounded traversal and mapping preview only; it does not claim the complete Phase 06 feature scope.
 
 ## Automated checks
 

@@ -115,6 +115,35 @@ func TestWriterContentionPreservesOneView(t *testing.T) {
 	}
 }
 
+func TestObservationIdentityAcrossAnalyzerSnapshots(t *testing.T) {
+	root := t.TempDir()
+	first := fixtureSnapshot("demo", "api", 0)
+	original, err := Activate("demo", root, []Snapshot{first}, nil, []string{"api"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	next := first
+	next.Profile = "test-v2"
+	next.ID = SnapshotID("demo", "api", next.SourceRevision, next.Profile)
+	next.Observations = append([]knowledge.Observation(nil), first.Observations...)
+	next.Observations[0].Analyzer = "new-analyzer"
+	if _, err := Activate("demo", root, []Snapshot{next}, nil, []string{"api"}, nil); err == nil || !strings.Contains(err.Error(), "collides with another snapshot") {
+		t.Fatalf("cross-snapshot observation collision was silently ignored: %v", err)
+	}
+	view, err := Active("demo", root)
+	if err != nil || view.KnowledgeViewID != original.KnowledgeViewID || len(view.Observations) != 1 {
+		t.Fatalf("collision changed active view: %v %#v", err, view)
+	}
+	next.Observations[0].ID = "obs-new-analyzer-version"
+	if _, err := Activate("demo", root, []Snapshot{next}, nil, []string{"api"}, nil); err != nil {
+		t.Fatal(err)
+	}
+	reused, ok, err := ExistingSnapshot("demo", root, "api", next.SourceRevision, next.Profile)
+	if err != nil || !ok || len(reused.Observations) != 1 || reused.Observations[0].ID != next.Observations[0].ID {
+		t.Fatalf("upgraded snapshot was not preserved: %v %#v", err, reused)
+	}
+}
+
 func TestInterruptedTransactionKeepsActiveView(t *testing.T) {
 	root := t.TempDir()
 	first, err := Activate("demo", root, []Snapshot{fixtureSnapshot("demo", "api", 0)}, nil, []string{"api"}, nil)
