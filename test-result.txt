@@ -1,0 +1,1124 @@
+Script started on Sat Dec 12 07:02:17 2026
+/Users/AR697079/.zshrc:108: command not found: direnv
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [K[?1h=[?2004h[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[3mexport ENGINE=/Users/AR697079/Documents/_p/lattice[23m
+[3mexport SOURCE=/Users/AR697079/Documents/dlp/ktb/dlp-manifest-v2[23m[K
+[K
+[3mexport LAB_DIR=$(mktemp -d)[23m[K
+[K
+[3mecho "$LAB_DIR"[23m[K
+[K
+[3m"$ENGINE/scripts/install.sh" \[23m[K
+[3m  --prefix "$LAB_DIR/bin" \[23m[K
+[3m  --version v1.0.0-rc.1 \[23m[K
+[3m  --alias[23m[K
+[K
+[3mexport BIN="$LAB_DIR/bin/lattice"[23m[K
+[K
+[3m"$BIN" --json version | jq[23m[K
+[K
+[3m"$LAB_DIR/bin/lat" --json version | jq[23m[K[16A[14D[23me[23mx[23mp[23mo[23mr[23mt[23m [23mE[23mN[23mG[23mI[23mN[23mE[23m=[23m/[23mU[23ms[23me[23mr[23ms[23m/[23mA[23mR[23m6[23m9[23m7[23m0[23m7[23m9[23m/[23mD[23mo[23mc[23mu[23mm[23me[23mn[23mt[23ms[23m/[23m_[23mp[23m/[23ml[23ma[23mt[23mt[23mi[23mc[23me[1B[23me[23mx[23mp[23mo[23mr[23mt[23m [23mS[23mO[23mU[23mR[23mC[23mE[23m=[23m/[23mU[23ms[23me[23mr[23ms[23m/[23mA[23mR[23m6[23m9[23m7[23m0[23m7[23m9[23m/[23mD[23mo[23mc[23mu[23mm[23me[23mn[23mt[23ms[23m/[23md[23ml[23mp[23m/[23mk[23mt[23mb[23m/[23md[23ml[23mp[23m-[23mm[23ma[23mn[23mi[23mf[23me[23ms[23mt[23m-[23mv[23m2[2B[23me[23mx[23mp[23mo[23mr[23mt[23m [23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m=[23m$[23m([23mm[23mk[23mt[23me[23mm[23mp[23m [23m-[23md[23m)[2B[23me[23mc[23mh[23mo[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m"[2B[23m"[23m$[23mE[23mN[23mG[23mI[23mN[23mE[23m/[23ms[23mc[23mr[23mi[23mp[23mt[23ms[23m/[23mi[23mn[23ms[23mt[23ma[23ml[23ml[23m.[23ms[23mh[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mp[23mr[23me[23mf[23mi[23mx[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mb[23mi[23mn[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mv[23me[23mr[23ms[23mi[23mo[23mn[23m [23mv[23m1[23m.[23m0[23m.[23m0[23m-[23mr[23mc[23m.[23m1[23m [23m\[1B[23m [23m [23m-[23m-[23ma[23ml[23mi[23ma[23ms[2B[23me[23mx[23mp[23mo[23mr[23mt[23m [23mB[23mI[23mN[23m=[23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mb[23mi[23mn[23m/[23ml[23ma[23mt[23mt[23mi[23mc[23me[23m"[2B[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mv[23me[23mr[23ms[23mi[23mo[23mn[23m [23m|[23m [23mj[23mq[2B[23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mb[23mi[23mn[23m/[23ml[23ma[23mt[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mv[23me[23mr[23ms[23mi[23mo[23mn[23m [23m|[23m [23mj[23mq[?1l>[?2004l
+]2;export ENGINE=/Users/AR697079/Documents/_p/lattice ; export SOURCE= ; export \kexport\/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ
+{"schemaVersion":1,"operation":"version","ok":true,"coverage":"complete","unknowns":[],"truncated":false,"data":{"analyzerVersion":"source-knowledge-v8","engineVersion":"v1.0.0-rc.1","goVersion":"go1.27.4","manifestSchemaVersion":1,"mappingSchemaVersions":[1,2,3],"responseSchemaVersion":1,"storageSchemaVersion":1,"vcsModified":true,"vcsRevision":"d470f28f41c4e3d1c6050592026c07edafc911d8"}}
+[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"version"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"complete"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"analyzerVersion"[0m[1;39m: [0m[0;32m"source-knowledge-v8"[0m[1;39m,
+    [0m[1;34m"engineVersion"[0m[1;39m: [0m[0;32m"v1.0.0-rc.1"[0m[1;39m,
+    [0m[1;34m"goVersion"[0m[1;39m: [0m[0;32m"go1.27.4"[0m[1;39m,
+    [0m[1;34m"manifestSchemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+    [0m[1;34m"mappingSchemaVersions"[0m[1;39m: [0m[1;39m[
+      [0;39m1[0m[1;39m,
+      [0;39m2[0m[1;39m,
+      [0;39m3[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"responseSchemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+    [0m[1;34m"storageSchemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+    [0m[1;34m"vcsModified"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+    [0m[1;34m"vcsRevision"[0m[1;39m: [0m[0;32m"d470f28f41c4e3d1c6050592026c07edafc911d8"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"version"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"complete"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"analyzerVersion"[0m[1;39m: [0m[0;32m"source-knowledge-v8"[0m[1;39m,
+    [0m[1;34m"engineVersion"[0m[1;39m: [0m[0;32m"v1.0.0-rc.1"[0m[1;39m,
+    [0m[1;34m"goVersion"[0m[1;39m: [0m[0;32m"go1.27.4"[0m[1;39m,
+    [0m[1;34m"manifestSchemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+    [0m[1;34m"mappingSchemaVersions"[0m[1;39m: [0m[1;39m[
+      [0;39m1[0m[1;39m,
+      [0;39m2[0m[1;39m,
+      [0;39m3[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"responseSchemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+    [0m[1;34m"storageSchemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+    [0m[1;34m"vcsModified"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+    [0m[1;34m"vcsRevision"[0m[1;39m: [0m[0;32m"d470f28f41c4e3d1c6050592026c07edafc911d8"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3m"$ENGINE/scripts/package.sh" \[23m
+[3m  --version v1.0.0-rc.1 \[23m[K
+[3m  --output-dir "$LAB_DIR/packages" \[23m[K
+[3m  --allow-dirty[23m[KMMM[9C[23m"[23m$[23mE[23mN[23mG[23mI[23mN[23mE[23m/[23ms[23mc[23mr[23mi[23mp[23mt[23ms[23m/[23mp[23ma[23mc[23mk[23ma[23mg[23me[23m.[23ms[23mh[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mv[23me[23mr[23ms[23mi[23mo[23mn[23m [23mv[23m1[23m.[23m0[23m.[23m0[23m-[23mr[23mc[23m.[23m1[23m [23m\[1B[23m [23m [23m-[23m-[23mo[23mu[23mt[23mp[23mu[23mt[23m-[23md[23mi[23mr[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mp[23ma[23mc[23mk[23ma[23mg[23me[23ms[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23ma[23ml[23ml[23mo[23mw[23m-[23md[23mi[23mr[23mt[23my[?1l>[?2004l
+]2;"$ENGINE/scripts/package.sh" --version v1.0.0-rc.1 --output-dir  --allow-dirt\k"$ENGINE/scripts/package.sh"\/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/packages/lattice_v1.0.0-rc.1_darwin_arm64.tar.gz
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3mls -lh "$LAB_DIR/packages"[23m[26D[23ml[23ms[23m [23m-[23ml[23mh[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mp[23ma[23mc[23mk[23ma[23mg[23me[23ms[23m"[?1l>[?2004l
+]2;lsd -lh "$LAB_DIR/packages"\kls\.[38;5;2mr[39m[38;5;3mw[39m[38;5;245m-[39m[38;5;2mr[39m[38;5;245m-[39m[38;5;245m-[39m[38;5;2mr[39m[38;5;245m-[39m[38;5;245m-[39m[38;5;6m[39m [38;5;230mAR697079[39m [38;5;187mstaff[39m [38;5;216m6.7[39m [38;5;216mMB[39m [38;5;40mSat Dec 12 07:02:44 2026[39m  lattice_v1.0.0-rc.1_darwin_arm64.tar.gz
+.[38;5;2mr[39m[38;5;3mw[39m[38;5;245m-[39m[38;5;2mr[39m[38;5;245m-[39m[38;5;245m-[39m[38;5;2mr[39m[38;5;245m-[39m[38;5;245m-[39m[38;5;6m[39m [38;5;230mAR697079[39m [38;5;187mstaff[39m [38;5;229m179[39m [38;5;229mB[39m  [38;5;40mSat Dec 12 07:02:44 2026[39m  lattice_v1.0.0-rc.1_darwin_arm64.tar.gz.sha256
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3m([23m
+[3m  cd "$LAB_DIR/packages" &&[23m[K
+[3m  shasum -a 256 -c ./*.sha256[23m[K
+[3m)[23m[KMMM[23C[23m([1B[23m [23m [23mc[23md[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mp[23ma[23mc[23mk[23ma[23mg[23me[23ms[23m"[23m [23m&[23m&[1B[23m [23m [23ms[23mh[23ma[23ms[23mu[23mm[23m [23m-[23ma[23m [23m2[23m5[23m6[23m [23m-[23mc[23m [23m.[23m/[23m*[23m.[23ms[23mh[23ma[23m2[23m5[23m6[1B[23m)[?1l>[?2004l
+]2;( cd "$LAB_DIR/packages" && shasum -a 256 -c ./*.sha256; )\k(\/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/packages/lattice_v1.0.0-rc.1_darwin_arm64.tar.gz: OK
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3mexport LATTICE_CONFIG="$SOURCE/config.local.yaml"[23m
+[K
+[3m"$BIN" --json project inspect | jq[23m[K
+[K
+[3m"$BIN" --json knowledge status | jq[23m[K[4A[11D[23me[23mx[23mp[23mo[23mr[23mt[23m [23mL[23mA[23mT[23mT[23mI[23mC[23mE[23m_[23mC[23mO[23mN[23mF[23mI[23mG[23m=[23m"[23m$[23mS[23mO[23mU[23mR[23mC[23mE[23m/[23mc[23mo[23mn[23mf[23mi[23mg[23m.[23ml[23mo[23mc[23ma[23ml[23m.[23my[23ma[23mm[23ml[23m"[2B[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mp[23mr[23mo[23mj[23me[23mc[23mt[23m [23mi[23mn[23ms[23mp[23me[23mc[23mt[23m [23m|[23m [23mj[23mq[2B[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mk[23mn[23mo[23mw[23ml[23me[23md[23mg[23me[23m [23ms[23mt[23ma[23mt[23mu[23ms[23m [23m|[23m [23mj[23mq[?1l>[?2004l
+]2;export LATTICE_CONFIG="$SOURCE/config.local.yaml" ; "$BIN" --json project  | \kexport\[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"project.inspect"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-40a9d65d1ff5b81c"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"configPath"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/dlp-manifest-v2/config.local.yaml"[0m[1;39m,
+    [0m[1;34m"curatedPaths"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+    [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+    [0m[1;34m"extensionPaths"[0m[1;39m: [0m[1;39m[
+      [0;32m"/Users/AR697079/Documents/dlp/ktb/dlp-manifest-v2/agent.instructions.md"[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-40a9d65d1ff5b81c"[0m[1;39m,
+    [0m[1;34m"manifestPath"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/dlp-manifest-v2/lattice.project.yaml"[0m[1;39m,
+    [0m[1;34m"mappingPaths"[0m[1;39m: [0m[1;39m[
+      [0;32m"/Users/AR697079/Documents/dlp/ktb/dlp-manifest-v2/mappings/sit2-proc-account-service.yaml"[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+    [0m[1;34m"projectRoot"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/dlp-manifest-v2"[0m[1;39m,
+    [0m[1;34m"repositories"[0m[1;39m: [0m[1;39m[
+      [1;39m{
+        [0m[1;34m"checkoutPath"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/orches/orch-lending-disbursement"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"orch-lending-disbursement"[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"checkoutPath"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/procs/proc-lending-account"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"checkoutPath"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/procs/consumer-account-statistic"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"consumer-account-statistic"[0m[1;39m
+      [1;39m}[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m2[0m[1;39m,
+    [0m[1;34m"selection"[0m[1;39m: [0m[0;32m"active"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"knowledge.status"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-40a9d65d1ff5b81c"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+    [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+    [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-40a9d65d1ff5b81c"[0m[1;39m,
+    [0m[1;34m"repositories"[0m[1;39m: [0m[1;39m[
+      [1;39m{
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"orch-lending-disbursement"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"desiredRevision"[0m[1;39m: [0m[0;32m"d8a1f2ee282c331e3f41087d44345a34cdd0115b"[0m[1;39m,
+        [0m[1;34m"activeRevision"[0m[1;39m: [0m[0;32m"d8a1f2ee282c331e3f41087d44345a34cdd0115b"[0m[1;39m,
+        [0m[1;34m"freshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+        [0m[1;34m"remoteNotChecked"[0m[1;39m: [0m[0;39mtrue[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"desiredRevision"[0m[1;39m: [0m[0;32m"7e9ffe8245cc38b908193609cfd2427b15bb0fec"[0m[1;39m,
+        [0m[1;34m"activeRevision"[0m[1;39m: [0m[0;32m"7e9ffe8245cc38b908193609cfd2427b15bb0fec"[0m[1;39m,
+        [0m[1;34m"freshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+        [0m[1;34m"remoteNotChecked"[0m[1;39m: [0m[0;39mtrue[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"consumer-account-statistic"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"desiredRevision"[0m[1;39m: [0m[0;32m"c550a166a47690948cfab8d039b45dd964b82d7d"[0m[1;39m,
+        [0m[1;34m"activeRevision"[0m[1;39m: [0m[0;32m"c550a166a47690948cfab8d039b45dd964b82d7d"[0m[1;39m,
+        [0m[1;34m"freshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+        [0m[1;34m"remoteNotChecked"[0m[1;39m: [0m[0;39mtrue[0m[1;39m
+      [1;39m}[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"manifestFreshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+    [0m[1;34m"mappingFreshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+    [0m[1;34m"semanticFreshness"[0m[1;39m: [0m[0;32m"not_indexed"[0m[1;39m,
+    [0m[1;34m"analyzerFreshness"[0m[1;39m: [0m[0;32m"stale"[0m[1;39m,
+    [0m[1;34m"runtimeFreshness"[0m[1;39m: [0m[0;32m"not_checked"[0m[1;39m,
+    [0m[1;34m"staleMappings"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+    [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3mmkdir -p "$LAB_DIR/project"[23m
+[K
+[3mrsync -a \[23m[K
+[3m  --exclude='/.state/' \[23m[K
+[3m  --exclude='/config.local.yaml' \[23m[K
+[3m  "$SOURCE/" "$LAB_DIR/project/"[23m[K
+[K
+[3mexport LATTICE_CONFIG="$LAB_DIR/project/config.local.yaml"[23m[K
+[K
+[3m"$BIN" --json project add \[23m[K
+[3m  "$LAB_DIR/project/lattice.project.yaml" | jq[23m[K
+[K
+[3m"$BIN" --json project use dlp | jq[23m[K[12A[10D[23mm[23mk[23md[23mi[23mr[23m [23m-[23mp[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mp[23mr[23mo[23mj[23me[23mc[23mt[23m"[2B[23mr[23ms[23my[23mn[23mc[23m [23m-[23ma[23m [23m\[1B[23m [23m [23m-[23m-[23me[23mx[23mc[23ml[23mu[23md[23me[23m=[23m'[23m/[23m.[23ms[23mt[23ma[23mt[23me[23m/[23m'[23m [23m\[1B[23m [23m [23m-[23m-[23me[23mx[23mc[23ml[23mu[23md[23me[23m=[23m'[23m/[23mc[23mo[23mn[23mf[23mi[23mg[23m.[23ml[23mo[23mc[23ma[23ml[23m.[23my[23ma[23mm[23ml[23m'[23m [23m\[1B[23m [23m [23m"[23m$[23mS[23mO[23mU[23mR[23mC[23mE[23m/[23m"[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mp[23mr[23mo[23mj[23me[23mc[23mt[23m/[23m"[2B[23me[23mx[23mp[23mo[23mr[23mt[23m [23mL[23mA[23mT[23mT[23mI[23mC[23mE[23m_[23mC[23mO[23mN[23mF[23mI[23mG[23m=[23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mp[23mr[23mo[23mj[23me[23mc[23mt[23m/[23mc[23mo[23mn[23mf[23mi[23mg[23m.[23ml[23mo[23mc[23ma[23ml[23m.[23my[23ma[23mm[23ml[23m"[2B[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mp[23mr[23mo[23mj[23me[23mc[23mt[23m [23ma[23md[23md[23m [23m\[1B[23m [23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mp[23mr[23mo[23mj[23me[23mc[23mt[23m/[23ml[23ma[23mt[23mt[23mi[23mc[23me[23m.[23mp[23mr[23mo[23mj[23me[23mc[23mt[23m.[23my[23ma[23mm[23ml[23m"[23m [23m|[23m [23mj[23mq[2B[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mp[23mr[23mo[23mj[23me[23mc[23mt[23m [23mu[23ms[23me[23m [23md[23ml[23mp[23m [23m|[23m [23mj[23mq[?1l>[?2004l
+]2;mkdir -p "$LAB_DIR/project"; rsync -a --exclude='/.state/'  "$SOURCE/" ;  = ;\kmkdir\[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"project.add"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"unknown"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"manifestPath"[0m[1;39m: [0m[0;32m"/private/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/project/lattice.project.yaml"[0m[1;39m,
+    [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"project.use"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"unknown"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"manifestPath"[0m[1;39m: [0m[0;32m"/private/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/project/lattice.project.yaml"[0m[1;39m,
+    [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3m"$BIN" --json repository set-path \[23m
+[3m  orch-lending-disbursement \[23m[K
+[3m  /Users/AR697079/Documents/dlp/ktb/orches/orch-lending-disbursement | jq[23m[K
+[K
+[3m"$BIN" --json repository set-path \[23m[K
+[3m  proc-lending-account \[23m[K
+[3m  /Users/AR697079/Documents/dlp/ktb/procs/proc-lending-account | jq[23m[K
+[K
+[3m"$BIN" --json repository set-path \[23m[K
+[3m  consumer-account-statistic \[23m[K
+[3m  /Users/AR697079/Documents/dlp/ktb/procs/consumer-account-statistic | jq[23m[K[10A[49D[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mr[23me[23mp[23mo[23ms[23mi[23mt[23mo[23mr[23my[23m [23ms[23me[23mt[23m-[23mp[23ma[23mt[23mh[23m [23m\[1B[23m [23m [23mo[23mr[23mc[23mh[23m-[23ml[23me[23mn[23md[23mi[23mn[23mg[23m-[23md[23mi[23ms[23mb[23mu[23mr[23ms[23me[23mm[23me[23mn[23mt[23m [23m\[1B[23m [23m [23m/[23mU[23ms[23me[23mr[23ms[23m/[23mA[23mR[23m6[23m9[23m7[23m0[23m7[23m9[23m/[23mD[23mo[23mc[23mu[23mm[23me[23mn[23mt[23ms[23m/[23md[23ml[23mp[23m/[23mk[23mt[23mb[23m/[23mo[23mr[23mc[23mh[23me[23ms[23m/[23mo[23mr[23mc[23mh[23m-[23ml[23me[23mn[23md[23mi[23mn[23mg[23m-[23md[23mi[23ms[23mb[23mu[23mr[23ms[23me[23mm[23me[23mn[23mt[23m [23m|[23m [23mj[23mq[2B[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mr[23me[23mp[23mo[23ms[23mi[23mt[23mo[23mr[23my[23m [23ms[23me[23mt[23m-[23mp[23ma[23mt[23mh[23m [23m\[1B[23m [23m [23mp[23mr[23mo[23mc[23m-[23ml[23me[23mn[23md[23mi[23mn[23mg[23m-[23ma[23mc[23mc[23mo[23mu[23mn[23mt[23m [23m\[1B[23m [23m [23m/[23mU[23ms[23me[23mr[23ms[23m/[23mA[23mR[23m6[23m9[23m7[23m0[23m7[23m9[23m/[23mD[23mo[23mc[23mu[23mm[23me[23mn[23mt[23ms[23m/[23md[23ml[23mp[23m/[23mk[23mt[23mb[23m/[23mp[23mr[23mo[23mc[23ms[23m/[23mp[23mr[23mo[23mc[23m-[23ml[23me[23mn[23md[23mi[23mn[23mg[23m-[23ma[23mc[23mc[23mo[23mu[23mn[23mt[23m [23m|[23m [23mj[23mq[2B[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mr[23me[23mp[23mo[23ms[23mi[23mt[23mo[23mr[23my[23m [23ms[23me[23mt[23m-[23mp[23ma[23mt[23mh[23m [23m\[1B[23m [23m [23mc[23mo[23mn[23ms[23mu[23mm[23me[23mr[23m-[23ma[23mc[23mc[23mo[23mu[23mn[23mt[23m-[23ms[23mt[23ma[23mt[23mi[23ms[23mt[23mi[23mc[23m [23m\[1B[23m [23m [23m/[23mU[23ms[23me[23mr[23ms[23m/[23mA[23mR[23m6[23m9[23m7[23m0[23m7[23m9[23m/[23mD[23mo[23mc[23mu[23mm[23me[23mn[23mt[23ms[23m/[23md[23ml[23mp[23m/[23mk[23mt[23mb[23m/[23mp[23mr[23mo[23mc[23ms[23m/[23mc[23mo[23mn[23ms[23mu[23mm[23me[23mr[23m-[23ma[23mc[23mc[23mo[23mu[23mn[23mt[23m-[23ms[23mt[23ma[23mt[23mi[23ms[23mt[23mi[23mc[23m [23m|[23m [23mj[23mq[?1l>[?2004l
+]2;"$BIN" --json repository set-path orch-lending-disbursement  | jq; "$BIN"    \k"$BIN"\[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"repository.set-path"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"unknown"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"path"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/orches/orch-lending-disbursement"[0m[1;39m,
+    [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"orch-lending-disbursement"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"repository.set-path"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"unknown"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"path"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/procs/proc-lending-account"[0m[1;39m,
+    [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"repository.set-path"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"unknown"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"path"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/procs/consumer-account-statistic"[0m[1;39m,
+    [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"consumer-account-statistic"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3m"$BIN" --json project inspect | jq[23m
+[K
+[3mecho "$LATTICE_CONFIG"[23m[KMM[2C[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mp[23mr[23mo[23mj[23me[23mc[23mt[23m [23mi[23mn[23ms[23mp[23me[23mc[23mt[23m [23m|[23m [23mj[23mq[2B[23me[23mc[23mh[23mo[23m [23m"[23m$[23mL[23mA[23mT[23mT[23mI[23mC[23mE[23m_[23mC[23mO[23mN[23mF[23mI[23mG[23m"[?1l>[?2004l
+]2;"$BIN" --json project inspect | jq; echo "$LATTICE_CONFIG"\k"$BIN"\[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"project.inspect"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"configPath"[0m[1;39m: [0m[0;32m"/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/project/config.local.yaml"[0m[1;39m,
+    [0m[1;34m"curatedPaths"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+    [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+    [0m[1;34m"extensionPaths"[0m[1;39m: [0m[1;39m[
+      [0;32m"/private/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/project/agent.instructions.md"[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;90mnull[0m[1;39m,
+    [0m[1;34m"manifestPath"[0m[1;39m: [0m[0;32m"/private/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/project/lattice.project.yaml"[0m[1;39m,
+    [0m[1;34m"mappingPaths"[0m[1;39m: [0m[1;39m[
+      [0;32m"/private/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/project/mappings/sit2-proc-account-service.yaml"[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+    [0m[1;34m"projectRoot"[0m[1;39m: [0m[0;32m"/private/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/project"[0m[1;39m,
+    [0m[1;34m"repositories"[0m[1;39m: [0m[1;39m[
+      [1;39m{
+        [0m[1;34m"checkoutPath"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/orches/orch-lending-disbursement"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"orch-lending-disbursement"[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"checkoutPath"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/procs/proc-lending-account"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"checkoutPath"[0m[1;39m: [0m[0;32m"/Users/AR697079/Documents/dlp/ktb/procs/consumer-account-statistic"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"consumer-account-statistic"[0m[1;39m
+      [1;39m}[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m2[0m[1;39m,
+    [0m[1;34m"selection"[0m[1;39m: [0m[0;32m"active"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/project/config.local.yaml
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3mpython3 "$ENGINE/scripts/measure_pilot.py" \[23m
+[3m  --binary "$BIN" \[23m[K
+[3m  --config "$LATTICE_CONFIG" \[23m[K
+[3m  --output "$LAB_DIR/measurement.json" \[23m[K
+[3m  --search 'failed to get sub account statistics summary' \[23m[K
+[3m  --query-runs 5[23m[K[5A[8C[23mp[23my[23mt[23mh[23mo[23mn[23m3[23m [23m"[23m$[23mE[23mN[23mG[23mI[23mN[23mE[23m/[23ms[23mc[23mr[23mi[23mp[23mt[23ms[23m/[23mm[23me[23ma[23ms[23mu[23mr[23me[23m_[23mp[23mi[23ml[23mo[23mt[23m.[23mp[23my[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mb[23mi[23mn[23ma[23mr[23my[23m [23m"[23m$[23mB[23mI[23mN[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mc[23mo[23mn[23mf[23mi[23mg[23m [23m"[23m$[23mL[23mA[23mT[23mT[23mI[23mC[23mE[23m_[23mC[23mO[23mN[23mF[23mI[23mG[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mo[23mu[23mt[23mp[23mu[23mt[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mm[23me[23ma[23ms[23mu[23mr[23me[23mm[23me[23mn[23mt[23m.[23mj[23ms[23mo[23mn[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23ms[23me[23ma[23mr[23mc[23mh[23m [23m'[23mf[23ma[23mi[23ml[23me[23md[23m [23mt[23mo[23m [23mg[23me[23mt[23m [23ms[23mu[23mb[23m [23ma[23mc[23mc[23mo[23mu[23mn[23mt[23m [23ms[23mt[23ma[23mt[23mi[23ms[23mt[23mi[23mc[23ms[23m [23ms[23mu[23mm[23mm[23ma[23mr[23my[23m'[23m [23m\[1B[23m [23m [23m-[23m-[23mq[23mu[23me[23mr[23my[23m-[23mr[23mu[23mn[23ms[23m [23m5[?1l>[?2004l
+]2;python3 "$ENGINE/scripts/measure_pilot.py" --binary "$BIN" --config  --output\kpython3\PASS pilot measurement: /var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/measurement.json
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3mjq . "$LAB_DIR/measurement.json"[23m
+[K
+[3m"$BIN" --json knowledge status | jq[23m[KMM[11D[23mj[23mq[23m [23m.[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mm[23me[23ma[23ms[23mu[23mr[23me[23mm[23me[23mn[23mt[23m.[23mj[23ms[23mo[23mn[23m"[2B[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mk[23mn[23mo[23mw[23ml[23me[23md[23mg[23me[23m [23ms[23mt[23ma[23mt[23mu[23ms[23m [23m|[23m [23mj[23mq[?1l>[?2004l
+]2;jq . "$LAB_DIR/measurement.json"; "$BIN" --json knowledge status | jq\kjq\[1;39m{
+  [0m[1;34m"agentTaskComparison"[0m[1;39m: [0m[0;32m"not_measured"[0m[1;39m,
+  [0m[1;34m"extractionCoverage"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"byEntityType"[0m[1;39m: [0m[1;39m{
+      [0m[1;34m"config-reference"[0m[1;39m: [0m[0;39m25[0m[1;39m,
+      [0m[1;34m"go-call"[0m[1;39m: [0m[0;39m10146[0m[1;39m,
+      [0m[1;34m"go-diagnostic"[0m[1;39m: [0m[0;39m767[0m[1;39m,
+      [0m[1;34m"go-function"[0m[1;39m: [0m[0;39m2098[0m[1;39m,
+      [0m[1;34m"go-interface"[0m[1;39m: [0m[0;39m64[0m[1;39m,
+      [0m[1;34m"go-package"[0m[1;39m: [0m[0;39m405[0m[1;39m,
+      [0m[1;34m"go-type"[0m[1;39m: [0m[0;39m994[0m[1;39m,
+      [0m[1;34m"http-outbound"[0m[1;39m: [0m[0;39m36[0m[1;39m,
+      [0m[1;34m"http-route"[0m[1;39m: [0m[0;39m56[0m[1;39m,
+      [0m[1;34m"redis-operation"[0m[1;39m: [0m[0;39m57[0m[1;39m,
+      [0m[1;34m"sql-operation"[0m[1;39m: [0m[0;39m30[0m[1;39m
+    [1;39m}[0m[1;39m,
+    [0m[1;34m"byQuality"[0m[1;39m: [0m[1;39m{
+      [0m[1;34m"known"[0m[1;39m: [0m[0;39m5185[0m[1;39m,
+      [0m[1;34m"partial"[0m[1;39m: [0m[0;39m9493[0m[1;39m
+    [1;39m}[0m[1;39m
+  [1;39m}[0m[1;39m,
+  [0m[1;34m"firstIngest"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"analyzedRepositories"[0m[1;39m: [0m[1;39m[
+      [0;32m"orch-lending-disbursement"[0m[1;39m,
+      [0;32m"proc-lending-account"[0m[1;39m,
+      [0;32m"consumer-account-statistic"[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"elapsedMs"[0m[1;39m: [0m[0;39m5825.891[0m[1;39m,
+    [0m[1;34m"observationCount"[0m[1;39m: [0m[0;39m14678[0m[1;39m,
+    [0m[1;34m"resolutionCount"[0m[1;39m: [0m[0;39m10269[0m[1;39m,
+    [0m[1;34m"reusedRepositories"[0m[1;39m: [0m[1;39m[][0m[1;39m
+  [1;39m}[0m[1;39m,
+  [0m[1;34m"freshness"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"analyzerFreshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+    [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m,
+    [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+    [0m[1;34m"manifestFreshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+    [0m[1;34m"mappingFreshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+    [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+    [0m[1;34m"repositories"[0m[1;39m: [0m[1;39m[
+      [1;39m{
+        [0m[1;34m"activeRevision"[0m[1;39m: [0m[0;32m"d8a1f2ee282c331e3f41087d44345a34cdd0115b"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"desiredRevision"[0m[1;39m: [0m[0;32m"d8a1f2ee282c331e3f41087d44345a34cdd0115b"[0m[1;39m,
+        [0m[1;34m"freshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+        [0m[1;34m"remoteNotChecked"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"orch-lending-disbursement"[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"activeRevision"[0m[1;39m: [0m[0;32m"7e9ffe8245cc38b908193609cfd2427b15bb0fec"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"desiredRevision"[0m[1;39m: [0m[0;32m"7e9ffe8245cc38b908193609cfd2427b15bb0fec"[0m[1;39m,
+        [0m[1;34m"freshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+        [0m[1;34m"remoteNotChecked"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"activeRevision"[0m[1;39m: [0m[0;32m"c550a166a47690948cfab8d039b45dd964b82d7d"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"desiredRevision"[0m[1;39m: [0m[0;32m"c550a166a47690948cfab8d039b45dd964b82d7d"[0m[1;39m,
+        [0m[1;34m"freshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+        [0m[1;34m"remoteNotChecked"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"consumer-account-statistic"[0m[1;39m
+      [1;39m}[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"runtimeFreshness"[0m[1;39m: [0m[0;32m"not_checked"[0m[1;39m,
+    [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+    [0m[1;34m"semanticFreshness"[0m[1;39m: [0m[0;32m"not_indexed"[0m[1;39m,
+    [0m[1;34m"staleMappings"[0m[1;39m: [0m[1;39m[][0m[1;39m
+  [1;39m}[0m[1;39m,
+  [0m[1;34m"incrementalIngest"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"analyzedRepositories"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+    [0m[1;34m"elapsedMs"[0m[1;39m: [0m[0;39m333.901[0m[1;39m,
+    [0m[1;34m"reusedRepositories"[0m[1;39m: [0m[1;39m[
+      [0;32m"orch-lending-disbursement"[0m[1;39m,
+      [0;32m"proc-lending-account"[0m[1;39m,
+      [0;32m"consumer-account-statistic"[0m[1;39m
+    [1;39m][0m[1;39m
+  [1;39m}[0m[1;39m,
+  [0m[1;34m"knowledgeDatabaseBytes"[0m[1;39m: [0m[0;39m35762176[0m[1;39m,
+  [0m[1;34m"knowledgeWALBytes"[0m[1;39m: [0m[0;39m0[0m[1;39m,
+  [0m[1;34m"measurementKind"[0m[1;39m: [0m[0;32m"fresh-initial"[0m[1;39m,
+  [0m[1;34m"pendingEvidenceByKind"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"mapping"[0m[1;39m: [0m[0;39m10[0m[1;39m
+  [1;39m}[0m[1;39m,
+  [0m[1;34m"pendingEvidenceRequests"[0m[1;39m: [0m[0;39m10[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"query"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"latencyMs"[0m[1;39m: [0m[1;39m{
+      [0m[1;34m"max"[0m[1;39m: [0m[0;39m92.993[0m[1;39m,
+      [0m[1;34m"median"[0m[1;39m: [0m[0;39m85.667[0m[1;39m,
+      [0m[1;34m"min"[0m[1;39m: [0m[0;39m83.715[0m[1;39m
+    [1;39m}[0m[1;39m,
+    [0m[1;34m"resultCount"[0m[1;39m: [0m[0;39m2[0m[1;39m,
+    [0m[1;34m"runs"[0m[1;39m: [0m[0;39m5[0m[1;39m,
+    [0m[1;34m"text"[0m[1;39m: [0m[0;32m"failed to get sub account statistics summary"[0m[1;39m
+  [1;39m}[0m[1;39m,
+  [0m[1;34m"resolutionCoverage"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"byStatus"[0m[1;39m: [0m[1;39m{
+      [0m[1;34m"resolved"[0m[1;39m: [0m[0;39m518[0m[1;39m,
+      [0m[1;34m"unresolved"[0m[1;39m: [0m[0;39m9751[0m[1;39m
+    [1;39m}[0m[1;39m
+  [1;39m}[0m[1;39m,
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"sourceRevisions"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"consumer-account-statistic"[0m[1;39m: [0m[0;32m"c550a166a47690948cfab8d039b45dd964b82d7d"[0m[1;39m,
+    [0m[1;34m"orch-lending-disbursement"[0m[1;39m: [0m[0;32m"d8a1f2ee282c331e3f41087d44345a34cdd0115b"[0m[1;39m,
+    [0m[1;34m"proc-lending-account"[0m[1;39m: [0m[0;32m"7e9ffe8245cc38b908193609cfd2427b15bb0fec"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"knowledge.status"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+    [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+    [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+    [0m[1;34m"repositories"[0m[1;39m: [0m[1;39m[
+      [1;39m{
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"orch-lending-disbursement"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"desiredRevision"[0m[1;39m: [0m[0;32m"d8a1f2ee282c331e3f41087d44345a34cdd0115b"[0m[1;39m,
+        [0m[1;34m"activeRevision"[0m[1;39m: [0m[0;32m"d8a1f2ee282c331e3f41087d44345a34cdd0115b"[0m[1;39m,
+        [0m[1;34m"freshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+        [0m[1;34m"remoteNotChecked"[0m[1;39m: [0m[0;39mtrue[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"desiredRevision"[0m[1;39m: [0m[0;32m"7e9ffe8245cc38b908193609cfd2427b15bb0fec"[0m[1;39m,
+        [0m[1;34m"activeRevision"[0m[1;39m: [0m[0;32m"7e9ffe8245cc38b908193609cfd2427b15bb0fec"[0m[1;39m,
+        [0m[1;34m"freshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+        [0m[1;34m"remoteNotChecked"[0m[1;39m: [0m[0;39mtrue[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"consumer-account-statistic"[0m[1;39m,
+        [0m[1;34m"desiredRef"[0m[1;39m: [0m[0;32m"develop2"[0m[1;39m,
+        [0m[1;34m"desiredRevision"[0m[1;39m: [0m[0;32m"c550a166a47690948cfab8d039b45dd964b82d7d"[0m[1;39m,
+        [0m[1;34m"activeRevision"[0m[1;39m: [0m[0;32m"c550a166a47690948cfab8d039b45dd964b82d7d"[0m[1;39m,
+        [0m[1;34m"freshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+        [0m[1;34m"remoteNotChecked"[0m[1;39m: [0m[0;39mtrue[0m[1;39m
+      [1;39m}[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"manifestFreshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+    [0m[1;34m"mappingFreshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+    [0m[1;34m"semanticFreshness"[0m[1;39m: [0m[0;32m"not_indexed"[0m[1;39m,
+    [0m[1;34m"analyzerFreshness"[0m[1;39m: [0m[0;32m"current"[0m[1;39m,
+    [0m[1;34m"runtimeFreshness"[0m[1;39m: [0m[0;32m"not_checked"[0m[1;39m,
+    [0m[1;34m"staleMappings"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+    [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3m"$BIN" --json mapping preview \[23m
+[3m  "$LAB_DIR/project/mappings/sit2-proc-account-service.yaml" | jq[23m[KM[41D[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mm[23ma[23mp[23mp[23mi[23mn[23mg[23m [23mp[23mr[23me[23mv[23mi[23me[23mw[23m [23m\[1B[23m [23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mp[23mr[23mo[23mj[23me[23mc[23mt[23m/[23mm[23ma[23mp[23mp[23mi[23mn[23mg[23ms[23m/[23ms[23mi[23mt[23m2[23m-[23mp[23mr[23mo[23mc[23m-[23ma[23mc[23mc[23mo[23mu[23mn[23mt[23m-[23ms[23me[23mr[23mv[23mi[23mc[23me[23m.[23my[23ma[23mm[23ml[23m"[23m [23m|[23m [23mj[23mq[?1l>[?2004l
+]2;"$BIN" --json mapping preview  | jq\k"$BIN"\[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"mapping.preview"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"activeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+    [0m[1;34m"affected"[0m[1;39m: [0m[1;39m[
+      [1;39m{
+        [0m[1;34m"current"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-3056a0291a55d239"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-09f30218aaaa7ff8"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-73c5e34642fdb82b"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-73c5e34642fdb82b"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"observationId"[0m[1;39m: [0m[0;32m"obs-09f30218aaaa7ff8"[0m[1;39m,
+        [0m[1;34m"projected"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-3056a0291a55d239"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-09f30218aaaa7ff8"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-73c5e34642fdb82b"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-73c5e34642fdb82b"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"current"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-de6de8b2ec189bbf"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-0c917a95ba10a5c2"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-96d21ae58c9d639a"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-96d21ae58c9d639a"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"observationId"[0m[1;39m: [0m[0;32m"obs-0c917a95ba10a5c2"[0m[1;39m,
+        [0m[1;34m"projected"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-de6de8b2ec189bbf"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-0c917a95ba10a5c2"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-96d21ae58c9d639a"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-96d21ae58c9d639a"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"current"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-a224ecd02b61f1a1"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-39e476c448450eac"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-9ad881ffdd11848c"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-9ad881ffdd11848c"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"observationId"[0m[1;39m: [0m[0;32m"obs-39e476c448450eac"[0m[1;39m,
+        [0m[1;34m"projected"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-a224ecd02b61f1a1"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-39e476c448450eac"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-9ad881ffdd11848c"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-9ad881ffdd11848c"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"current"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-c2399de081a34eea"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-420339e0e6a0e54a"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-c867bcff52682054"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-c867bcff52682054"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"observationId"[0m[1;39m: [0m[0;32m"obs-420339e0e6a0e54a"[0m[1;39m,
+        [0m[1;34m"projected"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-c2399de081a34eea"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-420339e0e6a0e54a"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-c867bcff52682054"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-c867bcff52682054"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"current"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-45abba51b5ab4859"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-6244c2a704a72e20"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-8a5911cba36ae009"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-8a5911cba36ae009"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"observationId"[0m[1;39m: [0m[0;32m"obs-6244c2a704a72e20"[0m[1;39m,
+        [0m[1;34m"projected"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-45abba51b5ab4859"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-6244c2a704a72e20"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-8a5911cba36ae009"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-8a5911cba36ae009"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"current"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-d3c1eb9efd97c325"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-8efc342d85a3e31a"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-3421485b70c21d5e"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-3421485b70c21d5e"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"observationId"[0m[1;39m: [0m[0;32m"obs-8efc342d85a3e31a"[0m[1;39m,
+        [0m[1;34m"projected"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-d3c1eb9efd97c325"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-8efc342d85a3e31a"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-3421485b70c21d5e"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-3421485b70c21d5e"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"current"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-c2214ea1d2ce38f3"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-9cce1f5e3cc4d2bb"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-b29cc42fe736dd5e"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-b29cc42fe736dd5e"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"observationId"[0m[1;39m: [0m[0;32m"obs-9cce1f5e3cc4d2bb"[0m[1;39m,
+        [0m[1;34m"projected"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-c2214ea1d2ce38f3"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-9cce1f5e3cc4d2bb"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-b29cc42fe736dd5e"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-b29cc42fe736dd5e"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"current"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-d69839d0d580ab15"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-f398c79aa3e157a8"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-377c5f370e041c31"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-377c5f370e041c31"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"observationId"[0m[1;39m: [0m[0;32m"obs-f398c79aa3e157a8"[0m[1;39m,
+        [0m[1;34m"projected"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+          [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-d69839d0d580ab15"[0m[1;39m,
+          [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+          [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+          [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-f398c79aa3e157a8"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+            [0;32m"obs-377c5f370e041c31"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-377c5f370e041c31"[0m[1;39m,
+          [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+          [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+            [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+            [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+            [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+          [1;39m][0m[1;39m,
+          [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+          [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+          [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+          [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+        [1;39m}[0m[1;39m
+      [1;39m}[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"affectedCount"[0m[1;39m: [0m[0;39m8[0m[1;39m,
+    [0m[1;34m"applicableEnvironment"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+    [0m[1;34m"authoritativePath"[0m[1;39m: [0m[0;32m"/private/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/project/mappings/sit2-proc-account-service.yaml"[0m[1;39m,
+    [0m[1;34m"current"[0m[1;39m: [0m[1;39m{
+      [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+      [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-3056a0291a55d239"[0m[1;39m,
+      [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+      [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+      [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+        [0;32m"obs-09f30218aaaa7ff8"[0m[1;39m
+      [1;39m][0m[1;39m,
+      [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+      [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+        [0;32m"obs-73c5e34642fdb82b"[0m[1;39m
+      [1;39m][0m[1;39m,
+      [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-73c5e34642fdb82b"[0m[1;39m,
+      [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+      [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+        [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+        [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+        [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+        [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+      [1;39m][0m[1;39m,
+      [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+      [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+      [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+      [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+    [1;39m}[0m[1;39m,
+    [0m[1;34m"mappingId"[0m[1;39m: [0m[0;32m"bind-8d47cfb0c6d8e8a2"[0m[1;39m,
+    [0m[1;34m"projected"[0m[1;39m: [0m[1;39m{
+      [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+      [0m[1;34m"id"[0m[1;39m: [0m[0;32m"res-3056a0291a55d239"[0m[1;39m,
+      [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+      [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+      [0m[1;34m"observationIds"[0m[1;39m: [0m[1;39m[
+        [0;32m"obs-09f30218aaaa7ff8"[0m[1;39m
+      [1;39m][0m[1;39m,
+      [0m[1;34m"status"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+      [0m[1;34m"candidateIds"[0m[1;39m: [0m[1;39m[
+        [0;32m"obs-73c5e34642fdb82b"[0m[1;39m
+      [1;39m][0m[1;39m,
+      [0m[1;34m"targetId"[0m[1;39m: [0m[0;32m"obs-73c5e34642fdb82b"[0m[1;39m,
+      [0m[1;34m"environment"[0m[1;39m: [0m[0;32m"sit2"[0m[1;39m,
+      [0m[1;34m"evidenceRefs"[0m[1;39m: [0m[1;39m[
+        [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go:43"[0m[1;39m,
+        [0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:config/config.go:23"[0m[1;39m,
+        [0;32m"kustomize:orch-lending-disbursement@81b717d2bf422a3ea680945cbb304164e03d6b72:overlays/sit2/configs/config.env#PROC_LENDING_ACCOUNT_BASE_URL"[0m[1;39m,
+        [0;32m"kustomize:proc-lending-account@a4303dfb9eaee71fa3baefaf3a4463b73e7e9007:base/resources/service.yaml#metadata.name"[0m[1;39m
+      [1;39m][0m[1;39m,
+      [0m[1;34m"reason"[0m[1;39m: [0m[0;32m"accepted mapping and exact method/path match"[0m[1;39m,
+      [0m[1;34m"serviceStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m,
+      [0m[1;34m"serviceTargetId"[0m[1;39m: [0m[0;32m"proc-lending-account"[0m[1;39m,
+      [0m[1;34m"endpointStatus"[0m[1;39m: [0m[0;32m"resolved"[0m[1;39m
+    [1;39m}[0m[1;39m,
+    [0m[1;34m"requiresAcceptedSubmission"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+    [0m[1;34m"wouldChange"[0m[1;39m: [0m[0;39mfalse[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3m"$BIN" --json query search \[23m
+[3m  'failed to get sub account statistics summary' \[23m[K
+[3m  --limit 20 | jq[23m[KMM[7C[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mq[23mu[23me[23mr[23my[23m [23ms[23me[23ma[23mr[23mc[23mh[23m [23m\[1B[23m [23m [23m'[23mf[23ma[23mi[23ml[23me[23md[23m [23mt[23mo[23m [23mg[23me[23mt[23m [23ms[23mu[23mb[23m [23ma[23mc[23mc[23mo[23mu[23mn[23mt[23m [23ms[23mt[23ma[23mt[23mi[23ms[23mt[23mi[23mc[23ms[23m [23ms[23mu[23mm[23mm[23ma[23mr[23my[23m'[23m [23m\[1B[23m [23m [23m-[23m-[23ml[23mi[23mm[23mi[23mt[23m [23m2[23m0[23m [23m|[23m [23mj[23mq[?1l>[?2004l
+]2;"$BIN" --json query search 'failed to get sub account statistics summary'  20\k"$BIN"\[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"query"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"knowledgeViewId"[0m[1;39m: [0m[0;32m"view-5cfdf4c6465a4a82"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[
+    [0;32m"FTS5 indexes active observations; unextracted source text is not searchable"[0m[1;39m
+  [1;39m][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"items"[0m[1;39m: [0m[1;39m[
+      [1;39m{
+        [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+        [0m[1;34m"id"[0m[1;39m: [0m[0;32m"obs-384c815bdc65d76c"[0m[1;39m,
+        [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"orch-lending-disbursement"[0m[1;39m,
+        [0m[1;34m"sourceRevision"[0m[1;39m: [0m[0;32m"d8a1f2ee282c331e3f41087d44345a34cdd0115b"[0m[1;39m,
+        [0m[1;34m"analyzer"[0m[1;39m: [0m[0;32m"source-knowledge-v8"[0m[1;39m,
+        [0m[1;34m"entityType"[0m[1;39m: [0m[0;32m"go-diagnostic"[0m[1;39m,
+        [0m[1;34m"logicalId"[0m[1;39m: [0m[0;32m"ent-f3f2d120950a3719"[0m[1;39m,
+        [0m[1;34m"attributes"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"call"[0m[1;39m: [0m[0;32m"errx.Wrap"[0m[1;39m,
+          [0m[1;34m"diagnosticKind"[0m[1;39m: [0m[0;32m"error"[0m[1;39m,
+          [0m[1;34m"messageKnown"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+          [0m[1;34m"messageTemplate"[0m[1;39m: [0m[0;32m"failed to get sub account statistics summary"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"provenance"[0m[1;39m: [0m[1;39m[
+          [1;39m{
+            [0m[1;34m"kind"[0m[1;39m: [0m[0;32m"source"[0m[1;39m,
+            [0m[1;34m"reference"[0m[1;39m: [0m[0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go"[0m[1;39m,
+            [0m[1;34m"line"[0m[1;39m: [0m[0;39m221[0m[1;39m
+          [1;39m}[0m[1;39m
+        [1;39m][0m[1;39m,
+        [0m[1;34m"quality"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m
+      [1;39m}[0m[1;39m,
+      [1;39m{
+        [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+        [0m[1;34m"id"[0m[1;39m: [0m[0;32m"obs-a8998de367aa8eca"[0m[1;39m,
+        [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+        [0m[1;34m"repositoryId"[0m[1;39m: [0m[0;32m"orch-lending-disbursement"[0m[1;39m,
+        [0m[1;34m"sourceRevision"[0m[1;39m: [0m[0;32m"d8a1f2ee282c331e3f41087d44345a34cdd0115b"[0m[1;39m,
+        [0m[1;34m"analyzer"[0m[1;39m: [0m[0;32m"source-knowledge-v8"[0m[1;39m,
+        [0m[1;34m"entityType"[0m[1;39m: [0m[0;32m"go-diagnostic"[0m[1;39m,
+        [0m[1;34m"logicalId"[0m[1;39m: [0m[0;32m"ent-f81e3aa2133b2104"[0m[1;39m,
+        [0m[1;34m"attributes"[0m[1;39m: [0m[1;39m{
+          [0m[1;34m"call"[0m[1;39m: [0m[0;32m"errx.New"[0m[1;39m,
+          [0m[1;34m"diagnosticKind"[0m[1;39m: [0m[0;32m"error"[0m[1;39m,
+          [0m[1;34m"messageKnown"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+          [0m[1;34m"messageTemplate"[0m[1;39m: [0m[0;32m"failed to get sub account statistics summary"[0m[1;39m
+        [1;39m}[0m[1;39m,
+        [0m[1;34m"provenance"[0m[1;39m: [0m[1;39m[
+          [1;39m{
+            [0m[1;34m"kind"[0m[1;39m: [0m[0;32m"source"[0m[1;39m,
+            [0m[1;34m"reference"[0m[1;39m: [0m[0;32m"orch-lending-disbursement@d8a1f2ee282c331e3f41087d44345a34cdd0115b:adapter/proc_lending_account/adapter.go"[0m[1;39m,
+            [0m[1;34m"line"[0m[1;39m: [0m[0;39m233[0m[1;39m
+          [1;39m}[0m[1;39m
+        [1;39m][0m[1;39m,
+        [0m[1;34m"quality"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m
+      [1;39m}[0m[1;39m
+    [1;39m][0m[1;39m,
+    [0m[1;34m"kind"[0m[1;39m: [0m[0;32m"search"[0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3mpython3 -m venv "$LAB_DIR/venv"[23m
+[K
+[3m"$LAB_DIR/venv/bin/python" -m pip install \[23m[K
+[3m  -r "$ENGINE/requirements-spec.txt"[23m[K
+[K
+[3m"$LAB_DIR/venv/bin/python" \[23m[K
+[3m  "$ENGINE/scripts/acceptance_phase09.py"[23m[K[6A[17D[23mp[23my[23mt[23mh[23mo[23mn[23m3[23m [23m-[23mm[23m [23mv[23me[23mn[23mv[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mv[23me[23mn[23mv[23m"[2B[23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mv[23me[23mn[23mv[23m/[23mb[23mi[23mn[23m/[23mp[23my[23mt[23mh[23mo[23mn[23m"[23m [23m-[23mm[23m [23mp[23mi[23mp[23m [23mi[23mn[23ms[23mt[23ma[23ml[23ml[23m [23m\[1B[23m [23m [23m-[23mr[23m [23m"[23m$[23mE[23mN[23mG[23mI[23mN[23mE[23m/[23mr[23me[23mq[23mu[23mi[23mr[23me[23mm[23me[23mn[23mt[23ms[23m-[23ms[23mp[23me[23mc[23m.[23mt[23mx[23mt[23m"[2B[23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mv[23me[23mn[23mv[23m/[23mb[23mi[23mn[23m/[23mp[23my[23mt[23mh[23mo[23mn[23m"[23m [23m\[1B[23m [23m [23m"[23m$[23mE[23mN[23mG[23mI[23mN[23mE[23m/[23ms[23mc[23mr[23mi[23mp[23mt[23ms[23m/[23ma[23mc[23mc[23me[23mp[23mt[23ma[23mn[23mc[23me[23m_[23mp[23mh[23ma[23ms[23me[23m0[23m9[23m.[23mp[23my[23m"[?1l>[?2004l
+]2;python3 -m venv "$LAB_DIR/venv"; "$LAB_DIR/venv/bin/python" -m pip install -r\kpython3\Collecting jsonschema==4.26.0 (from -r /Users/AR697079/Documents/_p/lattice/requirements-spec.txt (line 1))
+  Using cached jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting PyYAML==6.0.4 (from -r /Users/AR697079/Documents/_p/lattice/requirements-spec.txt (line 2))
+  Using cached pyyaml-6.0.4-cp314-cp314-macosx_11_0_arm64.whl.metadata (2.3 kB)
+Collecting attrs>=22.2.0 (from jsonschema==4.26.0->-r /Users/AR697079/Documents/_p/lattice/requirements-spec.txt (line 1))
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0->-r /Users/AR697079/Documents/_p/lattice/requirements-spec.txt (line 1))
+  Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema==4.26.0->-r /Users/AR697079/Documents/_p/lattice/requirements-spec.txt (line 1))
+  Using cached referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0->-r /Users/AR697079/Documents/_p/lattice/requirements-spec.txt (line 1))
+  Using cached rpds_py-2026.9.1-cp314-cp314-macosx_11_0_arm64.whl.metadata (4.1 kB)
+Using cached jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Using cached pyyaml-6.0.4-cp314-cp314-macosx_11_0_arm64.whl (181 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+Using cached rpds_py-2026.9.1-cp314-cp314-macosx_11_0_arm64.whl (341 kB)
+Installing collected packages: rpds-py, PyYAML, attrs, referencing, jsonschema-specifications, jsonschema
+[?25l[2K   [38;2;249;38;114m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m[38;5;237m╺[0m[38;5;237m━━━━━━[0m [32m5/6[0m [jsonschema][2K   [38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m6/6[0m [jsonschema]
+[?25h[1A[2KSuccessfully installed PyYAML-6.0.4 attrs-26.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 referencing-0.37.0 rpds-py-2026.9.1
+
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m A new release of pip is available: [0m[31;49m26.1.2[0m[39;49m -> [0m[32;49m26.3.1[0m
+[1m[[0m[34;49mnotice[0m[1;39;49m][0m[39;49m To update, run: [0m[32;49m/private/var/folders/13/b70_lwj94dlcppz7049jppy00000gp/T/tmp.RJo3aaqgJZ/venv/bin/python -m pip install --upgrade pip[0m
+PASS Phase 09 report slice: 23 contract-validated CLI invocations; pinned SQL/Python/Glue, partial lineage, shared impact, evidence requests, reuse and revision change
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3mpython3 "$ENGINE/scripts/release_check.py" \[23m
+[3m  --binary "$BIN" \[23m[K
+[3m  --config "$LATTICE_CONFIG" \[23m[K
+[3m  --project-id dlp \[23m[K
+[3m  --measurement "$LAB_DIR/measurement.json" \[23m[K
+[3m  --require-binding-id bind-8d47cfb0c6d8e8a2 \[23m[K
+[3m  --min-resolved-operations 8[23m[K[6A[23mp[23my[23mt[23mh[23mo[23mn[23m3[23m [23m"[23m$[23mE[23mN[23mG[23mI[23mN[23mE[23m/[23ms[23mc[23mr[23mi[23mp[23mt[23ms[23m/[23mr[23me[23ml[23me[23ma[23ms[23me[23m_[23mc[23mh[23me[23mc[23mk[23m.[23mp[23my[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mb[23mi[23mn[23ma[23mr[23my[23m [23m"[23m$[23mB[23mI[23mN[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mc[23mo[23mn[23mf[23mi[23mg[23m [23m"[23m$[23mL[23mA[23mT[23mT[23mI[23mC[23mE[23m_[23mC[23mO[23mN[23mF[23mI[23mG[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mp[23mr[23mo[23mj[23me[23mc[23mt[23m-[23mi[23md[23m [23md[23ml[23mp[23m [23m\[1B[23m [23m [23m-[23m-[23mm[23me[23ma[23ms[23mu[23mr[23me[23mm[23me[23mn[23mt[23m [23m"[23m$[23mL[23mA[23mB[23m_[23mD[23mI[23mR[23m/[23mm[23me[23ma[23ms[23mu[23mr[23me[23mm[23me[23mn[23mt[23m.[23mj[23ms[23mo[23mn[23m"[23m [23m\[1B[23m [23m [23m-[23m-[23mr[23me[23mq[23mu[23mi[23mr[23me[23m-[23mb[23mi[23mn[23md[23mi[23mn[23mg[23m-[23mi[23md[23m [23mb[23mi[23mn[23md[23m-[23m8[23md[23m4[23m7[23mc[23mf[23mb[23m0[23mc[23m6[23md[23m8[23me[23m8[23ma[23m2[23m [23m\[1B[23m [23m [23m-[23m-[23mm[23mi[23mn[23m-[23mr[23me[23ms[23mo[23ml[23mv[23me[23md[23m-[23mo[23mp[23me[23mr[23ma[23mt[23mi[23mo[23mn[23ms[23m [23m8[?1l>[?2004l
+]2;python3 "$ENGINE/scripts/release_check.py" --binary "$BIN" --config   dlp    \kpython3\{
+  "analyzerVersion": "source-knowledge-v8",
+  "blockers": [],
+  "boundaries": {
+    "coreEngine": "candidate",
+    "fullDlpPlatform": "not_verified",
+    "projectPilot": "candidate",
+    "realRegulatoryReports": "not_verified",
+    "runtimeProviders": "not_verified"
+  },
+  "candidateReadyForGateF": true,
+  "engineVersion": "v1.0.0-rc.1",
+  "knowledgeViewId": "view-5cfdf4c6465a4a82",
+  "projectId": "dlp",
+  "releasePending": [
+    "Gate F owner acceptance",
+    "owner-approved representative performance thresholds",
+    "full-platform/runtime/report readiness is outside this pilot"
+  ],
+  "releaseReady": false,
+  "resolvedOperations": 8,
+  "schemaVersion": 1
+}
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004h[3m"$BIN" --json tool list | jq[23m[28D[23m"[23m$[23mB[23mI[23mN[23m"[23m [23m-[23m-[23mj[23ms[23mo[23mn[23m [23mt[23mo[23mo[23ml[23m [23ml[23mi[23ms[23mt[23m [23m|[23m [23mj[23mq[?1l>[?2004l
+]2;"$BIN" --json tool list | jq\k"$BIN"\[1;39m{
+  [0m[1;34m"schemaVersion"[0m[1;39m: [0m[0;39m1[0m[1;39m,
+  [0m[1;34m"operation"[0m[1;39m: [0m[0;32m"tool.list"[0m[1;39m,
+  [0m[1;34m"ok"[0m[1;39m: [0m[0;39mtrue[0m[1;39m,
+  [0m[1;34m"projectId"[0m[1;39m: [0m[0;32m"dlp"[0m[1;39m,
+  [0m[1;34m"coverage"[0m[1;39m: [0m[0;32m"partial"[0m[1;39m,
+  [0m[1;34m"unknowns"[0m[1;39m: [0m[1;39m[][0m[1;39m,
+  [0m[1;34m"truncated"[0m[1;39m: [0m[0;39mfalse[0m[1;39m,
+  [0m[1;34m"data"[0m[1;39m: [0m[1;39m{
+    [0m[1;34m"tools"[0m[1;39m: [0m[1;39m[][0m[1;39m
+  [1;39m}[0m[1;39m
+[1;39m}[0m
+[1m[3m%[23m[1m[0m                                                                                                                                                            ]2;AR697079@IF8030697079N1:~/Documents/_p/lattice\k..ts/_p/lattice\]7;file://IF8030697079N1.local/Users/AR697079/Documents/_p/lattice\[0m[23m[24m[J[01;32m➜  [36mlattice[00m [01;34mgit:([31mmain[34m) [33m✗[00m [K[?1h=[?2004heexit[?1l>[?2004l
+]2;exit\kexit\
+Script done on Sat Dec 12 09:58:51 2026
