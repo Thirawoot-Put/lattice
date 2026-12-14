@@ -1,10 +1,72 @@
 #!/usr/bin/env python3
 """Inspect one candidate binary and isolated project view for Gate F preparation."""
 import argparse
+import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def check_benchmark(path, binary, version, project_id, source_revisions, binding_id, workload_path):
+    """Recompute approved Local V1 thresholds from every raw sample."""
+    try:
+        report = json.loads(path.read_text())
+        workload = json.loads(workload_path.read_text())
+        if report["schemaVersion"] != 1 or report["status"] != "pass" or report["failures"] or report["functionalFailures"] != 0:
+            return False, "benchmark reports a functional or threshold failure"
+        if report["projectId"] != project_id or report["environment"] != workload["environment"] or report["bindingId"] != binding_id:
+            return False, "benchmark project, environment or binding identity differs"
+        if report["sourceRevisions"] != source_revisions or report["sourceRevisions"] != workload["sourceRevisions"]:
+            return False, "benchmark source revisions differ"
+        if report["binarySha256"] != sha256(binary) or report["version"] != version or version["vcsModified"]:
+            return False, "benchmark binary identity differs from this clean candidate"
+        if report["workloadSha256"] != sha256(workload_path):
+            return False, "benchmark search workload differs from approved file"
+        query_by_name = {item["name"]: item for item in workload["queries"]}
+        expected = {"cold": (5, 15000), "incremental": (20, 1000), "search": (30, 250)}
+        for kind, (count, limit) in expected.items():
+            samples = report["samples"][kind]
+            if len(samples) != count:
+                return False, f"benchmark {kind} sample count differs"
+            times = [sample["elapsedMs"] for sample in samples]
+            if any(not isinstance(value, (int, float)) or value < 0 for value in times):
+                return False, f"benchmark {kind} contains invalid timing"
+            nearest_rank = sorted(times)[math.ceil(0.95 * count) - 1]
+            summary = report[f"{kind}Summary"]
+            if summary["count"] != count or summary["thresholdMs"] != limit or summary["nearestRankP95Ms"] != nearest_rank or summary["pass"] != (nearest_rank <= limit):
+                return False, f"benchmark {kind} summary differs from raw samples"
+            if nearest_rank > limit:
+                return False, f"benchmark {kind} p95 exceeds approved threshold"
+        expected_repos = set(source_revisions)
+        for sample in report["samples"]["cold"]:
+            if set(sample["analyzedRepositories"]) != expected_repos or sample["reusedRepositories"] or sample["resolvedOperations"] != 8:
+                return False, "cold sample failed source analysis or 8/8 binding"
+        for sample in report["samples"]["incremental"]:
+            if sample["analyzedRepositories"] or set(sample["reusedRepositories"]) != expected_repos or sample["resolvedOperations"] != 8:
+                return False, "incremental sample failed 3/3 reuse or 8/8 binding"
+        query_counts = {name: 0 for name in query_by_name}
+        for sample in report["samples"]["search"]:
+            query = query_by_name[sample["query"]]
+            query_counts[query["name"]] += 1
+            if len(sample["resultIds"]) != query["expectedCount"]:
+                return False, "search sample result count changed"
+            if "expectedItems" in query and set(sample["resultIds"]) != {item["id"] for item in query["expectedItems"]}:
+                return False, "search sample result IDs changed"
+        if set(query_counts.values()) != {10}:
+            return False, "search query mix differs from approved workload"
+        return True, None
+    except (OSError, KeyError, TypeError, ValueError, IndexError) as exc:
+        return False, f"invalid benchmark evidence: {exc}"
 
 
 def main():
@@ -12,12 +74,15 @@ def main():
     parser.add_argument("--binary", type=Path, required=True)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--project-id", required=True)
-    parser.add_argument("--measurement", type=Path, required=True)
+    parser.add_argument("--measurement", type=Path)
+    parser.add_argument("--benchmark", type=Path)
     parser.add_argument("--require-binding-id")
     parser.add_argument("--min-resolved-operations", type=int, default=0)
     args = parser.parse_args()
     if args.min_resolved_operations < 0 or (args.min_resolved_operations and not args.require_binding_id):
         parser.error("--min-resolved-operations requires --require-binding-id and a nonnegative count")
+    if not args.measurement and not args.benchmark:
+        parser.error("--measurement or --benchmark is required")
     env = {**os.environ, "LATTICE_CONFIG": str(args.config.resolve())}
 
     def call(*parts):
@@ -34,7 +99,7 @@ def main():
     inspect = call("project", "inspect")
     status = call("knowledge", "status")
     doctor = call("doctor")
-    measurement = json.loads(args.measurement.read_text())
+    measurement = json.loads((args.measurement or args.benchmark).read_text())
     blockers = []
     if version["engineVersion"] == "dev":
         blockers.append("candidate binary has no release version stamp")
@@ -70,6 +135,11 @@ def main():
             resolved_operations = sum(item["current"]["status"] == "resolved" for item in preview["affected"])
             if resolved_operations < args.min_resolved_operations:
                 blockers.append("required binding has fewer resolved operations than the pilot baseline")
+    performance_ready = False
+    if args.benchmark:
+        performance_ready, reason = check_benchmark(args.benchmark, args.binary.resolve(), version, args.project_id, measurement["sourceRevisions"], args.require_binding_id, root / "docs/release/pilot-search-workload.json")
+        if not performance_ready:
+            blockers.append(reason)
     report = {
         "schemaVersion": 1,
         "candidateReadyForGateF": len(blockers) == 0,
@@ -79,8 +149,9 @@ def main():
         "engineVersion": version["engineVersion"],
         "analyzerVersion": version["analyzerVersion"],
         "resolvedOperations": resolved_operations,
+        "performanceReady": performance_ready,
         "blockers": blockers,
-        "releasePending": ["Gate F owner acceptance", "owner-approved representative performance thresholds", "full-platform/runtime/report readiness is outside this pilot"],
+        "releasePending": ["formal Gate F owner approval", "release publication approval", "full-platform/runtime/report readiness is outside this pilot"] + ([] if performance_ready else ["approved Local V1 benchmark evidence"]),
         "boundaries": {"coreEngine": "candidate", "projectPilot": "candidate", "fullDlpPlatform": "not_verified", "runtimeProviders": "not_verified", "realRegulatoryReports": "not_verified"},
     }
     print(json.dumps(report, indent=2, sort_keys=True))

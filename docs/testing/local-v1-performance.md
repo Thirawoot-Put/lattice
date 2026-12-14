@@ -28,9 +28,16 @@ python3 "$ENGINE/scripts/benchmark_release.py" \
   --repository proc-lending-account=/Users/AR697079/Documents/dlp/ktb/procs/proc-lending-account \
   --repository consumer-account-statistic=/Users/AR697079/Documents/dlp/ktb/procs/consumer-account-statistic \
   --output "$LAB_DIR/benchmark.json"
+python3 "$ENGINE/scripts/release_check.py" \
+  --binary "$LAB_DIR/install/lattice" \
+  --config "$LAB_DIR/fixtures/cold-05/config.local.yaml" \
+  --project-id dlp \
+  --benchmark "$LAB_DIR/benchmark.json" \
+  --require-binding-id bind-8d47cfb0c6d8e8a2 \
+  --min-resolved-operations 8
 ```
 
-Expected identity: `vcsRevision` equals `$REV`, `vcsModified` is `false`, analyzer `source-knowledge-v8`, mapping schemas 1–3. The benchmark records 5 cold, 20 unchanged incremental and 30 search raw samples under `"$LAB_DIR/benchmark.json"`; it returns nonzero if any approved threshold or correctness check fails. Each cold sample has its own fixture under `"$LAB_DIR/fixtures"`. Nearest-rank cold p95 is the maximum of five observed samples and is not a robust population estimate. Preserve the JSON and fixture directory for review. Run the existing Go, FTS5, vet, validator and acceptance checks against `$REV` before formal Gate F consideration. Do not interpret database size, CPU or RAM as pass/fail targets.
+Expected identity: `vcsRevision` equals `$REV`, `vcsModified` is `false`, analyzer `source-knowledge-v8`, mapping schemas 1–3. The benchmark records 5 cold, 20 unchanged incremental and 30 search raw samples under `"$LAB_DIR/benchmark.json"`; it returns nonzero if any approved threshold or correctness check fails. Each cold sample has its own fixture under `"$LAB_DIR/fixtures"`. Nearest-rank cold p95 is the maximum of five observed samples and is not a robust population estimate. Preserve the JSON and fixture directory for review. The release check recomputes thresholds and correctness from all raw samples and should report `performanceReady: true`, `candidateReadyForGateF: true`, `releaseReady: false` until formal owner approval. Run the existing Go, FTS5, vet, validator and acceptance checks against `$REV` before formal Gate F consideration. Do not interpret database size, CPU or RAM as pass/fail targets.
 
 ## Permanent DLP upgrade and rollback — authorization required
 

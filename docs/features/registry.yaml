@@ -694,9 +694,11 @@ features:
   - scripts/install.sh
   - scripts/package.sh
   - scripts/release_check.py
+  - scripts/benchmark_release.py
   verificationRefs:
   - cmd/lattice/phase11_test.go
   - scripts/acceptance_phase11.py
+  - scripts/test_release_check.py
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md

@@ -157,6 +157,9 @@ def main():
     report = {
         "schemaVersion": 1,
         "status": "running",
+        "projectId": workload["projectId"],
+        "environment": workload["environment"],
+        "bindingId": workload["bindingId"],
         "workloadSha256": sha256(workload_path),
         "binarySha256": sha256(binary),
         "manifestSha256": sha256(template / "lattice.project.yaml"),
