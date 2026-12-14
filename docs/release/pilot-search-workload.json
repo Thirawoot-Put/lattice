@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "projectId": "dlp",
+  "environment": "sit2",
+  "bindingId": "bind-8d47cfb0c6d8e8a2",
+  "sourceRevisions": {
+    "orch-lending-disbursement": "d8a1f2ee282c331e3f41087d44345a34cdd0115b",
+    "proc-lending-account": "7e9ffe8245cc38b908193609cfd2427b15bb0fec",
+    "consumer-account-statistic": "c550a166a47690948cfab8d039b45dd964b82d7d"
+  },
+  "queries": [
+    {
+      "name": "diagnostic-exact",
+      "text": "failed to get sub account statistics summary",
+      "expectedCount": 2,
+      "expectedItems": [
+        {"id": "obs-384c815bdc65d76c", "entityType": "go-diagnostic"},
+        {"id": "obs-a8998de367aa8eca", "entityType": "go-diagnostic"}
+      ]
+    },
+    {
+      "name": "http-endpoint-exact",
+      "text": "/dcb/lending-internal/v1/proc-account/sub-account-statistics-summary",
+      "expectedCount": 2,
+      "expectedItems": [
+        {"id": "obs-9cce1f5e3cc4d2bb", "entityType": "http-outbound"},
+        {"id": "obs-b29cc42fe736dd5e", "entityType": "http-route"}
+      ]
+    },
+    {
+      "name": "config-reference",
+      "text": "PROC_LENDING_ACCOUNT_BASE_URL",
+      "expectedCount": 10,
+      "expectedEntityTypes": ["config-reference", "http-outbound"]
+    }
+  ]
+}

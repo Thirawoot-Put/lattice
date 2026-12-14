@@ -285,6 +285,8 @@ criteria:
   status: in_progress
   evidenceRefs:
   - docs/verification/phase11.md#automated-verification
+  - docs/verification/gate-f.md#owner-reported-functional-acceptance
+  - docs/release/approved-local-v1-gate.md
   preconditions: Candidate release revision and test evidence
   action: Run release gate
   expectedBehavior: Compatibility, benchmark and human evidence are checked

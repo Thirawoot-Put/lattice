@@ -671,7 +671,7 @@ features:
   contract: contracts/v1/response.schema.json
   slice: S7
   implementationEvidence: docs/verification/phase11.md#automated-verification
-  acceptanceEvidence: null
+  acceptanceEvidence: docs/verification/gate-f.md#owner-reported-functional-acceptance
   responsibility: Release and compatibility verification
   scope: Planned capability; actual implementation and runtime availability are tracked separately.
   dependencies:
@@ -701,7 +701,7 @@ features:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Candidate binary identity and install path work; Gate F human acceptance, representative release thresholds and final release packaging remain open.
+  - Gate F functional review passed 8/8 by owner report; Local V1 pilot thresholds are approved but unmeasured against a clean revision; formal Gate F approval and release packaging remain open.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available

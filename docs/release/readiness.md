@@ -1,6 +1,6 @@
 # Phase 11 V1 release readiness — Gate F candidate
 
-**Gate E: owner accepted. Gate F: open. Release approval: pending.** `scripts/release_check.py` inspects a version-stamped binary and one isolated project view, and reports `candidateReadyForGateF` separately from `releaseReady`. A passing candidate check does not approve publication. Feature F-015 and AC-015 remain `in_progress` until their full release gate, including human evidence and representative performance thresholds, is satisfied.
+**Gate E: owner accepted. Gate F: functional review 8/8, formal approval pending. Release approval: pending.** `scripts/release_check.py` inspects a version-stamped binary and one isolated project view, and reports `candidateReadyForGateF` separately from `releaseReady`. A passing candidate check does not approve publication. Feature F-015 and AC-015 remain `in_progress` until their full release gate, including formal human approval and representative performance thresholds, is satisfied.
 
 ## Readiness boundaries
 
@@ -28,6 +28,10 @@
 
 ## Performance and governance limits
 
-The owner-reported Gate E pre-acceptance measurement (v7) and exploratory paired-agent timings are preserved in `docs/verification/gate-e.md`; the assisted aggregate was 15.4% slower across four reported pairs. Phase 11 v8 measurements use a separate copy of the `dlp` package, not the owner-accepted active project. These measurements are not a representative target or statistically controlled performance comparison. No numeric release threshold has been approved. The automated candidate check therefore always reports `releaseReady: false` pending Gate F human acceptance and threshold review. No claim of lower elapsed time, token use or cost is made.
+The owner-reported Gate E pre-acceptance measurement (v7) and exploratory paired-agent timings are preserved in `docs/verification/gate-e.md`; the assisted aggregate was 15.4% slower across four reported pairs. Phase 11 v8 measurements use a separate copy of the `dlp` package, not the owner-accepted active project. These measurements are not a representative target or statistically controlled performance comparison. The owner approved Local V1 pilot thresholds on 2026-12-13; they have not yet been measured against a clean candidate. The automated candidate check therefore always reports `releaseReady: false` pending Gate F human acceptance and threshold review. No claim of lower elapsed time, token use or cost is made.
 
 This candidate is built from an uncommitted source tree because commit/push was not authorized. `v1.0.0-rc.1` is a local candidate stamp, not an official released version. `scripts/package.sh` refuses dirty source by default; `--allow-dirty` is only for isolated Gate F test artifacts. A clean committed release, signed distribution, cross-platform builds, real runtime and full-platform validation are outside this Gate F candidate.
+
+The owner subsequently reported Gate F functional review PASS 8/8. The human-tested archive and raw measurement remain available and are recorded in [Gate F evidence](../verification/gate-f.md). The candidate's dirty VCS flag, approved but unmeasured scoped performance targets and formal release decision keep F-015/AC-015 in progress. [Final review](final-review.md) proposes one scoped release decision, a repeatable benchmark and a safe upgrade/rollback procedure. No published release or permanent project upgrade is claimed.
+
+The approved local benchmark and predeclared search correctness cases are in [approved-local-v1-gate.md](approved-local-v1-gate.md) and [pilot-search-workload.json](pilot-search-workload.json). The three-repository boundary does not limit Engine repository count.
