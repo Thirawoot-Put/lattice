@@ -31,13 +31,22 @@ trap 'rm -rf "$work"' EXIT
   GOWORK=off go build -trimpath -tags sqlite_fts5 -ldflags "-X main.engineVersion=$version" -o "$work/lattice" ./cmd/lattice
 )
 cat > "$work/README.install.txt" <<EOF
-Lattice $version candidate for $goos/$goarch
+Lattice $version for $goos/$goarch
 Inspect with ./lattice --json version before installation.
 Install with: install -m 0755 lattice /absolute/bin/lattice
 The optional lat alias may be created only when that name is free.
 CGO and a compatible SQLite runtime are required by this host build.
+The optional agent workflow is skills/lattice-workflows/SKILL.md.
+Start with docs/onboarding/developer.md and docs/manual.md for local operation.
+Local V1 validates one pinned three-repository pilot; this is not a repository-count limit.
+Full platform adoption, production runtime, real regulatory correctness, 50+ scale
+performance and agent time/token/cost superiority are not verified.
 EOF
+mkdir -p "$work/skills/lattice-workflows" "$work/docs/onboarding"
+cp "$root/skills/lattice-workflows/SKILL.md" "$work/skills/lattice-workflows/SKILL.md"
+cp "$root/docs/manual.md" "$work/docs/manual.md"
+cp "$root/docs/onboarding/developer.md" "$work/docs/onboarding/developer.md"
 mkdir -p "$output_dir"
-tar -czf "$archive" -C "$work" lattice README.install.txt
+tar -czf "$archive" -C "$work" lattice README.install.txt skills docs
 shasum -a 256 "$archive" > "$archive.sha256"
 echo "$archive"

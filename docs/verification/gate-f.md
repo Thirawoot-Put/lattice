@@ -1,6 +1,6 @@
 # Gate F functional review — owner report, 2026-12-12
 
-Formal Gate F and V1 release approval remain **pending**. This is an owner-reported functional review, not an independently witnessed transcript or a release authorization. The owner reported PASS for F-01 installation/version, F-02 package integrity/installer safety, F-03 old view compatibility, F-04 isolated ingestion/reuse, F-05 binding preservation, F-06 diagnostics/report impact, F-07 release check/agent exercise and F-08 operational docs: **8/8**.
+The owner **formally accepted Gate F and authorized Local V1 release on 2026-12-14**; see `gate-f-approval.md`. The 2026-12-12 functional review below is owner-reported, not an independently witnessed transcript. The owner reported PASS for F-01 installation/version, F-02 package integrity/installer safety, F-03 old view compatibility, F-04 isolated ingestion/reuse, F-05 binding preservation, F-06 diagnostics/report impact, F-07 release check/agent exercise and F-08 operational docs: **8/8**.
 
 ## Owner-reported functional acceptance
 
@@ -33,3 +33,5 @@ Targeted regression on current Engine HEAD `af31ca571c296ad1e7bfecb4243c72ae9e61
 The remaining gate conditions and release plan are in `../release/final-review.md`.
 
 On 2026-12-13 the owner approved the Local V1 pilot workload and numeric criteria in `../release/approved-local-v1-gate.md`. No clean-candidate benchmark or formal Gate F decision is claimed yet. The stale instruction correction was executed in an isolated project copy and returned current mapping, accepted status and eight resolved operations; the permanent project instructions were not edited.
+
+The 2026-12-14 owner decision accepted the clean b5e6aca benchmark and resolved the formal-approval condition described in the earlier findings. This historical record is preserved; final release artifact evidence is separate.

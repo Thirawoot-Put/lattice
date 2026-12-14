@@ -1,6 +1,6 @@
 # Local V1 release benchmark and permanent upgrade runbook
 
-**Do not run the permanent upgrade section until the owner separately authorizes it.** The benchmark uses copies of the permanent project and reads the three pinned source checkouts; it never fetches or checks out source. Gate F functional review remains 8/8 by owner report, but performance acceptance and formal approval are pending.
+**Do not run the permanent upgrade section until the owner separately authorizes it.** The benchmark uses copies of the permanent project and reads the three pinned source checkouts; it never fetches or checks out source. Gate F functional review and formal acceptance passed; the approved performance workload passed on clean candidate b5e6aca. The procedure below validates a final local package independently.
 
 ## Clean package and benchmark
 
@@ -12,11 +12,11 @@ PROJECT=/Users/AR697079/Documents/dlp/ktb/dlp-manifest-v2
 LAB_DIR=$(mktemp -d)
 REV=$(git -C "$ENGINE" rev-parse HEAD)
 test -z "$(git -C "$ENGINE" status --porcelain)"
-"$ENGINE/scripts/package.sh" --version v1.0.0-rc.1 --output-dir "$LAB_DIR/packages"
+"$ENGINE/scripts/package.sh" --version v1.0.0 --output-dir "$LAB_DIR/packages"
 cd "$LAB_DIR/packages"
 shasum -a 256 -c ./*.sha256
 mkdir -p "$LAB_DIR/install"
-tar -xzf ./lattice_v1.0.0-rc.1_darwin_arm64.tar.gz -C "$LAB_DIR/install"
+tar -xzf ./lattice_v1.0.0_darwin_arm64.tar.gz -C "$LAB_DIR/install"
 "$LAB_DIR/install/lattice" --json version
 go version -m "$LAB_DIR/install/lattice"
 python3 "$ENGINE/scripts/benchmark_release.py" \
@@ -33,11 +33,15 @@ python3 "$ENGINE/scripts/release_check.py" \
   --config "$LAB_DIR/fixtures/cold-05/config.local.yaml" \
   --project-id dlp \
   --benchmark "$LAB_DIR/benchmark.json" \
+  --approval "$ENGINE/docs/verification/gate-f-approval.json" \
+  --accepted-benchmark /Users/AR697079/Documents/_p/lattice-release-evidence/b5e6aca/benchmark.json \
+  --package "$LAB_DIR/packages/lattice_v1.0.0_darwin_arm64.tar.gz" \
+  --checksum "$LAB_DIR/packages/lattice_v1.0.0_darwin_arm64.tar.gz.sha256" \
   --require-binding-id bind-8d47cfb0c6d8e8a2 \
   --min-resolved-operations 8
 ```
 
-Expected identity: `vcsRevision` equals `$REV`, `vcsModified` is `false`, analyzer `source-knowledge-v8`, mapping schemas 1–3. The benchmark records 5 cold, 20 unchanged incremental and 30 search raw samples under `"$LAB_DIR/benchmark.json"`; it returns nonzero if any approved threshold or correctness check fails. Each cold sample has its own fixture under `"$LAB_DIR/fixtures"`. Nearest-rank cold p95 is the maximum of five observed samples and is not a robust population estimate. Preserve the JSON and fixture directory for review. The release check recomputes thresholds and correctness from all raw samples and should report `performanceReady: true`, `candidateReadyForGateF: true`, `releaseReady: false` until formal owner approval. Run the existing Go, FTS5, vet, validator and acceptance checks against `$REV` before formal Gate F consideration. Do not interpret database size, CPU or RAM as pass/fail targets.
+Expected identity: `vcsRevision` equals `$REV`, `vcsModified` is `false`, analyzer `source-knowledge-v8`, mapping schemas 1–3. The benchmark records 5 cold, 20 unchanged incremental and 30 search raw samples under `"$LAB_DIR/benchmark.json"`; it returns nonzero if any approved threshold or correctness check fails. Each cold sample has its own fixture under `"$LAB_DIR/fixtures"`. Nearest-rank cold p95 is the maximum of five observed samples and is not a robust population estimate. Preserve the JSON and fixture directory for review. The release check recomputes thresholds and correctness from all raw samples, verifies the tracked formal owner approval and package identity, and should report `performanceReady: true`, `candidateReadyForGateF: true`, `releaseReady: true` only when every final local-release check passes. Run the existing Go, FTS5, vet, validator and acceptance checks against `$REV` before formal Gate F consideration. Do not interpret database size, CPU or RAM as pass/fail targets.
 
 ## Permanent DLP upgrade and rollback — authorization required
 

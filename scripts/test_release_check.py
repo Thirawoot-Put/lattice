@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from release_check import check_benchmark
+from release_check import check_benchmark, check_local_release
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +72,13 @@ class ReleaseBenchmarkTest(unittest.TestCase):
         report = copy.deepcopy(self.report)
         report["binarySha256"] = "0" * 64
         self.assertFalse(self.check(report)[0])
+
+    def test_untracked_approval_cannot_authorize_release(self):
+        approval = self.root / "approval.json"
+        approval.write_text('{"decision":"accepted"}')
+        ready, reason = check_local_release(ROOT, approval, self.root / "benchmark.json", self.root / "package.tar.gz", self.root / "package.sha256", self.binary, self.version)
+        self.assertFalse(ready)
+        self.assertIn("tracked Engine decision", reason)
 
 
 if __name__ == "__main__":

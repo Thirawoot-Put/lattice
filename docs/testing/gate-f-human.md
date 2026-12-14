@@ -1,6 +1,6 @@
 # Human Acceptance Gate F — Phase 11 V1 candidate
 
-Gate F is **open**. This guide tests a local `v1.0.0-rc.1` candidate in a temporary copy of the owner-accepted `dlp` package. It does not change `/Users/AR697079/Documents/dlp/ktb/dlp-manifest-v2/.state`, the accepted Gate E view or source repositories. `v1.0.0-rc.1` is a candidate stamp, not a published release. The host build requires Go 1.27.4 or compatible Go, CGO and a C compiler.
+Gate F was formally **accepted on 2026-12-14**. This guide preserves the historical local `v1.0.0-rc.1` candidate exercise in a temporary copy of the owner-accepted `dlp` package. It does not change `/Users/AR697079/Documents/dlp/ktb/dlp-manifest-v2/.state`, the accepted Gate E view or source repositories. `v1.0.0-rc.1` is a candidate stamp, not a published release. The host build requires Go 1.27.4 or compatible Go, CGO and a C compiler.
 
 ## 1. Install and inspect the candidate
 
@@ -63,7 +63,7 @@ python3 "$ENGINE/scripts/release_check.py" --binary "$BIN" --config "$LATTICE_CO
 "$BIN" --json tool list
 ```
 
-Expected: `candidateReadyForGateF: true`, `releaseReady: false`, project `dlp`, current candidate view, and distinct boundaries for Core Engine, pilot, full platform, runtime providers and real reports. Gate F owner acceptance and representative performance thresholds remain pending. `tool list` reports local availability; it must not claim an unconfigured runtime provider was invoked.
+Expected: `candidateReadyForGateF: true`, `releaseReady: false`, project `dlp`, current candidate view, and distinct boundaries for Core Engine, pilot, full platform, runtime providers and real reports. At the time of this historical rc.1 exercise, formal Gate F acceptance and representative thresholds were pending; both were subsequently accepted on 2026-12-14. `tool list` reports local availability; it must not claim an unconfigured runtime provider was invoked.
 
 For an external coding agent, use this prompt with the temporary project config and the Engine's `skills/lattice-workflows/SKILL.md`:
 
@@ -79,4 +79,4 @@ The reviewer should check source citations, uncertainty, number of startup calls
 - Review self-service onboarding and external-agent workflow for usable commands and explicit uncertainty.
 - Review [readiness boundaries](../release/readiness.md), missing approved performance thresholds and the proposed release scope before accepting Gate F.
 
-If a command fails, inspect `lattice --json version`, `project inspect`, `doctor` and `knowledge status`; do not delete authoritative mappings or the accepted project state. The temporary `LAB_DIR` may be discarded after recording its measurement and view ID. Dynamic messages, unsupported log helpers, unresolved call graphs, non-revisioned Kustomize, real runtime/provider behavior, full DLP adoption and real regulatory reports remain outside this candidate. **Only the owner can accept Gate F.**
+If a command fails, inspect `lattice --json version`, `project inspect`, `doctor` and `knowledge status`; do not delete authoritative mappings or the accepted project state. The temporary `LAB_DIR` may be discarded after recording its measurement and view ID. Dynamic messages, unsupported log helpers, unresolved call graphs, non-revisioned Kustomize, real runtime/provider behavior, full DLP adoption and real regulatory reports remain outside this candidate. The owner formally accepted Gate F on 2026-12-14; this remains the historical human test procedure.

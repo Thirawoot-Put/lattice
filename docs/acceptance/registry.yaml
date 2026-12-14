@@ -282,11 +282,12 @@ criteria:
   criterion: Release gate checks version compatibility, functional and failure tests, measured performance targets,
     limitations and milestone human acceptance against one revision.
   verificationMethod: automated contract/integration checks plus milestone review
-  status: in_progress
+  status: verified
   evidenceRefs:
   - docs/verification/phase11.md#automated-verification
   - docs/verification/gate-f.md#owner-reported-functional-acceptance
   - docs/release/approved-local-v1-gate.md
+  - docs/verification/gate-f-approval.md
   preconditions: Candidate release revision and test evidence
   action: Run release gate
   expectedBehavior: Compatibility, benchmark and human evidence are checked

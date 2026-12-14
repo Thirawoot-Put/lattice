@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inspect one candidate binary and isolated project view for Gate F preparation."""
+"""Inspect a candidate or an owner-approved local V1 release from actual evidence."""
 import argparse
 import hashlib
 import json
@@ -7,6 +7,7 @@ import math
 import os
 from pathlib import Path
 import subprocess
+import tarfile
 
 
 def sha256(path):
@@ -15,6 +16,62 @@ def sha256(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def source_fingerprint(root):
+    paths = sorted([*root.rglob("*.go"), root / "go.mod", root / "go.sum"])
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(str(path.relative_to(root)).encode())
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def check_local_release(root, approval_path, accepted_benchmark_path, package_path, checksum_path, binary, version):
+    """Bind the owner's decision, accepted baseline, clean revision and local package."""
+    try:
+        if approval_path.resolve() != (root / "docs/verification/gate-f-approval.json").resolve():
+            return False, "formal approval must be the tracked Engine decision record"
+        approval = json.loads(approval_path.read_text())
+        accepted = json.loads(accepted_benchmark_path.read_text())
+        if (approval["schemaVersion"] != 1 or approval["decision"] != "accepted" or
+                approval["scope"] != "local-v1-dlp-sit2-three-repository-pilot" or
+                approval["localReleaseAuthorized"] is not True or approval["remotePublicationAuthorized"] is not False or
+                approval["permanentDlpUpgradeAuthorized"] is not False or
+                approval["ownerReportedFunctionalTests"] != {"passed": 8, "total": 8} or
+                approval["approvedThresholdsMs"] != {"coldP95": 15000, "incrementalP95": 1000, "searchP95": 250} or
+                approval["expectedReuse"] != "3/3" or approval["expectedResolvedOperations"] != "8/8" or
+                approval["releaseVersion"] != "v1.0.0"):
+            return False, "formal Local V1 owner approval is incomplete"
+        if sha256(accepted_benchmark_path) != approval["acceptedCandidateBenchmarkSha256"]:
+            return False, "owner-accepted benchmark fingerprint differs"
+        if accepted["version"]["vcsRevision"] != approval["acceptedCandidateRevision"] or accepted["status"] != "pass":
+            return False, "owner-accepted benchmark revision or status differs"
+        if source_fingerprint(root) != approval["sourceFingerprintSha256"]:
+            return False, "final Go-source fingerprint differs from accepted implementation"
+        head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+        dirty = subprocess.check_output(["git", "-C", str(root), "status", "--porcelain"], text=True).strip()
+        if dirty or version["vcsRevision"] != head or version["vcsModified"] or version["engineVersion"] != "v1.0.0":
+            return False, "final binary does not match a clean v1.0.0 Engine revision"
+        ancestor = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", approval["acceptedCandidateRevision"], head], capture_output=True)
+        if ancestor.returncode:
+            return False, "accepted candidate is not an ancestor of final release revision"
+        package_hash = sha256(package_path)
+        if checksum_path.read_text().split()[0] != package_hash or "v1.0.0" not in package_path.name:
+            return False, "final package checksum or version differs"
+        required = {"lattice", "README.install.txt", "skills/lattice-workflows/SKILL.md", "docs/manual.md", "docs/onboarding/developer.md"}
+        with tarfile.open(package_path, "r:gz") as archive:
+            names = set(archive.getnames())
+            if not required.issubset(names):
+                return False, "final package omits compatible operational skill or documentation"
+            member = archive.extractfile("lattice")
+            if member is None or hashlib.sha256(member.read()).hexdigest() != sha256(binary):
+                return False, "installed binary differs from final package member"
+        return True, None
+    except (OSError, KeyError, TypeError, ValueError, IndexError, tarfile.TarError, subprocess.CalledProcessError) as exc:
+        return False, f"invalid local release evidence: {exc}"
 
 
 def check_benchmark(path, binary, version, project_id, source_revisions, binding_id, workload_path):
@@ -76,6 +133,10 @@ def main():
     parser.add_argument("--project-id", required=True)
     parser.add_argument("--measurement", type=Path)
     parser.add_argument("--benchmark", type=Path)
+    parser.add_argument("--approval", type=Path)
+    parser.add_argument("--accepted-benchmark", type=Path)
+    parser.add_argument("--package", type=Path)
+    parser.add_argument("--checksum", type=Path)
     parser.add_argument("--require-binding-id")
     parser.add_argument("--min-resolved-operations", type=int, default=0)
     args = parser.parse_args()
@@ -83,6 +144,9 @@ def main():
         parser.error("--min-resolved-operations requires --require-binding-id and a nonnegative count")
     if not args.measurement and not args.benchmark:
         parser.error("--measurement or --benchmark is required")
+    final_inputs = (args.approval, args.accepted_benchmark, args.package, args.checksum)
+    if any(final_inputs) and (not all(final_inputs) or not args.benchmark or not args.require_binding_id):
+        parser.error("final release check requires --approval, --accepted-benchmark, --package, --checksum, --benchmark and --require-binding-id")
     env = {**os.environ, "LATTICE_CONFIG": str(args.config.resolve())}
 
     def call(*parts):
@@ -103,7 +167,7 @@ def main():
     blockers = []
     if version["engineVersion"] == "dev":
         blockers.append("candidate binary has no release version stamp")
-    if version["manifestSchemaVersion"] != 1 or version["storageSchemaVersion"] != 1 or version["mappingSchemaVersions"] != [1, 2, 3]:
+    if version["manifestSchemaVersion"] != 1 or version["storageSchemaVersion"] != 1 or version["responseSchemaVersion"] != 1 or version["mappingSchemaVersions"] != [1, 2, 3]:
         blockers.append("binary contract/schema compatibility differs from V1 pilot")
     if inspect["projectId"] != args.project_id or status["projectId"] != args.project_id or measurement["projectId"] != args.project_id:
         blockers.append("project identity mismatch")
@@ -140,19 +204,26 @@ def main():
         performance_ready, reason = check_benchmark(args.benchmark, args.binary.resolve(), version, args.project_id, measurement["sourceRevisions"], args.require_binding_id, root / "docs/release/pilot-search-workload.json")
         if not performance_ready:
             blockers.append(reason)
+    local_release_evidence_ready = False
+    if all(final_inputs):
+        local_release_evidence_ready, reason = check_local_release(root, args.approval, args.accepted_benchmark, args.package, args.checksum, args.binary.resolve(), version)
+        if not local_release_evidence_ready:
+            blockers.append(reason)
+    release_ready = not blockers and performance_ready and local_release_evidence_ready
     report = {
         "schemaVersion": 1,
         "candidateReadyForGateF": len(blockers) == 0,
-        "releaseReady": False,
+        "releaseReady": release_ready,
         "projectId": args.project_id,
         "knowledgeViewId": status.get("knowledgeViewId"),
         "engineVersion": version["engineVersion"],
         "analyzerVersion": version["analyzerVersion"],
         "resolvedOperations": resolved_operations,
         "performanceReady": performance_ready,
+        "localReleaseEvidenceReady": local_release_evidence_ready,
         "blockers": blockers,
-        "releasePending": ["formal Gate F owner approval", "release publication approval", "full-platform/runtime/report readiness is outside this pilot"] + ([] if performance_ready else ["approved Local V1 benchmark evidence"]),
-        "boundaries": {"coreEngine": "candidate", "projectPilot": "candidate", "fullDlpPlatform": "not_verified", "runtimeProviders": "not_verified", "realRegulatoryReports": "not_verified"},
+        "releasePending": [] if release_ready else (["formal Gate F owner approval or clean package evidence"] + ([] if performance_ready else ["approved Local V1 benchmark evidence"])),
+        "boundaries": {"coreEngine": "local_v1_release" if release_ready else "candidate", "projectPilot": "validated_three_repository_scope" if release_ready else "candidate", "fullDlpPlatform": "not_verified", "runtimeProviders": "not_verified", "realRegulatoryReports": "not_verified"},
     }
     print(json.dumps(report, indent=2, sort_keys=True))
     if blockers:

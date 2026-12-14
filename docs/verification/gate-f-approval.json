@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "approvalId": "local-v1-gate-f-2026-12-14",
+  "decisionDate": "2026-12-14",
+  "decision": "accepted",
+  "scope": "local-v1-dlp-sit2-three-repository-pilot",
+  "localReleaseAuthorized": true,
+  "remotePublicationAuthorized": false,
+  "permanentDlpUpgradeAuthorized": false,
+  "acceptedCandidateRevision": "b5e6aca8e4480139184d4f649e7966b2b36857ec",
+  "sourceFingerprintSha256": "e7205d4e13ddb195d76257468377b965606874a6f1077f4b7dc232cc13f775ff",
+  "acceptedCandidateBenchmarkSha256": "f0498b6080c5054212fb76fa50cf866d610c380b753abff8d94d82a1d3dd3dcd",
+  "ownerReportedFunctionalTests": {"passed": 8, "total": 8},
+  "approvedThresholdsMs": {"coldP95": 15000, "incrementalP95": 1000, "searchP95": 250},
+  "expectedReuse": "3/3",
+  "expectedResolvedOperations": "8/8",
+  "releaseVersion": "v1.0.0"
+}

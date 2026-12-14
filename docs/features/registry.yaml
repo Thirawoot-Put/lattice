@@ -671,9 +671,9 @@ features:
   contract: contracts/v1/response.schema.json
   slice: S7
   implementationEvidence: docs/verification/phase11.md#automated-verification
-  acceptanceEvidence: docs/verification/gate-f.md#owner-reported-functional-acceptance
+  acceptanceEvidence: docs/verification/gate-f-approval.md
   responsibility: Release and compatibility verification
-  scope: Planned capability; actual implementation and runtime availability are tracked separately.
+  scope: Local V1 release gate is accepted; broader agent-skill and legacy-migration dependencies remain independently partial.
   dependencies:
   - F-011
   - F-012
@@ -703,7 +703,7 @@ features:
   - docs/manual.md
   - docs/roadmap.md
   limitations:
-  - Gate F functional review passed 8/8 by owner report; Local V1 pilot thresholds are approved but unmeasured against a clean revision; formal Gate F approval and release packaging remain open.
+  - Local V1 Gate F and representative three-repository benchmark are accepted; full F-011 agent-skill and F-012 legacy-migration scopes, platform scale and remote publication remain outside this verified release slice.
   implementationCompleteness: partial
   verificationState: partial
   runtimeAvailability: available

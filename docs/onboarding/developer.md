@@ -4,7 +4,7 @@ This workflow uses the installed `lattice` binary and a project package; routine
 
 ## 1. Install and identify the binary
 
-For a source build, run `scripts/install.sh --prefix /absolute/bin --version v1.0.0-rc.1` from the Engine checkout. Add `--alias` only if `lat` is desired; an unrelated `lat` is never overwritten. An existing `lattice` requires explicit `--force` to upgrade. A packaged candidate contains `lattice` and `README.install.txt`; verify its `.sha256`, extract it and use `install -m 0755 lattice /absolute/bin/lattice`. This is a host CGO/SQLite build, not a cross-platform release. In a developer shell:
+For a source build, run `scripts/install.sh --prefix /absolute/bin --version v1.0.0` from the Engine checkout. Add `--alias` only if `lat` is desired; an unrelated `lat` is never overwritten. An existing `lattice` requires explicit `--force` to upgrade. The local V1 package contains `lattice`, `README.install.txt`, the compatible `skills/lattice-workflows/SKILL.md`, this guide and the manual; verify its `.sha256`, extract it and use `install -m 0755 lattice /absolute/bin/lattice`. This is a local host CGO/SQLite build; cross-platform distribution is not verified. In a developer shell:
 
 ```sh
 export PATH="/absolute/bin:$PATH"

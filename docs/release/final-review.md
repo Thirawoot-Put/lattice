@@ -1,6 +1,6 @@
 # V1 final release review — decision package
 
-Status on 2026-12-13: Gate E closed; Gate F functional review owner-reported PASS 8/8; formal Gate F approval and V1 release approval **pending**. The accepted permanent `dlp` view and mapping remain untouched. See [Gate F evidence](../verification/gate-f.md) and [readiness boundaries](readiness.md).
+Historical review dated 2026-12-13. The owner formally accepted Gate F and approved Local V1 release on 2026-12-14; see `../verification/gate-f-approval.md`. The pending items below describe the pre-approval state. The accepted permanent `dlp` view and mapping remain untouched. See [Gate F evidence](../verification/gate-f.md) and [readiness boundaries](readiness.md).
 
 ## Exact AC-015 obligation
 
@@ -36,4 +36,4 @@ Before expanding beyond the pilot, select authorized repositories and environmen
 
 ## Next authorization
 
-The next required authorization is a **scoped Engine release commit** after reviewing its exact file list. That commit does not approve a tag, push, publication or permanent DLP upgrade. A clean candidate can then be built and benchmarked. Formal Gate F and V1 release approval remain separate owner decisions after the measured evidence is available.
+The scoped Engine release commits and formal Gate F decision were subsequently authorized. The paragraph below records the earlier approval boundary. That commit does not approve a tag, push, publication or permanent DLP upgrade. A clean candidate can then be built and benchmarked. Formal Gate F and V1 release approval remain separate owner decisions after the measured evidence is available.
