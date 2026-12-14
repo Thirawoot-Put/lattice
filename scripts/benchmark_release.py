@@ -207,9 +207,16 @@ def main():
                 incremental, metrics = measured_command(binary, env, "ingest", "run")
                 if incremental["analyzedRepositories"] or set(incremental["reusedRepositories"]) != set(repos):
                     raise RuntimeError("unchanged incremental ingestion failed 3/3 reuse")
-                if incremental["knowledgeViewId"] != status["knowledgeViewId"]:
-                    raise RuntimeError("unchanged ingestion changed active view")
-                report["samples"]["incremental"].append({"coldRun": run + 1, "run": step + 1, **metrics, "analyzedRepositories": incremental["analyzedRepositories"], "reusedRepositories": incremental["reusedRepositories"], "knowledgeViewId": incremental["knowledgeViewId"], "sqliteBytes": bytes_if_exists(project / ".state/knowledge.db"), "walBytes": bytes_if_exists(project / ".state/knowledge.db-wal")})
+                reused_status, _ = measured_command(binary, env, "knowledge", "status")
+                if reused_status["knowledgeViewId"] != incremental["knowledgeViewId"] or any(reused_status[key] != "current" for key in ("manifestFreshness", "mappingFreshness", "analyzerFreshness")):
+                    raise RuntimeError("reused candidate view is not current")
+                if {item["repositoryId"]: item["activeRevision"] for item in reused_status["repositories"]} != workload["sourceRevisions"]:
+                    raise RuntimeError("reused candidate view source revisions changed")
+                reused_preview, _ = measured_command(binary, env, "mapping", "preview", str(mapping))
+                if reused_preview["mappingId"] != workload["bindingId"]:
+                    raise RuntimeError("reused candidate binding ID changed")
+                reused_resolved = check_binding(reused_preview)
+                report["samples"]["incremental"].append({"coldRun": run + 1, "run": step + 1, **metrics, "analyzedRepositories": incremental["analyzedRepositories"], "reusedRepositories": incremental["reusedRepositories"], "knowledgeViewId": incremental["knowledgeViewId"], "resolvedOperations": reused_resolved, "sqliteBytes": bytes_if_exists(project / ".state/knowledge.db"), "walBytes": bytes_if_exists(project / ".state/knowledge.db-wal")})
             for step in range(args.search_runs // args.cold_runs):
                 query = workload["queries"][(run * (args.search_runs // args.cold_runs) + step) % len(workload["queries"])]
                 result, metrics = measured_command(binary, env, "query", "search", query["text"], "--limit", "20")
