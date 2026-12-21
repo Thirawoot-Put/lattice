@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "decision": "accepted",
+  "scope": "local-v1.0.1-p0-observation-identity-patch",
+  "releaseVersion": "v1.0.1",
+  "analyzerVersion": "source-knowledge-v9",
+  "localReleaseAuthorized": true,
+  "remotePublicationAuthorized": false,
+  "permanentDlpUpgradeAuthorized": false,
+  "expectedRepositories": 29,
+  "expectedResolvedOperations": 8,
+  "performanceThresholdApproved": false,
+  "evidence": [
+    "docs/verification/p0-observation-identity-2026-12-21.md",
+    "docs/verification/p0-distribution-2026-12-21.md",
+    "docs/verification/v1.0.1-patch-acceptance.md"
+  ]
+}

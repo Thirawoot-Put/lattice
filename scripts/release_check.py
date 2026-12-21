@@ -74,6 +74,43 @@ def check_local_release(root, approval_path, accepted_benchmark_path, package_pa
         return False, f"invalid local release evidence: {exc}"
 
 
+
+def check_local_patch_release(root, approval_path, package_path, checksum_path, binary, version, repository_count, resolved_operations):
+    """Check the focused owner-approved patch without reusing v1.0.0 benchmark thresholds."""
+    try:
+        if approval_path.resolve() != (root / "docs/verification/v1.0.1-patch-approval.json").resolve():
+            return False, "patch approval must be the tracked Engine decision record"
+        approval = json.loads(approval_path.read_text())
+        if (approval["schemaVersion"] != 1 or approval["decision"] != "accepted" or
+                approval["scope"] != "local-v1.0.1-p0-observation-identity-patch" or
+                approval["releaseVersion"] != "v1.0.1" or approval["analyzerVersion"] != "source-knowledge-v9" or
+                approval["localReleaseAuthorized"] is not True or approval["remotePublicationAuthorized"] is not False or
+                approval["permanentDlpUpgradeAuthorized"] is not False or approval["performanceThresholdApproved"] is not False or
+                repository_count != approval["expectedRepositories"] or resolved_operations != approval["expectedResolvedOperations"]):
+            return False, "focused patch approval or verified workload differs"
+        head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+        dirty = subprocess.check_output(["git", "-C", str(root), "status", "--porcelain"], text=True).strip()
+        if dirty or version["vcsRevision"] != head or version["vcsModified"] or version["engineVersion"] != "v1.0.1" or version["analyzerVersion"] != "source-knowledge-v9":
+            return False, "patch binary does not match the clean release revision"
+        if subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", "v1.0.0", head]).returncode:
+            return False, "v1.0.0 is not an ancestor of the patch"
+        if checksum_path.read_text().split()[0] != sha256(package_path) or "v1.0.1" not in package_path.name:
+            return False, "patch package checksum or version differs"
+        required = {"lattice", "README.install.txt", "skills/lattice-workflows/SKILL.md", "docs/manual.md", "docs/onboarding/developer.md"}
+        with tarfile.open(package_path, "r:gz") as archive:
+            if not required.issubset(set(archive.getnames())):
+                return False, "patch package omits operational files"
+            member = archive.extractfile("lattice")
+            if member is None or hashlib.sha256(member.read()).hexdigest() != sha256(binary):
+                return False, "patch binary differs from archive member"
+        build_info = subprocess.check_output(["go", "version", "-m", str(binary)], text=True)
+        if "-tags=sqlite_fts5" not in build_info:
+            return False, "patch binary lacks FTS5 support"
+        return True, None
+    except (OSError, KeyError, TypeError, ValueError, IndexError, tarfile.TarError, subprocess.CalledProcessError) as exc:
+        return False, f"invalid patch release evidence: {exc}"
+
+
 def check_benchmark(path, binary, version, project_id, source_revisions, binding_id, workload_path):
     """Recompute approved Local V1 thresholds from every raw sample."""
     try:
@@ -134,6 +171,7 @@ def main():
     parser.add_argument("--measurement", type=Path)
     parser.add_argument("--benchmark", type=Path)
     parser.add_argument("--approval", type=Path)
+    parser.add_argument("--patch-approval", type=Path)
     parser.add_argument("--accepted-benchmark", type=Path)
     parser.add_argument("--package", type=Path)
     parser.add_argument("--checksum", type=Path)
@@ -145,7 +183,9 @@ def main():
     if not args.measurement and not args.benchmark:
         parser.error("--measurement or --benchmark is required")
     final_inputs = (args.approval, args.accepted_benchmark, args.package, args.checksum)
-    if any(final_inputs) and (not all(final_inputs) or not args.benchmark or not args.require_binding_id):
+    if args.patch_approval and (any((args.approval, args.accepted_benchmark, args.benchmark)) or not args.package or not args.checksum or not args.measurement or not args.require_binding_id):
+        parser.error("patch release check requires --patch-approval, --package, --checksum, --measurement and --require-binding-id")
+    if any(final_inputs) and not args.patch_approval and (not all(final_inputs) or not args.benchmark or not args.require_binding_id):
         parser.error("final release check requires --approval, --accepted-benchmark, --package, --checksum, --benchmark and --require-binding-id")
     env = {**os.environ, "LATTICE_CONFIG": str(args.config.resolve())}
 
@@ -209,7 +249,11 @@ def main():
         local_release_evidence_ready, reason = check_local_release(root, args.approval, args.accepted_benchmark, args.package, args.checksum, args.binary.resolve(), version)
         if not local_release_evidence_ready:
             blockers.append(reason)
-    release_ready = not blockers and performance_ready and local_release_evidence_ready
+    if args.patch_approval:
+        local_release_evidence_ready, reason = check_local_patch_release(root, args.patch_approval, args.package, args.checksum, args.binary.resolve(), version, len(status["repositories"]), resolved_operations)
+        if not local_release_evidence_ready:
+            blockers.append(reason)
+    release_ready = not blockers and local_release_evidence_ready and (performance_ready or bool(args.patch_approval))
     report = {
         "schemaVersion": 1,
         "candidateReadyForGateF": len(blockers) == 0,
@@ -222,8 +266,8 @@ def main():
         "performanceReady": performance_ready,
         "localReleaseEvidenceReady": local_release_evidence_ready,
         "blockers": blockers,
-        "releasePending": [] if release_ready else (["formal Gate F owner approval or clean package evidence"] + ([] if performance_ready else ["approved Local V1 benchmark evidence"])),
-        "boundaries": {"coreEngine": "local_v1_release" if release_ready else "candidate", "projectPilot": "validated_three_repository_scope" if release_ready else "candidate", "fullDlpPlatform": "not_verified", "runtimeProviders": "not_verified", "realRegulatoryReports": "not_verified"},
+        "releasePending": [] if release_ready else (["focused patch approval or clean package evidence"] if args.patch_approval else ["formal Gate F owner approval or clean package evidence"] + ([] if performance_ready else ["approved Local V1 benchmark evidence"])),
+        "boundaries": {"coreEngine": "local_v1_release" if release_ready else "candidate", "projectPilot": "verified_29_repository_patch_scope" if release_ready and args.patch_approval else ("validated_three_repository_scope" if release_ready else "candidate"), "fullDlpPlatform": "not_verified", "runtimeProviders": "not_verified", "realRegulatoryReports": "not_verified"},
     }
     print(json.dumps(report, indent=2, sort_keys=True))
     if blockers:
