@@ -120,6 +120,13 @@ func clientBindings(file *ast.File) map[string]baseBinding {
 		if !ok || sel.Sel.Name != "SetBaseURL" || len(call.Args) != 1 {
 			return true
 		}
+		// A SetBaseURL call in a named struct field was already recorded
+		// under the field identity in the composite-literal pass.
+		for _, binding := range bindings {
+			if binding.node == call {
+				return true
+			}
+		}
 		key, ok := clientKey(enclosingFunc(file, call), sel.X)
 		if ok {
 			mergeBaseBinding(bindings, key, setBaseBinding(call))

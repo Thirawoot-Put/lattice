@@ -42,7 +42,7 @@ def main():
         version = call("version")
         version_schema.validate(version["data"])
         assert version["data"]["engineVersion"] == "v1.0.0-rc.1"
-        assert version["data"]["analyzerVersion"] == "source-knowledge-v8"
+        assert version["data"]["analyzerVersion"] == "source-knowledge-v9"
         assert version["data"]["mappingSchemaVersions"] == [1, 2, 3]
         call("version", "extra", error="INVALID_ARGUMENT")
         refused = subprocess.run([str(ROOT / "scripts/install.sh"), "--prefix", str(prefix)], cwd=ROOT, text=True, capture_output=True)

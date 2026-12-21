@@ -119,3 +119,52 @@ func run(client, router interface{}, cfg struct{ Service struct{ BaseURL string 
 		t.Fatalf("outbound=%d route=%d config=%d", outbound, route, config)
 	}
 }
+
+func TestNamedClientFieldEmitsOneConfigurationObservation(t *testing.T) {
+	root := t.TempDir()
+	gitTest(t, root, "init", "-q")
+	gitTest(t, root, "config", "user.email", "fixture@example.invalid")
+	gitTest(t, root, "config", "user.name", "Fixture")
+	source := `package fixture
+type client struct{}
+func (c *client) SetBaseURL(s string) *client { return c }
+type adapter struct { client *client }
+func New(c *client, baseURL string) *adapter {
+ return &adapter{client: c.SetBaseURL(baseURL)}
+}`
+	if err := os.WriteFile(filepath.Join(root, "adapter.go"), []byte(source), 0600); err != nil {
+		t.Fatal(err)
+	}
+	gitTest(t, root, "add", ".")
+	gitTest(t, root, "commit", "-qm", "fixture")
+	sha := gitTest(t, root, "rev-parse", "HEAD")
+	for _, repo := range []string{"first", "second"} {
+		obs, err := Analyze("demo", Source{RepositoryID: repo, Checkout: root, Revision: sha})
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids := map[string]bool{}
+		configs := 0
+		for _, o := range obs {
+			if ids[o.ID] {
+				t.Fatalf("duplicate observation %s in %s", o.ID, repo)
+			}
+			ids[o.ID] = true
+			if o.EntityType == "config-reference" {
+				configs++
+			}
+		}
+		if configs != 1 {
+			t.Fatalf("%s: config observations=%d", repo, configs)
+		}
+		again, err := Analyze("demo", Source{RepositoryID: repo, Checkout: root, Revision: sha})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i := range obs {
+			if obs[i].ID != again[i].ID {
+				t.Fatal("identity changed on repeat")
+			}
+		}
+	}
+}

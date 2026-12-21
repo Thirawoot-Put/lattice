@@ -135,6 +135,7 @@ features:
   - scripts/acceptance_phase03.py
   - scripts/acceptance_phase05.py
   - internal/storage/lifecycle_test.go
+  - docs/verification/p0-observation-identity-2026-12-21.md
   documentationRefs:
   - docs/manual.md
   - docs/roadmap.md

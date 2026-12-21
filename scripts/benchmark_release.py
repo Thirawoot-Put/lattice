@@ -131,7 +131,7 @@ def main():
     version, _ = measured_command(binary, os.environ.copy(), "version")
     if version["engineVersion"] == "dev" or version["vcsModified"] or version["vcsRevision"] != args.expected_revision:
         parser.error("benchmark requires a version-stamped clean binary")
-    if version["analyzerVersion"] != "source-knowledge-v8":
+    if version["analyzerVersion"] != "source-knowledge-v9":
         parser.error("candidate analyzer differs from approved workload")
     host = {
         "os": platform.platform(),

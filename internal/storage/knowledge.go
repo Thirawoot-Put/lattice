@@ -498,7 +498,15 @@ func Activate(projectID, root string, snaps []Snapshot, maps []knowledge.Mapping
 					return BuildResult{}, err
 				}
 				if rows == 0 {
-					return BuildResult{}, fmt.Errorf("observation ID %s collides with another snapshot", o.ID)
+					var priorSnapshot, priorJSON string
+					if err := tx.QueryRowContext(ctx, "SELECT snapshot_id,data FROM observations WHERE id=?", o.ID).Scan(&priorSnapshot, &priorJSON); err != nil {
+						return BuildResult{}, fmt.Errorf("observation ID %s collision (prior lookup: %w)", o.ID, err)
+					}
+					var prior knowledge.Observation
+					if err := json.Unmarshal([]byte(priorJSON), &prior); err != nil {
+						return BuildResult{}, fmt.Errorf("observation ID %s collision (prior decode: %w)", o.ID, err)
+					}
+					return BuildResult{}, fmt.Errorf("observation ID %s collides with another snapshot or observation: existing snapshot=%s repository=%s revision=%s type=%s logical=%s source=%v; incoming snapshot=%s repository=%s revision=%s type=%s logical=%s source=%v", o.ID, priorSnapshot, prior.RepositoryID, prior.SourceRevision, prior.EntityType, prior.LogicalID, prior.Provenance, s.ID, o.RepositoryID, o.SourceRevision, o.EntityType, o.LogicalID, o.Provenance)
 				}
 				if fts {
 					if _, err := tx.ExecContext(ctx, "INSERT INTO observation_fts(id,content) VALUES(?,?)", o.ID, string(raw)); err != nil {

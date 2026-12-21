@@ -48,3 +48,7 @@ The feature registry retains the earlier slice IDs. They are work packages withi
 | S5 | Phase 07 | F-008, F-027 |
 | S6 | Phase 07–09 | F-009, F-010, F-013, F-014, F-026 |
 | S7 | Phase 08–11 | F-011, F-012, F-015 |
+
+## Post-V1 P0 identity maintenance
+
+The v8 duplicate `SetBaseURL` extraction blocker has a v9 patch candidate and isolated 29-repository ingestion evidence in `docs/verification/p0-observation-identity-2026-12-21.md`. Release acceptance still requires specification and Python acceptance suites, accepted-binding preview, representative queries and owner review before publication or permanent KTB upgrade.

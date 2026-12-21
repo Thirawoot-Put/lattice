@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-const AnalyzerVersion = "source-knowledge-v8"
+const AnalyzerVersion = "source-knowledge-v9"
 
 type Provenance struct {
 	Kind      string `json:"kind"`
