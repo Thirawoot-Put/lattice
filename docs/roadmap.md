@@ -51,4 +51,4 @@ The feature registry retains the earlier slice IDs. They are work packages withi
 
 ## Post-V1 P0 identity maintenance
 
-The v8 duplicate `SetBaseURL` extraction blocker has a v9 patch candidate and isolated 29-repository ingestion evidence in `docs/verification/p0-observation-identity-2026-12-21.md`. Release acceptance still requires specification and Python acceptance suites, accepted-binding preview, representative queries and owner review before publication or permanent KTB upgrade.
+The v8 duplicate `SetBaseURL` extraction blocker has a v9 patch candidate and isolated 29-repository ingestion evidence in `docs/verification/p0-observation-identity-2026-12-21.md`. The specification, acceptance, mapping and isolated scale checks passed. The owner accepted the scoped P0 patch results for v1.0.1 local release on 2026-12-21. Permanent KTB upgrade and remote publication remain separate decisions.
